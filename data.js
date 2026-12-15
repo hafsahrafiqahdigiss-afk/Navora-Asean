@@ -1,0 +1,362 @@
+/* ============================================================
+   NAVORA — Ensiklopedia ASEAN
+   Data: fakta negara, daerah/provinsi, kuliner, budaya,
+   bahasa daerah, oleh-oleh, dan mata uang.
+   ============================================================ */
+
+const GUIDE = {
+  indonesia: {
+    fact: 'Negara kepulauan terbesar di dunia: lebih dari 17.000 pulau dan lebih dari 700 bahasa daerah.',
+    cityFact: 'DI Yogyakarta satu-satunya provinsi yang dipimpin sultan aktif sebagai gubernur turun-temurun. Di Papua, Puncak Jaya menyimpan salju abadi di wilayah tropis.',
+    lang: 'Bahasa Indonesia. Bahasa daerah utama: Jawa, Sunda, Bali, Batak, Minang, Bugis, dan 700+ bahasa lain.',
+    cur: { name: 'Rupiah', code: 'IDR', sym: 'Rp', note: 'Uang kertas Rp1.000–Rp100.000 dan koin. QRIS sudah terhubung dengan Malaysia, Thailand, dan Singapura.' },
+    groups: [
+      {
+        t: 'Pulau Sumatra', s: '10 provinsi',
+        facts: [
+          ['Aceh', 'Satu-satunya provinsi dengan hukum syariat Islam, dan titik paling barat Indonesia di Sabang.'],
+          ['Sumatera Utara', 'Danau Toba, danau vulkanik terbesar di dunia, dengan Pulau Samosir di tengahnya.'],
+          ['Sumatera Barat', 'Kekerabatan matrilineal (garis ibu) suku Minangkabau, terbesar di dunia.'],
+          ['Riau', 'Penghasil minyak bumi dan kelapa sawit utama di Indonesia.'],
+          ['Kepulauan Riau', 'Lebih dari 2.400 pulau; berbatasan langsung dengan Singapura dan Malaysia.'],
+          ['Jambi', 'Candi Muaro Jambi, kompleks Hindu-Buddha terluas di Asia Tenggara (±3.981 ha).'],
+          ['Sumatera Selatan', 'Jembatan Ampera di Palembang; pusat Kerajaan Sriwijaya pada masa lampau.'],
+          ['Bangka Belitung', 'Penghasil timah terbesar Indonesia; terkenal dengan pantai batu granit raksasa.'],
+          ['Bengkulu', 'Tempat ditemukannya Rafflesia arnoldii; lokasi pengasingan Presiden Soekarno.'],
+          ['Lampung', 'Taman Nasional Way Kambas (konservasi gajah Sumatra) dan Gunung Anak Krakatau.'],
+        ],
+      },
+      {
+        t: 'Pulau Jawa', s: '6 provinsi',
+        facts: [
+          ['DKI Jakarta', 'Pusat ekonomi Indonesia dan kota dengan gedung pencakar langit terbanyak di Asia Tenggara.'],
+          ['Banten', 'Taman Nasional Ujung Kulon, habitat terakhir badak jawa (Rhinoceros sondaicus).'],
+          ['Jawa Barat', 'Provinsi dengan penduduk terbanyak di Indonesia, lebih dari 50 juta jiwa.'],
+          ['Jawa Tengah', 'Candi Borobudur, candi Buddha terbesar di dunia, dibangun pada abad ke-8.'],
+          ['DI Yogyakarta', 'Provinsi istimewa yang dipimpin Sultan Hamengkubuwono secara turun-temurun.'],
+          ['Jawa Timur', 'Kawah Ijen di Banyuwangi, fenomena api biru langka di dunia.'],
+        ],
+      },
+      {
+        t: 'Bali & Nusa Tenggara', s: '3 provinsi',
+        rows: [
+          ['Bali (Denpasar)', 'Ayam Betutu, Babi Guling, Lawar', 'Ngaben, Nyepi, Melasti', 'Bali', 'Pie Susu, Kacang Disco, Kain Endek/Udeng'],
+          ['NTB (Mataram, Bima)', 'Ayam Taliwang, Plecing Kangkung', 'Bau Nyale, Peresean', 'Sasak, Samawa, Mbojo', 'Mutiara Lombok, Susu Kuda Liar, Kain Tenun Sasak'],
+          ['NTT (Kupang, Labuan Bajo)', "Se'i Sapi, Jagung Bose", 'Pasola (Sumba), Caci (Manggarai)', 'Dawan, Manggarai, Lamaholot', 'Kain Tenun Ikat, Kopi Flores Bajawa, Sasando mini'],
+        ],
+      },
+      {
+        t: 'Pulau Kalimantan', s: '5 provinsi',
+        rows: [
+          ['Kalimantan Barat (Pontianak)', 'Bubur Pedas, Pengkang', 'Naik Dango, Cap Go Meh Singkawang', 'Melayu Pontianak, Dayak, Hakka', 'Lempok Durian, Lidah Buaya Pontianak, Kain Corak Insang'],
+          ['Kalimantan Tengah (Palangka Raya)', 'Juhu Singkah (umbut rotan)', 'Tiwah (upacara kematian Dayak Ngaju)', 'Dayak Ngaju, Banjar', 'Kalakai, Anyaman Rotan, Batu Kecubung'],
+          ['Kalimantan Selatan (Banjarmasin)', 'Soto Banjar, Ketupat Kandangan', 'Pasar Terapung Lok Baintan, Baayun Maulid', 'Banjar', 'Kain Sasirangan, Amplang, Intan Martapura'],
+          ['Kalimantan Timur (Samarinda, Balikpapan)', 'Ayam Cincane, Nasi Bekepor', 'Erau (Kutai), Hudoq', 'Kutai, Banjar, Dayak', 'Amplang Kuku Macan, Batik Kaltim, Manik-manik Dayak'],
+          ['Kalimantan Utara (Tarakan)', 'Kepiting Soka, Lawa', 'Iraw Tengkayu', 'Tidung, Bulungan, Dayak', 'Ikan Asin Richa, Batik Kaltara, Terasi Tarakan'],
+        ],
+      },
+      {
+        t: 'Pulau Sulawesi', s: '6 provinsi',
+        rows: [
+          ['Sulawesi Utara (Manado)', 'Tinutuan (Bubur Manado), Cakalang Fufu', 'Pengucapan Syukur, Tari Kabasaran', 'Melayu Manado, Minahasa', 'Klappertaart, Cakalang Fufu, Pala Manis'],
+          ['Gorontalo', 'Binte Biluhuta (milu siram)', 'Tumbilotohe (malam pasang lampu)', 'Gorontalo', 'Kue Karawo, Kain Sulam Karawo, Pia Saronde'],
+          ['Sulawesi Tengah (Palu)', 'Kaledo (kaki lembu Donggala)', "Balia, Mora'a", 'Kaili, Pamona', 'Bawang Goreng Palu, Kain Tenun Donggala'],
+          ['Sulawesi Barat (Mamuju)', 'Jepa, Bau Peapi', "Sayyang Pattu'du (kuda menari)", 'Mandar', 'Kain Sutera Mandar, Kue Paso'],
+          ['Sulawesi Selatan (Makassar)', 'Coto Makassar, Konro, Pisang Epe', "Rambu Solo' (Toraja), Mappalili", 'Makassar, Bugis, Toraja', 'Otak-otak Makassar, Markisa, Kopi Toraja, Minyak Gosok Cap Tawon'],
+          ['Sulawesi Tenggara (Kendari)', 'Sinonggi, Kabuto', 'Karia, Posuo', 'Tolaki, Muna, Wolio', 'Kacang Mete Kendari, Kain Tenun Buton'],
+        ],
+      },
+      {
+        t: 'Maluku & Papua', s: '8 provinsi',
+        rows: [
+          ['Maluku (Ambon)', 'Papeda, Ikan Kuah Kuning', 'Pukul Sapu, Cuci Negeri', 'Melayu Ambon', 'Minyak Kayu Putih, Kenari, Bagea'],
+          ['Maluku Utara (Ternate)', 'Gohu Ikan, Popeda', 'Kololi Kie, Bambu Gila', 'Ternate, Tidore', 'Halua Kenari, Cengkih & Pala, Batik Ternate'],
+          ['Papua & Papua Pegunungan (Jayapura, Wamena)', 'Papeda, Udang Selingkuh', 'Bakar Batu, Festival Lembah Baliem', 'Melayu Papua, Dani', 'Noken (tas rajut), Batik Papua, Kopi Wamena'],
+          ['Papua Barat & Barat Daya (Manokwari, Sorong)', 'Ikan Bakar Manokwari, Sate Ulat Sagu', 'Mansorandak (injak piring)', 'Melayu Papua, Biak', 'Abon Gulung, Kerajinan Kulit Kayu, Mutiara Raja Ampat'],
+          ['Papua Tengah & Selatan (Timika, Merauke)', 'Sagu Sep, Rusa Rica-rica', 'Ukiran Asmat, Ndambu', 'Kamoro, Asmat, Marind', 'Ukiran Kayu Asmat, Dendeng Rusa'],
+        ],
+        note: 'Puncak Jaya (Carstensz Pyramid) di Papua Tengah adalah gunung tertinggi Indonesia. Papua Pegunungan satu-satunya provinsi tanpa garis pantai. Raja Ampat menyimpan sekitar 75% spesies terumbu karang dunia.',
+      },
+    ],
+  },
+
+  malaysia: {
+    fact: 'Satu-satunya negara ASEAN yang wilayahnya terbelah dua oleh Laut Cina Selatan: Semenanjung Malaya dan Pulau Kalimantan.',
+    cityFact: 'Sarawak punya Sarawak Chamber, gua bawah tanah terluas di dunia (Gunung Mulu). George Town (Penang) dijuluki ibu kota kuliner jalanan Asia dan situs Warisan Dunia UNESCO.',
+    lang: 'Bahasa Melayu (Melayu Malaysia) sebagai bahasa resmi, ditambah Inggris, Mandarin, Tamil, serta bahasa etnis seperti Iban dan Kadazan.',
+    cur: { name: 'Ringgit Malaysia', code: 'MYR', sym: 'RM', note: 'Namanya berarti "bergerigi", merujuk pada tepi koin perak Spanyol zaman dulu.' },
+    groups: [
+      {
+        t: 'Semenanjung Malaysia', s: '11 negara bagian',
+        facts: [
+          ['Johor', 'Satu-satunya negara bagian dengan pantai di timur dan barat; berbatasan dengan Singapura lewat Tambak Johor. Tanjung Piai adalah ujung paling selatan daratan Asia.'],
+          ['Kedah', 'Dijuluki "Jelapang Padi Malaysia"; menaungi Kepulauan Langkawi yang bebas bea cukai.'],
+          ['Kelantan', 'Pusat pelestarian budaya Melayu tradisional seperti wayang kulit dan wau bulan.'],
+          ['Melaka', 'Pusat kesultanan maritim terbesar Asia Tenggara pada abad ke-15; kota tuanya Warisan Dunia UNESCO.'],
+          ['Negeri Sembilan', 'Satu-satunya negara bagian dengan adat matrilineal (Adat Perpatih) dari migrasi Minangkabau.'],
+          ['Pahang', 'Negara bagian terluas di Semenanjung; Taman Negara (hutan hujan tertua di dunia) dan Genting Highlands.'],
+          ['Perak', 'Penghasil bijih timah terbesar dunia pada akhir abad ke-19; gua batu kapur purba di Lembah Lenggong.'],
+          ['Perlis', 'Negara bagian terkecil, berbatasan langsung dengan Thailand di utara.'],
+          ['Pulau Pinang', 'Dijuluki "Mutiara dari Timur"; Jembatan Pulau Pinang dan George Town dengan arsitektur kolonial.'],
+          ['Selangor', 'Negara bagian terkaya dan terpadat; lokasi KLIA di Sepang.'],
+          ['Terengganu', 'Garis pantai panjang di Laut Cina Selatan; pusat batik dan songket; Pulau Redang dan Perhentian.'],
+        ],
+      },
+      {
+        t: 'Malaysia Timur (Kalimantan)', s: '2 negara bagian',
+        facts: [
+          ['Sabah', 'Dijuluki "Negeri di Bawah Bayu"; Gunung Kinabalu (4.095 mdpl), gunung tertinggi Malaysia.'],
+          ['Sarawak', 'Negara bagian terluas, dijuluki "Bumi Kenyalang"; Gua Mulu dengan Sarawak Chamber terbesar di dunia.'],
+        ],
+      },
+      {
+        t: 'Wilayah Persekutuan', s: '3 wilayah federal',
+        facts: [
+          ['Kuala Lumpur', 'Ibu kota resmi dan pusat keuangan; Menara Kembar Petronas, menara kembar tertinggi di dunia.'],
+          ['Putrajaya', 'Pusat administrasi federal, dirancang sebagai "kota taman cerdas" dengan arsitektur bernuansa Islam.'],
+          ['Labuan', 'Kepulauan lepas pantai Sabah; pusat keuangan lepas pantai dan zona bebas pajak.'],
+        ],
+      },
+    ],
+  },
+
+  singapura: {
+    fact: 'Satu-satunya negara kota berdaulat penuh di Asia Tenggara, dan satu dari tiga negara kota tersisa di dunia bersama Monako dan Vatikan.',
+    cityFact: 'Jewel Changi Airport punya air terjun dalam ruangan tertinggi di dunia (HSBC Rain Vortex) setinggi 40 meter.',
+    lang: 'Empat bahasa resmi: Inggris, Mandarin, Melayu, dan Tamil. Inggris dipakai sehari-hari.',
+    cur: { name: 'Dolar Singapura', code: 'SGD', sym: 'S$', note: 'Nilai tukar terkuat di ASEAN; dipatok 1:1 dengan Dolar Brunei.' },
+    groups: [
+      {
+        t: 'Wilayah Perencanaan', s: '5 region (URA)',
+        rows: [
+          ['Central Region (Marina Bay, Chinatown, Kampong Glam)', 'Chilli Crab, Hainanese Chicken Rice, Laksa Katong, Kaya Toast', 'Chingay Parade, perayaan Imlek, Hari Raya, Deepavali', 'Inggris, Mandarin, Melayu, Tamil', 'Selai Kaya, Bak Kwa, Miniatur Merlion, Parfum Anggrek'],
+          ['East Region (Changi, Katong, Bedok)', 'Katong Laksa, Popiah, Kueh Peranakan', 'Budaya Peranakan (Baba-Nyonya) dan Melayu pesisir', 'Inggris, Melayu, Hokkien', 'Kue Pandan Chiffon Bengawan Solo, suvenir Jewel Changi'],
+          ['North & North-East (Woodlands, Punggol, Pulau Ubin)', 'Seafood Punggol, Nasi Lemak Changi', 'Budaya kampung tradisional di Pulau Ubin', 'Inggris, Mandarin, Melayu', 'Camilan lokal dan kerajinan tangan komunitas'],
+          ['West Region (Jurong, Bukit Timah)', 'Rojak Singapura, Satay Bee Hoon', 'Budaya komunitas modern dan kampus', 'Inggris, Mandarin, Tamil', 'Suvenir Science Centre dan Bird Paradise'],
+        ],
+      },
+    ],
+  },
+
+  filipina: {
+    fact: 'Negara dengan mayoritas penduduk Katolik terbesar di Asia, dan memiliki lebih dari 7.600 pulau.',
+    cityFact: 'Manila salah satu kota terpadat di dunia. Palawan berulang kali dinobatkan pulau terbaik dunia karena Sungai Bawah Tanah Puerto Princesa, satu dari tujuh keajaiban alam dunia.',
+    lang: 'Filipino (berbasis Tagalog) dan Inggris sebagai bahasa resmi, ditambah lebih dari 170 bahasa daerah seperti Cebuano, Ilocano, dan Hiligaynon.',
+    cur: { name: 'Peso Filipina', code: 'PHP', sym: '₱', note: 'Satu-satunya negara di Asia yang memakai istilah Peso karena pengaruh sejarah kolonial Spanyol.' },
+    groups: [
+      {
+        t: 'Metro Manila (NCR)', s: 'Manila, Quezon City, Makati',
+        rows: [
+          ['Metro Manila (NCR)', 'Adobo, Sinigang, Halo-Halo, Balut', 'Pesta Black Nazarene, Simbang Gabi (misa Natal subuh)', 'Tagalog/Filipino, Inggris', 'Mangga kering Cebu, Polvoron, kaos suvenir Kultura'],
+        ],
+      },
+      {
+        t: 'Luzon Utara & Tengah', s: 'Baguio, Vigan, Pampanga, Ifugao',
+        rows: [
+          ['Luzon Utara & Tengah', 'Sisig (Pampanga), Bagnet & Longganisa (Vigan), Pinakbet', 'Panagbenga (festival bunga Baguio), tato tradisional Wang-Od', 'Ilocano, Kapampangan, Pangasinan', 'Selai stroberi & Ube Jam Baguio, kain Inabel, lentera Parol'],
+        ],
+      },
+      {
+        t: 'Luzon Selatan & Bicol', s: 'Batangas, Albay, Palawan',
+        rows: [
+          ['Luzon Selatan & Bicol', 'Bicol Express, Bulalo, Tamilok (Palawan)', 'Festival Moriones (Marinduque), Festival MassKara', 'Tagalog Selatan, Bikolano', 'Kopi Barako, mutiara Palawan, keripik Pili Nut'],
+        ],
+      },
+      {
+        t: 'Visayas', s: 'Cebu, Iloilo, Bohol, Boracay',
+        rows: [
+          ['Visayas', 'Lechon Cebu, La Paz Batchoy, Chicken Inasal', 'Festival Sinulog (Cebu), Ati-Atihan (Aklan)', 'Cebuano (Bisaya), Hiligaynon, Waray', 'Otap, gitar akustik Cebu, Kalamay Bohol'],
+        ],
+        note: 'Provinsi lain di Visayas: Antique, Biliran, Capiz, Eastern Samar, Guimaras, Iloilo, Negros Occidental, Negros Oriental, Northern Samar, Samar, Siquijor, Southern Leyte.',
+      },
+      {
+        t: 'Mindanao', s: 'Davao, Zamboanga, Siargao',
+        rows: [
+          ['Mindanao', 'Kinilaw, Satti, hidangan olahan durian', 'Festival Kadayawan (Davao), budaya Maranao & Tausug', 'Cebuano, Chavacano, Tausug, Maranao', 'Dodol durian Davao, kain T\'nalak, kopi Gunung Apo'],
+        ],
+        note: 'Provinsi lain di Mindanao: Agusan, Basilan, Bukidnon, Davao de Oro, Cotabato, Dinagat Islands, Lanao del Norte, Maguindanao, Misamis, Sarangani, South Cotabato, Sultan Kudarat, Sulu, Surigao del Sur, Tawi-Tawi, Zamboanga.',
+      },
+      {
+        t: 'Fakta daerah', s: 'Cebu, Bohol, Siargao, Camiguin',
+        facts: [
+          ['Cebu', 'Provinsi tertua di Filipina; tempat pendaratan bangsa Spanyol pada 1521.'],
+          ['Bohol', 'Chocolate Hills (lebih dari 1.200 bukit kerucut) dan habitat primata tarsius.'],
+          ['Siargao', 'Dijuluki ibu kota selancar Filipina; ombak Cloud 9.'],
+          ['Camiguin', 'Pulau vulkanik dengan 7 gunung berapi di pulau seluas 238 km², terbanyak per kilometer persegi di dunia.'],
+          ['Lanao del Sur', 'Danau Lanao, danau terbesar di Mindanao dan pusat budaya suku Maranao.'],
+          ['Davao', 'Kota dengan luas administratif terbesar di Filipina; Gunung Apo (2.954 mdpl).'],
+          ['Leyte', 'Lokasi pendaratan Jenderal MacArthur pada Perang Dunia II dan Jembatan San Juanico.'],
+        ],
+      },
+    ],
+  },
+
+  thailand: {
+    fact: 'Satu-satunya negara di Asia Tenggara yang tidak pernah dijajah bangsa Eropa.',
+    cityFact: 'Nama resmi Bangkok memegang rekor Guinness sebagai nama tempat terpanjang di dunia (168 huruf); warga menyebutnya Krung Thep Maha Nakhon.',
+    lang: 'Bahasa Thai, dengan dialek utama Kam Mueang (utara), Isan (timur laut), dan Yawi/Melayu (selatan).',
+    cur: { name: 'Baht', code: 'THB', sym: '฿', note: 'Semua pecahan uang bergambar Raja Thailand. Menghormati uang bergambar raja adalah aturan penting.' },
+    groups: [
+      {
+        t: 'Wilayah Thailand', s: '6 wilayah',
+        rows: [
+          ['Thailand Tengah (Bangkok, Ayutthaya, Lopburi)', 'Pad Thai, Tom Yum Goong, Mango Sticky Rice', 'Songkran (perang air), Loy Krathong', 'Thai Tengah (standar)', 'Inhaler herbal Poy-Sian, sutra Jim Thompson, keripik durian'],
+          ['Thailand Utara (Chiang Mai, Chiang Rai)', 'Khao Soi, Sai Ua (sosis herbal)', 'Yi Peng (pelepasan lampion langit)', 'Thai Utara (Kam Mueang)', 'Payung kertas Bo Sang, kerajinan perak, teh Oolong Doi Mae Salong'],
+          ['Thailand Timur Laut / Isan (Khon Kaen, Udon Thani)', 'Som Tam, Larb, Gai Yang', 'Bun Bang Fai, Phi Ta Khon', 'Isan (kerabat bahasa Lao)', 'Sutra Mudmee, sosis asam Naem'],
+          ['Thailand Timur (Pattaya, Chanthaburi)', 'Hidangan laut segar, Kuay Tiew Moo Liang', 'Festival Buah Chanthaburi, lomba kerbau Chonburi', 'Thai Tengah dan dialek timur', 'Batu permata Chanthaburi, buah kering, biskuit kelapa'],
+          ['Thailand Barat (Kanchanaburi, Hua Hin)', 'Khao Chae (nasi rendam air melati dingin)', 'Festival Jembatan Sungai Kwai', 'Thai Tengah, Karen, Mon', 'Gula aren Phetchaburi, anyaman bambu'],
+          ['Thailand Selatan (Phuket, Krabi, Hat Yai)', 'Massaman Curry, Gaeng Som, dim sum Hat Yai', 'Festival Vegetarian Phuket, wayang kulit Nang Talung', 'Thai Selatan (Pak Tai), Melayu Yawi', 'Kacang mete Phuket, ikan kering, kopi Oliang'],
+        ],
+      },
+    ],
+  },
+
+  brunei: {
+    fact: 'Monarki absolut yang memberi pendidikan dan layanan kesehatan gratis bagi warganya, berkat kekayaan minyak dan gas bumi.',
+    cityFact: 'Di tengah Bandar Seri Begawan ada Kampong Ayer, pemukiman rumah panggung di atas air terbesar di dunia, dihuni lebih dari 1.000 tahun dan dijuluki Venice of the East.',
+    lang: 'Bahasa Melayu (Melayu Brunei untuk percakapan, Melayu standar untuk resmi), ditambah Inggris dan dialek suku asli.',
+    cur: { name: 'Dolar Brunei', code: 'BND', sym: 'B$', note: 'Currency Interchangeability Agreement dengan Singapura: Dolar Singapura diterima langsung di Brunei, dan sebaliknya.' },
+    groups: [
+      {
+        t: 'Distrik', s: '4 daerah',
+        rows: [
+          ['Brunei-Muara (Bandar Seri Begawan)', 'Ambuyat, Nasi Katok, Kelupis', 'Hari Keputeraan Sultan, budaya Kampong Ayer', 'Melayu Brunei, Melayu standar, Inggris', 'Kain Jong Sarat, miniatur masjid, Kuih Sapit'],
+          ['Belait (Kuala Belait, Seria)', 'Soto Brunei, ayam penyet, hidangan laut', 'Perayaan komunitas Melayu, Tionghoa, Iban', 'Melayu Brunei, Mandarin/Hakka, Inggris', 'Cenderamata industri minyak, kerupuk udang'],
+          ['Tutong (Pekan Tutong)', 'Pulut Panggang, Wajid, Tapai', 'Adat suku Dusun dan Tutong (pesta menuai)', 'Tutong, Dusun, Melayu Brunei', 'Madu kelulut, anyaman bambu dan rotan'],
+          ['Temburong (Bangar)', 'Udang galah Sungai Temburong, Wajid Temburong', 'Tradisi rumah panjang Iban dan Murut', 'Iban, Murut, Melayu Brunei', 'Wajid Temburong, kerajinan manik tradisional'],
+        ],
+        note: 'Temburong adalah eksklave, terpisah dari daratan utama Brunei, kini terhubung Jembatan Sultan Haji Omar Ali Saifuddien sepanjang 30 km (terpanjang di Asia Tenggara). Istana Nurul Iman di Brunei-Muara adalah istana terbesar di dunia dengan 1.788 kamar.',
+      },
+    ],
+  },
+
+  vietnam: {
+    fact: 'Produsen biji kopi Robusta terbesar di dunia dan pengekspor kopi terbesar kedua setelah Brasil.',
+    cityFact: 'Provinsi Quảng Bình punya Gua Sơn Đoòng, gua alam terbesar di dunia; volumenya cukup untuk gedung 40 lantai, lengkap dengan hutan dan sungai sendiri.',
+    lang: 'Bahasa Vietnam dengan tiga dialek utama (Utara, Tengah, Selatan), ditambah bahasa etnis minoritas seperti Hmong dan Tay.',
+    cur: { name: 'Dong', code: 'VND', sym: '₫', note: 'Nominal besar dari ₫1.000 sampai ₫500.000; uang kertasnya berbahan polimer tahan air.' },
+    groups: [
+      {
+        t: 'Wilayah', s: 'Utara, Tengah, Selatan',
+        rows: [
+          ['Vietnam Utara (Hanoi, Hai Phong, Quang Ninh, Sa Pa)', 'Pho Bo, Bun Cha, Egg Coffee', 'Tet Nguyen Dan, wayang air Mua Roi Nuoc', 'Dialek Utara, Hmong', 'Kopi Vietnam dan filter Phin, sutra Van Phuc, manisan O Mai'],
+          ['Vietnam Tengah (Da Nang, Hue, Hoi An, Da Lat)', 'Bun Bo Hue, Cao Lau, Mi Quang, Banh Xeo', 'Festival Lentera Hoi An, musik istana Nha Nhac', 'Dialek Tengah', 'Lentera sutra Hoi An, kue kacang hijau, teh artichoke Da Lat'],
+          ['Vietnam Selatan (Ho Chi Minh City, Can Tho, Phu Quoc)', 'Banh Mi, Com Tam, Hu Tieu', 'Pasar terapung Delta Mekong, Cao Dai Tay Ninh', 'Dialek Selatan, Khmer', 'Saus ikan Nuoc Mam Phu Quoc, permen kelapa Ben Tre, kopi musang'],
+        ],
+      },
+      {
+        t: 'Fakta provinsi & kota', s: '16 tempat utama',
+        facts: [
+          ['Hanoi', 'Ibu kota berusia lebih dari 1.000 tahun; kawasan Old Quarter dan kopi telur.'],
+          ['Hai Phong', 'Kota pelabuhan utama utara; pintu gerbang Kepulauan Cat Ba.'],
+          ['Quang Ninh', 'Teluk Ha Long, Warisan Dunia UNESCO dengan ribuan pulau batu kapur.'],
+          ['Lao Cai', 'Sa Pa dan Gunung Fansipan (3.143 mdpl), puncak tertinggi Indochina.'],
+          ['Ninh Binh', 'Dijuluki "Ha Long Bay di daratan"; sungai menembus gua di bawah tebing kapur.'],
+          ['Ha Giang', 'Provinsi paling utara; jalur Ma Pi Leng dan budaya suku Hmong.'],
+          ['Da Nang', 'Jembatan Emas (Golden Bridge) yang ditopang dua tangan batu raksasa.'],
+          ['Hue', 'Bekas ibu kota Dinasti Nguyen (1802–1945) dengan Imperial City.'],
+          ['Quang Binh', 'Gua Son Doong, gua terbesar di dunia dengan hutan dan cuaca sendiri.'],
+          ['Quang Nam', 'Kota kuno Hoi An dengan festival lentera dan candi My Son.'],
+          ['Khanh Hoa', 'Nha Trang, pusat wisata pantai dan menyelam.'],
+          ['Lam Dong', 'Da Lat, kota pegunungan sejuk dijuluki "Kota Musim Semi Abadi".'],
+          ['Ho Chi Minh City', 'Kota terbesar dan motor ekonomi Vietnam; terowongan Cu Chi.'],
+          ['Can Tho', 'Kota terbesar Delta Mekong; pasar terapung Cai Rang.'],
+          ['Kien Giang', 'Pulau Phu Quoc, pulau terbesar Vietnam, terkenal saus ikan.'],
+          ['Ba Ria - Vung Tau', 'Pusat minyak dan gas lepas pantai; pantai akhir pekan dekat Saigon.'],
+        ],
+      },
+    ],
+  },
+
+  laos: {
+    fact: 'Satu-satunya anggota ASEAN yang terkurung daratan; tidak punya wilayah laut maupun pantai.',
+    cityFact: 'Seluruh pusat kota Luang Prabang adalah Warisan Dunia UNESCO karena perpaduan arsitektur Laos, kuil Buddha kuno, dan bangunan kolonial Prancis.',
+    lang: 'Bahasa Lao (mirip bahasa Isan di Thailand), ditambah bahasa etnis minoritas seperti Hmong dan Khmu.',
+    cur: { name: 'Kip', code: 'LAK', sym: '₭', note: 'Di kota wisata, Baht Thailand dan Dolar AS juga sering diterima, tetapi Kip tetap mata uang resmi.' },
+    groups: [
+      {
+        t: 'Wilayah', s: '3 kawasan utama',
+        rows: [
+          ['Vientiane (ibu kota)', 'Larb, Khao Niaw (nasi ketan), Tam Mak Hoong', 'Boun That Luang, Pi Mai Lao (Tahun Baru/perang air)', 'Lao dialek Vientiane', 'Sutra Sinh, kopi Bolaven, perhiasan perak'],
+          ['Luang Prabang (utara)', 'Or Lam, Kai Paen (rumput laut goreng wijen)', 'Tak Bat (sedekah pagi ratusan biksu)', 'Lao utara, Hmong, Khmu', 'Kertas Saa, syal tenun tangan, Kai Paen kemasan'],
+          ['Champasak & Selatan (Pakse, Si Phan Don)', 'Ping Gai, Mok Pa (pepes ikan daun pisang)', 'Boun Wat Phou, balap perahu Sungai Mekong', 'Lao selatan', 'Kopi Dataran Tinggi Bolaven, anyaman bambu'],
+        ],
+      },
+    ],
+  },
+
+  myanmar: {
+    fact: 'Penghasil utama batu giok (jade) kualitas terbaik dan batu rubi kelas dunia.',
+    cityFact: 'Ibu kota Naypyidaw punya jalan raya selebar 20 lajur yang sering lengang; luas kotanya lebih dari empat kali London. Bagan punya lebih dari 2.200 kuil dan pagoda di satu dataran.',
+    lang: 'Bahasa Burma (Myanmar), ditambah bahasa etnis besar seperti Shan, Karen, Kachin, Mon, dan Rakhine.',
+    cur: { name: 'Kyat', code: 'MMK', sym: 'K', note: 'Diucapkan "chat". Untuk hotel dan transaksi wisata, Dolar AS harus dalam kondisi fisik mulus (crisp notes).' },
+    groups: [
+      {
+        t: 'Wilayah & negara bagian', s: '4 kawasan',
+        rows: [
+          ['Yangon & Naypyidaw (tengah-selatan)', 'Mohinga, Laphet Thoke (salad daun teh)', 'Thingyan (festival air), bedak Thanaka', 'Burma (Bamar)', 'Bedak Thanaka, daun teh acar, Longyi'],
+          ['Mandalay & Bagan (tengah)', 'Mandalay Mee Shay, kari Burma', 'Festival Pagoda Ananda, wayang boneka', 'Burma', 'Lacquerware Bagan, payung kertas Pathein, lembaran emas'],
+          ['Shan State (Danau Inle, Taunggyi)', 'Shan Noodles, Tofu Nway', 'Festival balon Taunggyi, dayung satu kaki suku Intha', 'Shan, Intha, Pa\'O', 'Lotus silk Inle, cerutu gulung tangan'],
+          ['Kachin & Rakhine (utara & barat)', 'Rakhine Mont Di, Kachin Shat Jam', 'Festival Manaw suku Kachin', 'Kachin (Jingpho), Rakhine', 'Batu giok Kachin, tenun etnis'],
+        ],
+      },
+    ],
+  },
+
+  kamboja: {
+    fact: 'Satu-satunya negara di dunia yang menampilkan gambar bangunan (kompleks candi) di bendera nasionalnya.',
+    cityFact: 'Siem Reap adalah lokasi Angkor Wat, monumen keagamaan terbesar di dunia; luas kompleksnya lebih dari 162 hektare.',
+    lang: 'Bahasa Khmer, dengan alfabet sendiri yang berakar dari aksara Pallawa.',
+    cur: { name: 'Riel', code: 'KHR', sym: '៛', note: 'Ekonomi dua mata uang: Riel untuk transaksi kecil dan kembalian, Dolar AS untuk harian, hotel, dan ATM.' },
+    groups: [
+      {
+        t: 'Wilayah', s: '3 kawasan utama',
+        rows: [
+          ['Phnom Penh (ibu kota)', 'Fish Amok, Lok Lak', 'Bon Om Touk (Festival Air, lomba perahu naga)', 'Khmer', 'Krama (syal kotak-kotak), ukiran perak'],
+          ['Siem Reap (utara)', 'Bai Sach Chrouk, Num Banh Chok', 'Tarian Apsara, Choul Chnam Thmey (Tahun Baru Khmer)', 'Khmer', 'Miniatur ukiran Angkor Wat, sutra emas Khmer'],
+          ['Kampot, Kep & pesisir (selatan)', 'Kepiting lada hijau Kampot, Kuy Teav', 'Panen garam laut dan lada organik pesisir', 'Khmer', 'Lada Kampot, garam laut Kampot, gula aren palem'],
+        ],
+      },
+    ],
+  },
+
+  timorleste: {
+    fact: 'Negara termuda di Asia Tenggara (merdeka 2002) dan anggota termuda ASEAN; memakai Dolar AS sebagai mata uang resmi.',
+    cityFact: 'Di ujung timur Teluk Dili berdiri patung Cristo Rei setinggi 27 meter, hadiah pemerintah Indonesia tahun 1996, salah satu patung Yesus tertinggi di dunia.',
+    lang: 'Bahasa Tetun dan Portugis resmi; Indonesia dan Inggris berstatus bahasa kerja.',
+    cur: { name: 'Dolar Amerika Serikat', code: 'USD', sym: 'US$', note: 'Dipakai penuh sejak 2000, disertai koin centavos lokal yang nilainya setara sen Dolar AS.' },
+    groups: [
+      {
+        t: 'Munisipalitas', s: '6 kawasan utama',
+        rows: [
+          ['Dili (ibu kota)', "Ikan Sabuko, Batar Da'an", 'Tarian Tebe-Tebe dan Likurai, budaya Katolik Portugis', 'Tetun Dili, Portugis, Indonesia', 'Kain tenun Tais, miniatur Cristo Rei'],
+          ['Ermera & Ainaro (pegunungan)', 'Tukir (daging panggang dalam bambu), Feijoada', 'Rumah adat suci Uma Lulik', 'Tetun Terik, Mambae', 'Kopi organik Timor, kain Tais pegunungan'],
+          ['Baucau & Lautém (timur)', 'Tapai, ikan laut bakar, olahan kelapa', 'Festival panen laut Mechi', 'Makasae, Fataluku, Tetun', 'Anyaman daun lontar, ukiran kayu dan tanduk kerbau'],
+          ['Oecusse (eksklave barat)', "Se'i daging, jagung bose", 'Upacara adat masyarakat Dawan (Atoni)', 'Baikeno (Uab Meto), Tetun', 'Tenun ikat Oecusse, madu hutan'],
+        ],
+        note: 'Munisipalitas lain: Aileu, Covalima, Liquiçá, Manatuto, Manufahi, Viqueque. Gunung Tatamailau (2.986 mdpl) adalah titik tertinggi. Oecusse adalah tempat pendaratan pertama bangsa Portugis di Timor pada 1515.',
+      },
+    ],
+  },
+};
+
+const CURRENCY = [
+  ['indonesia', 'Rupiah', 'IDR', 'Rp', 'Uang kertas Rp1.000–Rp100.000 dan koin; QRIS sudah terhubung dengan Malaysia, Thailand, dan Singapura.'],
+  ['malaysia', 'Ringgit Malaysia', 'MYR', 'RM', 'Namanya berarti "bergerigi", merujuk tepi koin perak Spanyol zaman dulu.'],
+  ['singapura', 'Dolar Singapura', 'SGD', 'S$', 'Nilai tukar terkuat di ASEAN; dipatok 1:1 dengan Dolar Brunei.'],
+  ['thailand', 'Baht', 'THB', '฿', 'Semua pecahan bergambar Raja Thailand; menghormati uang bergambar raja adalah aturan penting.'],
+  ['filipina', 'Peso Filipina', 'PHP', '₱', 'Satu-satunya negara Asia yang memakai istilah Peso karena sejarah kolonial Spanyol.'],
+  ['brunei', 'Dolar Brunei', 'BND', 'B$', 'Currency Interchangeability Agreement dengan Singapura: kedua mata uang bisa dipakai di kedua negara.'],
+  ['vietnam', 'Dong', 'VND', '₫', 'Nominal besar ₫1.000–₫500.000; uang kertas berbahan polimer tahan air.'],
+  ['laos', 'Kip', 'LAK', '₭', 'Baht Thailand dan Dolar AS sering diterima di kota wisata, tetapi Kip tetap resmi.'],
+  ['myanmar', 'Kyat', 'MMK', 'K', 'Diucapkan "chat"; Dolar AS harus mulus (crisp notes) untuk hotel dan transaksi wisata.'],
+  ['kamboja', 'Riel', 'KHR', '៛', 'Dua mata uang: Riel untuk kembalian, Dolar AS untuk transaksi harian dan ATM.'],
+  ['timorleste', 'Dolar Amerika Serikat', 'USD', 'US$', 'Resmi sejak 2000, ditambah koin centavos lokal setara sen Dolar AS.'],
+];
+
+const CURRENCY_FACTS = [
+  'Dolar Singapura (SGD) dan Dolar Brunei (BND) punya nilai tukar tertinggi di ASEAN.',
+  'Dong Vietnam (VND) dan Kip Laos (LAK) punya angka nominal terbesar per unit.',
+  'Indonesia, Malaysia, Thailand, dan Singapura sudah menghubungkan QR nasional: QRIS, DuitNow, PromptPay, PayNow.',
+  'Karena itu wisatawan bisa membayar dengan aplikasi bank negaranya tanpa menukar uang tunai.',
+];
