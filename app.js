@@ -34,6 +34,8 @@ const I18N = {
     'cp.saved': 'Catatan disimpan', 'cp.deleted': 'Catatan dihapus',
     'cp.itemAdded': 'Item ditambahkan', 'cp.itemDeleted': 'Item dihapus',
     'cp.tripSaved': 'Detail trip disimpan', 'cp.edit': 'Ubah', 'cp.delete': 'Hapus',
+    'cp.pickFlag': 'Pilih negara tujuan', 'cp.pickFlagSub': 'Bendera di kartu trip ikut negara ASEAN yang kamu pilih.',
+    'cp.flagSaved': 'Bendera trip diganti', 'cp.tripTo': 'Trip ke {c}',
     'quick.translator': 'Penerjemah Offline', 'quick.translatorSub': 'Indonesia ⇄ Inggris',
     'quick.weather': 'Cuaca', 'quick.weatherSub': 'Bangkok 32°C, Cerah',
     'exp.dest': 'Destinasi Pilihan', 'exp.cities': 'Kota Populer',
@@ -133,6 +135,8 @@ const I18N = {
     'cp.saved': 'Note saved', 'cp.deleted': 'Note deleted',
     'cp.itemAdded': 'Item added', 'cp.itemDeleted': 'Item deleted',
     'cp.tripSaved': 'Trip details saved', 'cp.edit': 'Edit', 'cp.delete': 'Delete',
+    'cp.pickFlag': 'Choose destination', 'cp.pickFlagSub': 'The trip card flag follows the ASEAN country you pick.',
+    'cp.flagSaved': 'Trip flag changed', 'cp.tripTo': 'Trip to {c}',
     'quick.translator': 'Offline Translator', 'quick.translatorSub': 'Indonesian ⇄ English',
     'quick.weather': 'Weather', 'quick.weatherSub': 'Bangkok 32°C, Sunny',
     'exp.dest': 'Featured Places', 'exp.cities': 'Popular Cities',
@@ -726,6 +730,7 @@ function applyLang(lang, save = true) {
   renderPhrases();
   renderGuide();
   renderChecklist();
+  renderFlagGrid();
   renderNotes();
   renderWeather();
   refreshCountry();
@@ -1341,6 +1346,9 @@ const DEFAULT_ITEMS = [
 const trip = loadJSON('navora:trip', null) || { title: null, date: null, flag: '🇹🇭', items: DEFAULT_ITEMS.map(x => ({ ...x })) };
 if (!Array.isArray(trip.items)) trip.items = DEFAULT_ITEMS.map(x => ({ ...x }));
 if (!trip.flag) trip.flag = '🇹🇭';
+if (!trip.country || !COUNTRIES[trip.country]) {
+  trip.country = Object.keys(COUNTRIES).find(k => COUNTRIES[k].flag === trip.flag) || 'thailand';
+}
 
 let notes = loadJSON('navora:notes', null);
 if (!Array.isArray(notes)) {
@@ -1350,7 +1358,9 @@ if (!Array.isArray(notes)) {
   ];
 }
 
-const tripTitleText = () => trip.title || t('cp.trip');
+const tripTitleText = () => trip.title || (COUNTRIES[trip.country]
+  ? fill(t('cp.tripTo'), { c: cname(COUNTRIES[trip.country]) })
+  : t('cp.trip'));
 const tripDateText = () => trip.date || t('cp.date');
 const itemText = it => it.text || (it.key ? t(it.key) : '');
 const noteText = (n, f) => n[f] || (n[f + 'Key'] ? t(n[f + 'Key']) : '');
@@ -1379,6 +1389,16 @@ function renderChecklist() {
       <button class="mini mini--danger" data-del aria-label="${t('cp.delete')}"><svg><use href="#ic-trash"/></svg></button>
     </li>`).join('');
   updateChecklist();
+}
+
+function renderFlagGrid() {
+  const box = $('#flagGrid');
+  if (!box) return;
+  box.innerHTML = Object.entries(COUNTRIES).map(([k, c]) => `
+    <button class="flag-opt ${k === trip.country ? 'is-active' : ''}" data-flag="${k}">
+      <span class="flag-lg">${c.flag}</span>
+      <span>${esc(cname(c))}</span>
+    </button>`).join('');
 }
 
 function renderNotes() {
@@ -1536,6 +1556,23 @@ $('#noteList').addEventListener('click', e => {
 $('#newTrip').addEventListener('click', () => openEditor('note'));
 $('#addNote').addEventListener('click', () => openEditor('note'));
 $('#addItem').addEventListener('click', () => openEditor('item'));
+$('#tripFlag').addEventListener('click', () => { renderFlagGrid(); openPanel('flag'); });
+$('#flagBackdrop').addEventListener('click', () => closePanel('flag'));
+$('#flagClose').addEventListener('click', () => closePanel('flag'));
+$('#flagGrid').addEventListener('click', e => {
+  const b = e.target.closest('[data-flag]');
+  if (!b) return;
+  const k = b.dataset.flag;
+  if (!COUNTRIES[k]) return;
+  trip.country = k;
+  trip.flag = COUNTRIES[k].flag;
+  trip.title = null;
+  saveJSON('navora:trip', trip);
+  renderChecklist();
+  renderFlagGrid();
+  closePanel('flag');
+  toast(t('cp.flagSaved'));
+});
 $('#editTrip').addEventListener('click', () => openEditor('trip'));
 $('#tripDetail').addEventListener('click', () => openEditor('trip'));
 
@@ -1673,6 +1710,7 @@ $$('[data-back]').forEach(b => b.addEventListener('click', () => closePush()));
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('#editSheet') && !$('#editSheet').hidden) { editCtx = null; closePanel('edit'); return; }
+  if ($('#flagSheet') && !$('#flagSheet').hidden) { closePanel('flag'); return; }
   if (!$('#langSheet').hidden) { closeSheet(); return; }
   if (!$('#suggest').hidden) { $('#suggest').hidden = true; return; }
   closePush();

@@ -245,7 +245,7 @@
 
       <div class="trip-card">
         <div class="trip-card__head">
-          <span class="flag-lg" id="tripFlag">🇹🇭</span>
+          <button class="flag-lg flag-btn" id="tripFlag" aria-label="Ganti bendera negara tujuan" title="Ganti bendera">🇹🇭</button>
           <div>
             <h3 id="tripTitle">Trip ke Thailand</h3>
             <p id="tripDate">12 – 18 Mei 2025</p>
@@ -484,6 +484,16 @@
       <button class="lang-opt is-active" data-set-lang="id"><span class="flag-sm">🇮🇩</span><span>Indonesia</span><svg class="lang-opt__check"><use href="#ic-check"/></svg></button>
       <button class="lang-opt" data-set-lang="en"><span class="flag-sm">🇬🇧</span><span>English</span><svg class="lang-opt__check"><use href="#ic-check"/></svg></button>
       <button class="btn btn--teal sheet__close" data-close-sheet data-i18n="common.close">Tutup</button>
+    </div>
+
+    <!-- ---------- PANEL BENDERA NEGARA ---------- -->
+    <div class="sheet-backdrop" id="flagBackdrop" hidden></div>
+    <div class="sheet" id="flagSheet" hidden role="dialog" aria-modal="true" aria-labelledby="flagSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="flagSheetTitle" data-i18n="cp.pickFlag">Pilih negara tujuan</h3>
+      <p class="sheet__sub" data-i18n="cp.pickFlagSub">Bendera di kartu trip ikut negara ASEAN yang kamu pilih.</p>
+      <div class="flag-grid" id="flagGrid"></div>
+      <button class="btn btn--teal sheet__close" id="flagClose" data-i18n="common.close">Tutup</button>
     </div>
 
     <!-- ---------- PANEL EDIT (catatan / checklist / trip) ---------- -->
