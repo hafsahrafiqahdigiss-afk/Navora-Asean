@@ -156,6 +156,36 @@ const I18N = {
     'toast.translated': 'Teks diterjemahkan', 'toast.phraseDone': 'Frasa diterjemahkan',
     'toast.soonTpl': '{x} segera hadir',
     'toast.emptyResult': 'Tidak ada hasil untuk “{q}”.',
+    'friends.open': 'Cari Teman', 'friends.title': 'Cari Teman',
+    'friends.sub': 'Cari akun teman yang sudah daftar di NAVORA, kirim permintaan, lalu lihat lokasi teman di peta bila dia membagikannya.',
+    'friends.email': 'Email asli untuk terhubung online', 'friends.pass': 'Kata sandi akun ini',
+    'friends.connectBtn': 'Hubungkan / Masuk Online',
+    'friends.connectHint': 'Pakai email asli yang sama dengan temanmu. Bila email baru, akun online dibuat dari email dan kata sandi ini.',
+    'friends.connecting': 'Menghubungkan…', 'friends.connected': 'Terhubung online. Sekarang kamu bisa mencari teman.',
+    'friends.connectedAs': 'Terhubung sebagai {n}.',
+    'friends.share': 'Bagikan lokasiku di peta', 'friends.shareHint': 'Hanya teman yang sudah terhubung yang bisa melihat lokasimu.',
+    'friends.shareOn': 'Lokasi dibagikan ke teman.', 'friends.shareOff': 'Lokasi tidak dibagikan lagi.',
+    'friends.searchLabel': 'Cari nama atau email teman', 'friends.searchPh': 'Nama teman atau email persis',
+    'friends.search': 'Cari', 'friends.incoming': 'Permintaan masuk', 'friends.myFriends': 'Teman saya',
+    'friends.add': 'Tambah Teman', 'friends.accept': 'Terima', 'friends.reject': 'Tolak',
+    'friends.sent': 'Permintaan terkirim', 'friends.friend': 'Teman', 'friends.remove': 'Hapus',
+    'friends.cancelReq': 'Batalkan', 'friends.showMap': 'Lihat di Peta',
+    'friends.fallbackName': 'Teman', 'friends.foundAccount': 'Akun NAVORA',
+    'friends.wantsFriend': 'Ingin berteman denganmu',
+    'friends.noResult': 'Tidak ada akun yang cocok. Coba nama lain atau tulis email persis temanmu.',
+    'friends.noIncoming': 'Belum ada permintaan masuk.',
+    'friends.noFriends': 'Belum ada teman. Cari temanmu di atas, lalu ketuk Tambah Teman.',
+    'friends.needOnline': 'Hubungkan dulu email aslimu di atas supaya bisa saling mencari dengan teman di perangkat lain.',
+    'friends.needOnlineMsg': 'Hubungkan email aslimu dulu di bagian atas panel ini.',
+    'friends.errFields': 'Email dan kata sandi wajib diisi.',
+    'friends.errBad': 'Email atau kata sandi salah, atau email ini sudah dipakai akun lain.',
+    'friends.errShort': 'Tulis minimal 2 huruf, atau email persis temanmu.',
+    'friends.errLoad': 'Tidak bisa memuat teman. Periksa internet, lalu coba lagi.',
+    'friends.errSend': 'Gagal mengirim. Coba lagi sebentar.',
+    'friends.reqSent': 'Permintaan teman terkirim', 'friends.nowFriends': 'Kamu sekarang berteman.',
+    'friends.removed': 'Teman dihapus', 'friends.locNotShared': 'Teman belum membagikan lokasi.',
+    'friends.noGps': 'Lokasi tidak bisa dibaca di perangkat ini. Izinkan akses lokasi dulu.',
+    'friends.offline': 'Penyimpanan online belum tersambung.',
   },
   en: {
     'nav.map': 'Map', 'nav.explore': 'Explore', 'nav.journal': 'Journal',
@@ -306,6 +336,36 @@ const I18N = {
     'toast.translated': 'Text translated', 'toast.phraseDone': 'Phrase translated',
     'toast.soonTpl': '{x} coming soon',
     'toast.emptyResult': 'No results for “{q}”.',
+    'friends.open': 'Find Friends', 'friends.title': 'Find Friends',
+    'friends.sub': 'Search for a friend account in NAVORA, send a request, then see your friend on the map when they share location.',
+    'friends.email': 'Real email to connect online', 'friends.pass': 'Password for this account',
+    'friends.connectBtn': 'Connect / Sign in Online',
+    'friends.connectHint': 'Use the same real email as your friend. If the email is new, an online account is created from it.',
+    'friends.connecting': 'Connecting…', 'friends.connected': 'Connected online. You can search for friends now.',
+    'friends.connectedAs': 'Connected as {n}.',
+    'friends.share': 'Share my location on the map', 'friends.shareHint': 'Only connected friends can see your location.',
+    'friends.shareOn': 'Location shared with friends.', 'friends.shareOff': 'Location is no longer shared.',
+    'friends.searchLabel': 'Search a friend by name or email', 'friends.searchPh': 'Friend name or exact email',
+    'friends.search': 'Search', 'friends.incoming': 'Incoming requests', 'friends.myFriends': 'My Friends',
+    'friends.add': 'Add Friend', 'friends.accept': 'Accept', 'friends.reject': 'Decline',
+    'friends.sent': 'Request sent', 'friends.friend': 'Friend', 'friends.remove': 'Remove',
+    'friends.cancelReq': 'Cancel', 'friends.showMap': 'View on Map',
+    'friends.fallbackName': 'Friend', 'friends.foundAccount': 'NAVORA account',
+    'friends.wantsFriend': 'Wants to be your friend',
+    'friends.noResult': 'No matching account. Try another name or type your friend exact email.',
+    'friends.noIncoming': 'No incoming requests yet.',
+    'friends.noFriends': 'No friends yet. Search above, then tap Add Friend.',
+    'friends.needOnline': 'Connect your real email above first so you can find each other on other devices.',
+    'friends.needOnlineMsg': 'Connect your real email first at the top of this panel.',
+    'friends.errFields': 'Email and password are required.',
+    'friends.errBad': 'Wrong email or password, or this email is used by another account.',
+    'friends.errShort': 'Type at least 2 letters, or your friend exact email.',
+    'friends.errLoad': 'Could not load friends. Check your connection and try again.',
+    'friends.errSend': 'Failed to send. Try again in a moment.',
+    'friends.reqSent': 'Friend request sent', 'friends.nowFriends': 'You are now friends.',
+    'friends.removed': 'Friend removed', 'friends.locNotShared': 'This friend has not shared location.',
+    'friends.noGps': 'Location cannot be read on this device. Allow location access first.',
+    'friends.offline': 'Online storage is not connected yet.',
   },
 };
 
@@ -861,6 +921,7 @@ function applyLang(lang, save = true) {
   renderWeather();
   renderSavedPanel();
   renderDestNotes();
+  if (typeof renderFriendsPanel === 'function') renderFriendsPanel();
   syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
@@ -3168,6 +3229,275 @@ function admClose() {
 })();
 
 /* ============================================================
+   CARI TEMAN (Supabase: search_profiles, friendships, locations)
+   Akun gerbang di perangkat ini tetap dipakai untuk masuk aplikasi.
+   Di panel ini pengguna menghubungkan email asli secara online,
+   supaya bisa saling mencari dengan teman di perangkat lain.
+   ============================================================ */
+let friendUid = null;
+let friendRows = [];
+let friendNames = {};
+let friendLocTimer = null;
+let friendWatchId = null;
+let friendSharing = false;
+const friendMarkers = {};
+
+function friendsMsg(text) {
+  const el = $('#friendsMsg');
+  if (!el) return;
+  el.hidden = !text;
+  el.textContent = text || '';
+}
+function openFriendsSheet() {
+  const back = $('#friendsBackdrop'), sheet = $('#friendsSheet');
+  if (!sheet) return;
+  back.hidden = false; sheet.hidden = false;
+  requestAnimationFrame(() => { back.classList.add('is-open'); sheet.classList.add('is-open'); });
+  if (friendUid) friendsLoad();
+  else {
+    const u = currentUser();
+    if (u && u.email && u.email.includes('@')) { const inp = $('#friendsEmail'); if (inp && !inp.value) inp.value = u.email; }
+    renderFriendsPanel();
+  }
+}
+function closeFriendsSheet() {
+  const back = $('#friendsBackdrop'), sheet = $('#friendsSheet');
+  if (!sheet || sheet.hidden) return;
+  back.classList.remove('is-open'); sheet.classList.remove('is-open');
+  setTimeout(() => { if (!sheet.classList.contains('is-open')) { sheet.hidden = true; back.hidden = true; } }, 320);
+}
+async function friendsEnsureUser() {
+  if (!sb) return null;
+  const du = await sb.auth.getUser();
+  if (du.data && du.data.user) { friendUid = du.data.user.id; return du.data.user; }
+  return null;
+}
+async function friendsConnect(email, pass) {
+  if (!sb) throw new Error(t('friends.offline'));
+  email = String(email || '').trim().toLowerCase();
+  if (!email || !pass) throw new Error(t('friends.errFields'));
+  let r = await sb.auth.signInWithPassword({ email, password: pass });
+  if (r.error) {
+    const nm = (currentUser() && currentUser().name) || email.split('@')[0];
+    r = await sb.auth.signUp({ email, password: pass, options: { data: { name: nm } } });
+    if (r.error) throw new Error(t('friends.errBad'));
+    if (!r.data.user) throw new Error(t('friends.errBad'));
+  }
+  const du = await sb.auth.getUser();
+  const user = (du.data && du.data.user) || r.data.user;
+  if (!user) throw new Error(t('friends.errBad'));
+  try { localStorage.setItem('navora:friends-email', email); } catch {}
+  friendUid = user.id;
+  return user;
+}
+async function friendsLoad() {
+  const status = $('#friendsStatus'), shareRow = $('#friendsShareRow');
+  const me = await friendsEnsureUser();
+  const connected = !!me;
+  if ($('#friendsConnectForm')) $('#friendsConnectForm').style.display = connected ? 'none' : '';
+  if (shareRow) shareRow.hidden = !connected;
+  if (status) {
+    status.hidden = !connected;
+    if (connected) status.textContent = fill(t('friends.connectedAs'), { n: me.email || '' });
+  }
+  if (!connected) { renderFriendsPanel(); return; }
+  friendsMsg('');
+  const { data, error } = await sb.from('friendships').select('*');
+  if (error) { friendsMsg(t('friends.errLoad')); return; }
+  friendRows = data || [];
+  const ids = [...new Set(friendRows.map(f => f.requester_id === friendUid ? f.addressee_id : f.requester_id))];
+  friendNames = {};
+  if (ids.length) {
+    const { data: profs } = await sb.rpc('friend_profiles', { ids });
+    (profs || []).forEach(p => { friendNames[p.id] = p.display_name || t('friends.fallbackName'); });
+  }
+  renderFriendsPanel();
+}
+function friendOther(f) { return f.requester_id === friendUid ? f.addressee_id : f.requester_id; }
+function friendRelation(otherId) {
+  return friendRows.find(f => f.requester_id === friendUid && f.addressee_id === otherId)
+    || friendRows.find(f => f.requester_id === otherId && f.addressee_id === friendUid) || null;
+}
+function friendActionHtml(p) {
+  const rel = friendRelation(p.id);
+  if (!rel) return `<button type="button" class="friend-btn" data-friend-add="${esc(p.id)}">${esc(t('friends.add'))}</button>`;
+  if (rel.status === 'accepted') return `<span class="friend-btn friend-btn--soft">${esc(t('friends.friend'))}</span>`;
+  if (rel.requester_id === friendUid) return `<span class="friend-btn friend-btn--ghost">${esc(t('friends.sent'))}</span>`;
+  return `<button type="button" class="friend-btn" data-friend-accept="${esc(p.id)}">${esc(t('friends.accept'))}</button>`;
+}
+function renderFriendsPanel(results) {
+  const list = $('#friendsList'), inbox = $('#friendsIncoming'), res = $('#friendsResults');
+  if (!list) return;
+  const connected = !!friendUid;
+  if (res) {
+    if (!connected) res.innerHTML = `<p class="friends-empty">${esc(t('friends.needOnline'))}</p>`;
+    else if (results === undefined) res.innerHTML = '';
+    else if (!results.length) res.innerHTML = `<p class="friends-empty">${esc(t('friends.noResult'))}</p>`;
+    else res.innerHTML = results.map(p => `
+      <div class="friend-row"><span class="friend-avatar">${esc((p.display_name || '?').trim().charAt(0).toUpperCase())}</span>
+      <span class="friend-row__txt"><b>${esc(p.display_name || t('friends.fallbackName'))}</b><small>${esc(t('friends.foundAccount'))}</small></span>${friendActionHtml(p)}</div>`).join('');
+  }
+  const incoming = friendRows.filter(f => f.status === 'pending' && f.addressee_id === friendUid);
+  if (inbox) inbox.innerHTML = !connected
+    ? `<p class="friends-empty">${esc(t('friends.needOnline'))}</p>`
+    : incoming.length ? incoming.map(f => {
+        const id = f.requester_id, nm = friendNames[id] || t('friends.fallbackName');
+        return `<div class="friend-row"><span class="friend-avatar">${esc(nm.trim().charAt(0).toUpperCase())}</span>
+        <span class="friend-row__txt"><b>${esc(nm)}</b><small>${esc(t('friends.wantsFriend'))}</small></span>
+        <button type="button" class="friend-btn" data-friend-accept="${esc(id)}">${esc(t('friends.accept'))}</button>
+        <button type="button" class="friend-btn friend-btn--ghost" data-friend-reject="${esc(id)}">${esc(t('friends.reject'))}</button></div>`;
+      }).join('')
+    : `<p class="friends-empty">${esc(t('friends.noIncoming'))}</p>`;
+  const accepted = friendRows.filter(f => f.status === 'accepted');
+  const sent = friendRows.filter(f => f.status === 'pending' && f.requester_id === friendUid);
+  const badge = $('#friendsBadge');
+  if (badge) badge.hidden = !incoming.length;
+  list.innerHTML = !connected
+    ? `<p class="friends-empty">${esc(t('friends.needOnline'))}</p>`
+    : (accepted.length || sent.length) ? [
+        ...accepted.map(f => { const id = friendOther(f), nm = friendNames[id] || t('friends.fallbackName');
+          return `<div class="friend-row"><span class="friend-avatar">${esc(nm.trim().charAt(0).toUpperCase())}</span>
+          <span class="friend-row__txt"><b>${esc(nm)}</b><small>${esc(t('friends.friend'))}</small></span>
+          <button type="button" class="friend-btn friend-btn--soft" data-friend-show="${esc(id)}">${esc(t('friends.showMap'))}</button>
+          <button type="button" class="friend-btn friend-btn--ghost" data-friend-remove="${esc(id)}">${esc(t('friends.remove'))}</button></div>`; }),
+        ...sent.map(f => { const id = friendOther(f), nm = friendNames[id] || t('friends.fallbackName');
+          return `<div class="friend-row"><span class="friend-avatar">${esc(nm.trim().charAt(0).toUpperCase())}</span>
+          <span class="friend-row__txt"><b>${esc(nm)}</b><small>${esc(t('friends.sent'))}</small></span>
+          <button type="button" class="friend-btn friend-btn--ghost" data-friend-remove="${esc(id)}">${esc(t('friends.cancelReq'))}</button></div>`; }),
+      ].join('')
+    : `<p class="friends-empty">${esc(t('friends.noFriends'))}</p>`;
+  renderFriendLocations();
+}
+async function friendsSend(toId) {
+  if (!sb || !friendUid) return;
+  const { error } = await sb.from('friendships').insert({ requester_id: friendUid, addressee_id: toId, status: 'pending' });
+  if (error) { friendsMsg(t('friends.errSend')); return; }
+  toast(t('friends.reqSent'));
+  friendsLoad();
+}
+async function friendsAccept(fromId) {
+  if (!sb || !friendUid) return;
+  const { error } = await sb.from('friendships')
+    .update({ status: 'accepted' })
+    .eq('requester_id', fromId).eq('addressee_id', friendUid).eq('status', 'pending');
+  if (error) { friendsMsg(t('friends.errSend')); return; }
+  toast(t('friends.nowFriends'));
+  friendsLoad();
+}
+async function friendsRemove(otherId) {
+  if (!sb || !friendUid) return;
+  const rel = friendRelation(otherId);
+  if (!rel) return;
+  const { error } = await sb.from('friendships')
+    .delete().eq('requester_id', rel.requester_id).eq('addressee_id', rel.addressee_id);
+  if (error) { friendsMsg(t('friends.errSend')); return; }
+  if (friendMarkers[otherId] && map) { map.removeLayer(friendMarkers[otherId]); delete friendMarkers[otherId]; }
+  toast(t('friends.removed'));
+  friendsLoad();
+}
+async function friendsSearch(q) {
+  q = String(q || '').trim();
+  if (!sb) { friendsMsg(t('friends.offline')); return; }
+  if (!friendUid) { friendsMsg(t('friends.needOnlineMsg')); return; }
+  if (q.length < 2) { friendsMsg(t('friends.errShort')); return; }
+  friendsMsg('');
+  const { data, error } = await sb.rpc('search_profiles', { q });
+  if (error) { friendsMsg(t('friends.errLoad')); return; }
+  renderFriendsPanel(data || []);
+}
+async function friendsSetSharing(on) {
+  const btn = $('#friendsShareBtn');
+  if (!sb || !friendUid) { friendsMsg(t('friends.needOnlineMsg')); return; }
+  friendSharing = !!on;
+  if (btn) { btn.classList.toggle('is-on', friendSharing); btn.setAttribute('aria-checked', String(friendSharing)); }
+  if (!friendSharing) {
+    if (friendWatchId !== null && navigator.geolocation) { navigator.geolocation.clearWatch(friendWatchId); friendWatchId = null; }
+    await sb.from('locations').upsert({ user_id: friendUid, lat: null, lng: null, sharing: false, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+    toast(t('friends.shareOff'));
+    return;
+  }
+  if (!navigator.geolocation) { friendSharing = false; if (btn) { btn.classList.remove('is-on'); btn.setAttribute('aria-checked', 'false'); } friendsMsg(t('friends.noGps')); return; }
+  toast(t('friends.shareOn'));
+  const push = async pos => {
+    await sb.from('locations').upsert({ user_id: friendUid, lat: pos.coords.latitude, lng: pos.coords.longitude, sharing: true, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+  };
+  navigator.geolocation.getCurrentPosition(push, () => friendsMsg(t('friends.noGps')), { enableHighAccuracy: true, timeout: 12000 });
+  if (friendWatchId !== null) navigator.geolocation.clearWatch(friendWatchId);
+  friendWatchId = navigator.geolocation.watchPosition(push, () => {}, { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 });
+}
+async function renderFriendLocations() {
+  if (!map || !sb || !friendUid || typeof L === 'undefined') return;
+  const accepted = friendRows.filter(f => f.status === 'accepted').map(f => friendOther(f));
+  Object.keys(friendMarkers).forEach(id => {
+    if (!accepted.includes(id)) { map.removeLayer(friendMarkers[id]); delete friendMarkers[id]; }
+  });
+  if (!accepted.length) return;
+  const { data } = await sb.from('locations').select('*').in('user_id', accepted);
+  (data || []).forEach(loc => {
+    if (!loc.sharing || !Number.isFinite(loc.lat) || !Number.isFinite(loc.lng)) return;
+    const nm = friendNames[loc.user_id] || t('friends.fallbackName');
+    const icon = L.divIcon({ className: 'friend-pin', html: `<div class="friend-pin__bubble"><span>${esc(nm.trim().charAt(0).toUpperCase())}</span></div>`, iconSize: [34, 34], iconAnchor: [17, 32] });
+    if (friendMarkers[loc.user_id]) {
+      friendMarkers[loc.user_id].setLatLng([loc.lat, loc.lng]);
+      friendMarkers[loc.user_id].setIcon(icon);
+    } else {
+      friendMarkers[loc.user_id] = L.marker([loc.lat, loc.lng], { icon })
+        .addTo(map).bindTooltip(`<div class="pin-temp">👤 ${esc(nm)}</div>`, { direction: 'top', offset: [0, -32], opacity: 1, className: 'pin-tip' });
+    }
+  });
+}
+function friendsStartPolling() {
+  if (friendLocTimer) return;
+  friendLocTimer = setInterval(() => { if (friendUid && state.tab === 'peta') renderFriendLocations(); }, 60000);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-open-friends]') || e.target.closest('#friendsMapBtn')) { openFriendsSheet(); return; }
+  if (e.target.closest('#friendsBackdrop') || e.target.closest('[data-close-friends]')) { closeFriendsSheet(); return; }
+  const add = e.target.closest('[data-friend-add]'); if (add) { friendsSend(add.dataset.friendAdd); return; }
+  const acc = e.target.closest('[data-friend-accept]'); if (acc) { friendsAccept(acc.dataset.friendAccept); return; }
+  const rej = e.target.closest('[data-friend-reject]'); if (rej) { friendsRemove(rej.dataset.friendReject); return; }
+  const rem = e.target.closest('[data-friend-remove]'); if (rem) { friendsRemove(rem.dataset.friendRemove); return; }
+  const show = e.target.closest('[data-friend-show]');
+  if (show) {
+    const id = show.dataset.friendShow, m = friendMarkers[id];
+    closeFriendsSheet();
+    showTab('peta');
+    if (m && map) { setTimeout(() => { map.panTo(m.getLatLng(), { animate: true }); m.openTooltip(); }, 150); }
+    else { renderFriendLocations(); toast(t('friends.locNotShared')); }
+  }
+});
+const _friendsConnectForm = $('#friendsConnectForm');
+if (_friendsConnectForm) _friendsConnectForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  friendsMsg(t('friends.connecting'));
+  try {
+    await friendsConnect($('#friendsEmail').value, $('#friendsPass').value);
+    friendsMsg('');
+    await friendsLoad();
+    friendsSyncShareToggle();
+    toast(t('friends.connected'));
+  } catch (err) { friendsMsg((err && err.message) || t('friends.errBad')); }
+});
+const _friendsSearchForm = $('#friendsSearchForm');
+if (_friendsSearchForm) _friendsSearchForm.addEventListener('submit', e => {
+  e.preventDefault(); friendsSearch($('#friendsQuery').value);
+});
+const friendsShareBtn = $('#friendsShareBtn');
+if (friendsShareBtn) friendsShareBtn.addEventListener('click', () => friendsSetSharing(!friendSharing));
+async function friendsSyncShareToggle() {
+  if (!sb || !friendUid) return;
+  const { data } = await sb.from('locations').select('sharing').eq('user_id', friendUid).maybeSingle();
+  friendSharing = !!(data && data.sharing);
+  const btn = $('#friendsShareBtn');
+  if (btn) { btn.classList.toggle('is-on', friendSharing); btn.setAttribute('aria-checked', String(friendSharing)); }
+  if (friendSharing && navigator.geolocation && friendWatchId === null) {
+    const push = async pos => { await sb.from('locations').upsert({ user_id: friendUid, lat: pos.coords.latitude, lng: pos.coords.longitude, sharing: true, updated_at: new Date().toISOString() }, { onConflict: 'user_id' }); };
+    friendWatchId = navigator.geolocation.watchPosition(push, () => {}, { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 });
+  }
+}
+
+
+/* ============================================================
    INIT
    ============================================================ */
 (function init() {
@@ -3187,6 +3517,8 @@ function admClose() {
   renderWorldClock();
   renderWeather();
   loadJournal();
+  friendsEnsureUser().then(u => { if (u) { friendsLoad(); friendsSyncShareToggle(); } });
+  friendsStartPolling();
   ensureAdminFlag();
   loadGuideEntries();
   initMap();
