@@ -2180,7 +2180,7 @@ function admClose() {
   let taps = [];
   const tap = () => {
     const now = Date.now();
-    taps = taps.filter(t => now - t <= 900);
+    taps = taps.filter(t => now - t <= 3500);
     taps.push(now);
     if (taps.length >= 7) { taps = []; openAdmin(); }
   };
