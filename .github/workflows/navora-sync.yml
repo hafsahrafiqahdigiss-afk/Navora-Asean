@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "20 2 * * *"
   workflow_dispatch:
+    inputs:
+      args:
+        description: "Argumen tambahan untuk sync_navora.py (mis. --capitals atau --only culture)"
+        required: false
+        default: ""
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -17,12 +22,12 @@ jobs:
         run: |
           python3 - << 'PY'
           import gzip, urllib.request, pathlib
-          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync1-1797341749/eb230b02/sync_navora.py.gz"
+          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync1-1797341749/a0bc4c67/sync_navora.py.gz"
           pathlib.Path("sync_navora.py").write_bytes(gzip.decompress(urllib.request.urlopen(url, timeout=60).read()))
           print("skrip siap")
           PY
       - name: Sinkronisasi hotel OSM dan budaya Wikipedia
-        run: python3 sync_navora.py
+        run: python3 sync_navora.py ${{ github.event.inputs.args }}
       - name: Commit hasil sinkronisasi
         run: |
           git config user.name "github-actions[bot]"
