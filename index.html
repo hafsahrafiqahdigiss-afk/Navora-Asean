@@ -691,7 +691,7 @@
       <p class="sheet__sub" data-i18n="friends.sub">Cari akun teman yang sudah daftar di NAVORA, kirim permintaan, lalu lihat lokasi teman di peta bila dia membagikannya.</p>
       <p class="friends-status" id="friendsStatus" hidden></p>
       <form id="friendsConnectForm" class="friends-connect">
-        <label class="field"><small data-i18n="friends.email">Email asli untuk terhubung online</small><input id="friendsEmail" type="email" autocomplete="email" placeholder="nama@email.com"></label>
+        <label class="field"><small data-i18n="friends.email">Email asli untuk terhubung online</small><input id="friendsEmail" type="text" inputmode="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nama@email.com"></label>
         <label class="field"><small data-i18n="friends.pass">Kata sandi akun ini</small><input id="friendsPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
         <p class="auth-msg" id="friendsMsg" role="alert" hidden></p>
         <button class="btn btn--teal" type="submit" data-i18n="friends.connectBtn">Hubungkan / Masuk Online</button>
@@ -733,6 +733,15 @@
         <button class="btn btn--soft" id="postCancel" data-i18n="common.cancel">Batal</button>
         <button class="btn btn--teal" id="postSend" data-i18n="jr.upload">Unggah</button>
       </div>
+    </div>
+
+    <!-- ---------- PANEL LOKASI RINCI WISATA ---------- -->
+    <div class="sheet-backdrop" id="wzLocBackdrop" hidden></div>
+    <div class="sheet" id="wzLocSheet" hidden role="dialog" aria-modal="true" aria-labelledby="wzLocTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="wzLocTitle" data-i18n="wz.locTitle">Lokasi Rinci</h3>
+      <div class="wz-loc" id="wzLocBody"></div>
+      <button class="btn btn--teal sheet__close" type="button" id="wzLocClose" data-i18n="common.close">Tutup</button>
     </div>
 
     <!-- ---------- PANEL KOMENTAR ---------- -->
