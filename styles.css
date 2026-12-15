@@ -1288,3 +1288,5 @@ img{display:block}
 .app.dark .film-tier--mewah{background:#3d2f0e;color:#f0d48a}
 .app.dark .film-tier--sedang{background:#1f3a37;color:#8fd0c7}
 .app.dark .film-tier--hemat{background:#1d3323;color:#9fd6ae}
+
+.jtrav-tagline{font-size:.82rem;opacity:.75;margin:.4rem 0 .5rem;text-align:center}

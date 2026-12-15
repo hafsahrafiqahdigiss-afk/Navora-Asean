@@ -75,6 +75,10 @@ const I18N = {
     'jr.delFail': 'Kamu tidak bisa menghapus postingan ini.',
     'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
     'jr.loading': 'Memuat jurnal...',
+    'jr.mustTag': 'Wajib tulis tagar negara, contoh: #Singapura',
+    'jr.tagHint': 'Wajib ada tagar nama negara, contoh #Singapura atau #Singapore.',
+    'jr.tagFor': 'Postingan hanya dengan tagar #{tag}',
+    'jr.emptyCountry': 'Belum ada postingan dengan tagar #{tag}. Ketuk Unggah untuk mulai.',
     'gd.adminFood': 'Kuliner dari admin', 'gd.adminTradition': 'Tradisi dari admin',
     'gd.adminGift': 'Oleh-oleh rekomendasi', 'gd.adminLang': 'Belajar bahasa',
     'gd.listen': 'Dengarkan', 'gd.listenTip': 'Teks dan suara. Ketuk Dengarkan untuk belajar cara mengucapkannya.',
@@ -295,6 +299,10 @@ const I18N = {
     'jr.delFail': 'You cannot delete this post.',
     'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
     'jr.loading': 'Loading journal...',
+    'jr.mustTag': 'Country hashtag is required, e.g. #Singapore',
+    'jr.tagHint': 'Must include the country hashtag, e.g. #Singapura or #Singapore.',
+    'jr.tagFor': 'Posts with hashtag #{tag} only',
+    'jr.emptyCountry': 'No posts with hashtag #{tag} yet. Tap Upload to start.',
     'gd.adminFood': 'Food from admin', 'gd.adminTradition': 'Traditions from admin',
     'gd.adminGift': 'Recommended souvenirs', 'gd.adminLang': 'Learn the language',
     'gd.listen': 'Listen', 'gd.listenTip': 'Text and audio. Tap Listen to learn how to say it.',
@@ -1796,7 +1804,7 @@ function regionGroupsHtml(g, key) {
 }
 
 function regionsHtml(g, key) {
-  return `<div data-rg-box>
+  return `<div data-rg-box data-rg-country="${esc(key)}">
     <div class="rg-tools">
       <div class="rg-tabs" role="tablist">
         <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
@@ -1810,7 +1818,8 @@ function regionsHtml(g, key) {
     </div>
     <div class="rg-jtrav" data-rg-jpane>
       <div data-jtrav-feed></div>
-      <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload>${t('jr.new')}</button>
+      <p class="jtrav-tagline">${fill(t('jr.tagFor'), { tag: esc(jtTagLabel(key)) })}</p>
+      <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload data-jtrav-country="${esc(key)}">${t('jr.new')}</button>
     </div>
     <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
   </div>`;
@@ -2594,22 +2603,66 @@ function travelerCardHtml(p) {
   </article>`;
 }
 
+
+/* ---------- Jurnal Traveler per negara: hanya postingan dengan tagar negara ---------- */
+const JT_ALIASES = {
+  indonesia: ['indonesia'],
+  malaysia: ['malaysia'],
+  singapura: ['singapura', 'singapore', 'singapure'],
+  filipina: ['filipina', 'philippines', 'philippine', 'pilipinas'],
+  thailand: ['thailand'],
+  vietnam: ['vietnam'],
+  kamboja: ['kamboja', 'cambodia'],
+  laos: ['laos'],
+  myanmar: ['myanmar', 'burma'],
+  brunei: ['brunei'],
+  timorleste: ['timorleste', 'timoreste', 'timorleste', 'timor-leste'],
+};
+const jtNormTag = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/-/g, '');
+function jtTagsOf(text) {
+  const out = new Set();
+  String(text || '').replace(/#([\p{L}\p{N}_-]+)/gu, (m, g) => { out.add(jtNormTag(g)); return m; });
+  return out;
+}
+function jtCountryTags(key) {
+  const c = COUNTRIES[key];
+  const names = [key, c && c.name, c && c.nameEn].filter(Boolean);
+  const set = new Set((JT_ALIASES[key] || []).map(jtNormTag));
+  names.forEach(n => set.add(jtNormTag(n)));
+  return set;
+}
+function jtHasCountryTag(text, key) {
+  const wanted = jtCountryTags(key);
+  if (!wanted.size) return false;
+  const tags = jtTagsOf(text);
+  for (const w of wanted) if (tags.has(w)) return true;
+  return false;
+}
+function jtTagLabel(key) {
+  const c = COUNTRIES[key];
+  return c ? (c.name || key) : key;
+}
+let jtPendingCountry = '';
+
 function renderTravelerFeed(box) {
   const feed = box && box.querySelector('[data-jtrav-feed]');
   if (!feed) return;
+  const key = box.dataset.rgCountry || '';
   const q = (box.dataset.rgQuery || '').trim().toLowerCase();
-  let list = jPosts;
+  // Hanya postingan dengan tagar nama negara ini. Tanpa tagar negara = tidak tampil di sini.
+  let list = key ? jPosts.filter(p => jtHasCountryTag(p.caption, key)) : [];
   if (q) list = list.filter(p => ((p.name || '') + ' ' + (p.caption || '')).toLowerCase().includes(q));
   feed.innerHTML = list.length ? list.map(travelerCardHtml).join('')
-    : `<p class="rg-empty">${t('jr.empty')}</p>`;
+    : `<p class="rg-empty">${fill(t('jr.emptyCountry'), { tag: esc(jtTagLabel(key)) })}</p>`;
 }
 function renderTravelerFeeds() { $$('[data-rg-box]').forEach(renderTravelerFeed); }
 
-function openPostPanel() {
+function openPostPanel(countryKey) {
   if (!CLOUD) return toast(t('jr.offline'));
   const u = currentUser();
   $('#postName').value = (u && u.name) || loadJSON('navora:name', '') || '';
-  $('#postCaption').value = '';
+  $('#postCaption').value = countryKey && COUNTRIES[countryKey]
+    ? ('#' + jtTagLabel(countryKey) + ' ') : '';
   $('#postFile').value = '';
   openPanel('post');
 }
@@ -2644,7 +2697,7 @@ async function deleteJournalPost(id) {
 
 document.addEventListener('click', async e => {
   const up = e.target.closest('[data-jtrav-upload]');
-  if (up) return openPostPanel();
+  if (up) return openPostPanel(up.dataset.jtravCountry || '');
   const feed = e.target.closest('[data-jtrav-feed]');
   if (!feed) return;
   const like = e.target.closest('[data-jlike]');
@@ -2768,6 +2821,9 @@ $('#postSend').addEventListener('click', async () => {
   btn.disabled = true;
   const name = $('#postName').value.trim() || t('jr.guest');
   const caption = $('#postCaption').value.trim();
+  if (![...jtTagsOf(caption)].some(tag => Object.keys(COUNTRIES).some(k => jtCountryTags(k).has(tag)))) {
+    return toast(t('jr.mustTag'));
+  }
   saveJSON('navora:name', name);
   const kind = file.type.startsWith('video') ? 'video' : 'photo';
   const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
