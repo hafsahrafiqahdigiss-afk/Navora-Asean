@@ -68,7 +68,7 @@ const I18N = {
     'jurnal.sub': 'Real Stories, Real Destinations.',
     'jurnal.you': 'Untuk Anda', 'jurnal.follow': 'Mengikuti', 'jurnal.new': 'Terbaru',
     'jr.new': 'Unggah', 'jr.title': 'Unggah foto / video', 'jr.file': 'Foto atau video',
-    'jr.name': 'Nama kamu', 'jr.caption': 'Deskripsi', 'jr.upload': 'Unggah',
+    'jr.caption': 'Deskripsi', 'jr.upload': 'Unggah',
     'jr.uploading': 'Mengunggah...', 'jr.posted': 'Postingan diunggah',
     'jr.failed': 'Gagal. Coba lagi.', 'jr.pickFile': 'Pilih foto atau video dulu.',
     'jr.guest': 'Tamu', 'jr.tooBig': 'File terlalu besar. Maksimal 50 MB.',
@@ -289,7 +289,7 @@ const I18N = {
     'jurnal.sub': 'Real Stories, Real Destinations.',
     'jurnal.you': 'For You', 'jurnal.follow': 'Following', 'jurnal.new': 'Latest',
     'jr.new': 'Upload', 'jr.title': 'Upload photo / video', 'jr.file': 'Photo or video',
-    'jr.name': 'Your name', 'jr.caption': 'Description', 'jr.upload': 'Upload',
+    'jr.caption': 'Description', 'jr.upload': 'Upload',
     'jr.uploading': 'Uploading...', 'jr.posted': 'Post uploaded',
     'jr.failed': 'Failed. Try again.', 'jr.pickFile': 'Choose a photo or video first.',
     'jr.guest': 'Guest', 'jr.tooBig': 'File is too big. Maximum 50 MB.',
@@ -2775,12 +2775,17 @@ function renderTravelerFeed(box) {
 }
 function renderTravelerFeeds() { $$('[data-rg-box]').forEach(renderTravelerFeed); }
 
+function accountDisplayName() {
+  const u = currentUser();
+  if (u && String(u.name || '').trim()) return String(u.name).trim();
+  if (u && String(u.email || '').trim()) return String(u.email).trim().split('@')[0];
+  return t('jr.guest');
+}
+
 function openPostPanel(countryKey) {
   if (!CLOUD) return toast(t('jr.offline'));
-  const u = currentUser();
   const key = countryKey && COUNTRIES[countryKey] ? countryKey : '';
   jtPendingCountry = key;
-  $('#postName').value = (u && u.name) || loadJSON('navora:name', '') || '';
   $('#postCaption').value = key ? ('#' + jtTagLabel(key) + ' ') : '';
   $('#postFile').value = '';
   openPanel('post');
@@ -2942,7 +2947,7 @@ $('#postSend').addEventListener('click', async () => {
   if (jtPendingCountry && COUNTRIES[jtPendingCountry] && !jtHasCountryTag(input.value, jtPendingCountry)) {
     input.value = ('#' + jtTagLabel(jtPendingCountry) + ' ' + input.value.trim()).trim();
   }
-  const name = $('#postName').value.trim() || t('jr.guest');
+  const name = accountDisplayName();
   const caption = input.value.trim();
   // Unggah dari tab Jurnal utama: tagar negara wajib ada, supaya hanya masuk ke negara itu.
   if (![...jtTagsOf(caption)].some(tag => Object.keys(COUNTRIES).some(k => jtCountryTags(k).has(tag)))) {
@@ -2950,7 +2955,6 @@ $('#postSend').addEventListener('click', async () => {
   }
   btn.disabled = true;
   try {
-    saveJSON('navora:name', name);
     const kind = file.type.startsWith('video') ? 'video' : 'photo';
     const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
     const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
