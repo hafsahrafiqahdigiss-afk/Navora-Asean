@@ -113,6 +113,11 @@ TR_PHRASES = [
     "Halo, selamat datang!",
     "Saya tidak mengerti",
     "Sampai jumpa lagi",
+    # Frasa tambahan yang tidak ada di kamus offline, agar cache sinkron dipakai.
+    "Apakah wifi tersedia?",
+    "Bisakah Anda memanggil taksi?",
+    "Kapan sarapan dimulai?",
+    "Restoran halal terdekat?",
 ]
 
 # Sama dengan CULTURE di versi sebelumnya: label negara di app.js.
@@ -581,7 +586,7 @@ def sync_unesco():
             year = 0
         site = {
             "id": g("id_number") or g("unique_number"),
-            "name": g("site"),
+            "name": strip_html(g("site")),
             "year": year,
             "category": g("category") or "Cultural",
             "danger": g("danger") == "1",
@@ -957,9 +962,16 @@ def main():
             cities = cities[:int(args[args.index("--limit") + 1])]
         hotels = sync_hotels(cities)
         if hotels:
+            fresh_count = len(hotels)
+            if "--capitals" in args or "--limit" in args:
+                # Sinkron cepat sebagian kota: gabungkan dengan hotel lama, jangan hapus kota lain.
+                merged = {h.get("id"): h for h in old.get("hotels", []) if isinstance(h, dict) and h.get("id")}
+                for h in hotels:
+                    merged[h["id"]] = h
+                hotels = list(merged.values())
             data["hotels"] = hotels
             data["updated"]["hotels"] = stamp
-            print("hotel tersinkron:", len(hotels))
+            print("hotel tersinkron:", len(hotels), "total (ditarik ulang:", fresh_count, "dari", len(cities), "kota)")
         else:
             print("! tidak ada hotel yang berhasil ditarik; data lama dipertahankan", file=sys.stderr)
     if "culture" in selected:

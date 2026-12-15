@@ -1,11 +1,11 @@
 /* NAVORA — data sinkronisasi API.
- * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-15T14:43:38Z.
+ * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-15T15:02:22Z.
  * Sumber: World Bank (CC BY 4.0), UNESCO World Heritage Centre, OpenStreetMap (ODbL),
  * AeroDataBox (RapidAPI), Azure AI Translator F0, MyMemory, Open-Meteo, Sunrise-Sunset.org,
  * IANA tzdata, Intl.DateTimeFormat, Nager.Date, Wikipedia (CC BY-SA), Wikimedia Commons, Wikidata (CC0).
  */
 window.NAVORA_SYNC = {
- "generatedAt": "2026-12-15T14:43:38Z",
+ "generatedAt": "2026-12-15T15:02:22Z",
  "sources": [
   "World Bank API",
   "UNESCO World Heritage Centre",
@@ -2031,7 +2031,7 @@ window.NAVORA_SYNC = {
    "qid": "Q869",
    "title": "Budaya Thailand",
    "extract": "Budaya Thailand telah berkembang dari waktu ke waktu, dari zaman praglobalisasi pada era Sukhothai, ke yang lebih kontemporer pada era Ayutthaya, yang menyerap segala budaya Asia. Pengaruh kuat budaya India, Tionghoa, dan Asia Tenggara lain masih melekat dalam budaya tradisional Thailand. Buddhisme, Animisme, dan Westernisasi memainkan peran penting dalam membentuk budaya ini.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/6/65/Kinnon_Wat_Phra_Kaew.jpeg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg/1280px-Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/-Nijinsky_in_%22Danse_siamoise%22_from_the_%22Orientales%22-_MET_DP237965.jpg/960px--Nijinsky_in_%22Danse_siamoise%22_from_the_%22Orientales%22-_MET_DP237965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2067,7 +2067,7 @@ window.NAVORA_SYNC = {
    "qid": "Q252",
    "title": "Budaya Indonesia",
    "extract": "Kebudayaan Indonesia adalah seluruh kebudayaan negara, kebudayaan setempat, maupun kebudayaan asing yang telah ada di Indonesia sebelum Indonesia merdeka pada tahun 1945. Budaya Indonesia dapat juga diartikan bahwa Indonesia memiliki beragam suku bangsa dan budaya yang beragam seperti tarian daerah, pakaian adat, dan rumah adat. Budaya Indonesia tidak hanya mencakup budaya asli bumiputera, tetapi juga mencakup budaya-budaya pribumi yang mendapat pengaruh budaya Tionghoa, Arab, India, Melanesia dan Eropa.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg/960px-%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Indonesian_Culture.jpg/1280px-Indonesian_Culture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg/960px-%22Cepot%22_character_from_Sundanese_folklore_%28Indonesia%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2103,7 +2103,7 @@ window.NAVORA_SYNC = {
    "qid": "Q881",
    "title": "Budaya Vietnam",
    "extract": "Budaya Vietnam adalah adat dan tradisi yang umumnya dipraktikkan oleh masyarakat Kinh dan suku-suku lainnya di Vietnam.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Orchestre_de_musique_traditionnelle_%28Hanoi%29.jpg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/R%C3%ADo_Saig%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_29.JPG/1280px-R%C3%ADo_Saig%C3%B3n%2C_Ciudad_Ho_Chi_Minh%2C_Vietnam%2C_2013-08-14%2C_DD_29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/500px_photo_%28188692135%29.jpeg/960px-500px_photo_%28188692135%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2175,7 +2175,7 @@ window.NAVORA_SYNC = {
    "qid": "Q334",
    "title": "Budaya Singapura",
    "extract": "Budaya Singapura telah banyak berubah selama beribu tahun. Budaya modern sezaman terdiri dari gabungan budaya Asia dan Eropa, terutama pengaruh Melayu, Asia Selatan, Asia Timur, dan Eurasia. Singapura telah dijuluki sebagai negara tempat \"Timur bertemu Barat\", \"Gerbang ke Asia\", dan \"Kota Taman\".",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Raffles_Place.jpg?utm_source=id.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Raffles_Place.jpg/1280px-Raffles_Place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/2_men_fake-fighting.jpg/960px-2_men_fake-fighting.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2214,7 +2214,7 @@ window.NAVORA_SYNC = {
    "qid": "Q928",
    "title": "Budaya Filipina",
    "extract": "Budaya Filipina adalah seluruh kebudayaan yang ada di Filipina. Filipina memiliki beragam warisan budaya seni tradisi dan bahasa yang dituturkan.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg/960px-1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Manila_Bay%2C_Roxas_Boulevard_buildings_with_navy_fleet_%28Ermita_and_Malate%2C_Manila%29%282017-12-31%29.jpg/1280px-Manila_Bay%2C_Roxas_Boulevard_buildings_with_navy_fleet_%28Ermita_and_Malate%2C_Manila%29%282017-12-31%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg/960px-1800%27s_Philippine_Carabiniers_with_noticable_uniforms.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2252,7 +2252,7 @@ window.NAVORA_SYNC = {
    "qid": "Q424",
    "title": "Culture of Cambodia",
    "extract": "Throughout Cambodia's long history, religion has been a major source of cultural inspiration. Over nearly two millennia, Cambodians have developed a unique Cambodian culture and belief system from the syncreticism of indigenous animistic beliefs and the Indian religions of Buddhism and Hinduism. Cambodia's achievements in art, architectures, music, and dance from the 9th and 14th century have had a great influence on many neighboring kingdoms, namely Thailand and Laos. The effect of Khmer culture can still be seen today in those countries, as they share many close characteristics with current-day Cambodia. The Tai borrowed from the Khmer many elements of Indianized Khmer culture, including royal ceremonies, customs followed at the court, and especially the Indian epic Ramayana, which influenced not only literature but also classical dance. Even in modern Thai culture the legacy of ancient Khmer culture is still evident.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Bayonmarket01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Angkor_Wat_W-Seite.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Bondet_Bratib_of_Cambodia.jpg/960px-Bondet_Bratib_of_Cambodia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2288,7 +2288,7 @@ window.NAVORA_SYNC = {
    "qid": "Q819",
    "title": "Culture of Laos",
    "extract": "This article describes the cultural aspects of Laos, a landlocked country in Southeast Asia.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Luang_Prabang_Monks_Alm_Dawn_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Karst_peaks_and_green_paddy_fields_under_a_stormy_sky%2C_South_view_from_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg/1280px-Karst_peaks_and_green_paddy_fields_under_a_stormy_sky%2C_South_view_from_Mount_Nam_Xay%2C_Vang_Vieng%2C_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Centre_culturel_Vientiane.jpg/960px-Centre_culturel_Vientiane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2324,7 +2324,7 @@ window.NAVORA_SYNC = {
    "qid": "Q836",
    "title": "Budaya Myanmar",
    "extract": "Budaya Myanmar merupakan seluruh kebudayaan yang ada di Myanmar, baik secara nasional, lokal, maupun budaya asing yang telah ada sebelum Myanmar merdeka pada tahun 1948. Myanmar merupakan negara yang memiliki kebudayaan beranekaragam dan hackerpun dibudidayakan, negara dengan luas 676.578 km² ini berbatasan dengan China di sebelah utara dan timur laut, India dan Bangladesh di sebelah barat, Thailand dan Laos di sebelah timur. Keadaan tersebut tentunya menjadi pengaruh bagi kebudayaan Myanmar.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20131115_Myanmar_4141_Yangon.jpg/960px-20131115_Myanmar_4141_Yangon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%40HaNgryBam.jpg/1280px-%40HaNgryBam.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/20131115_Myanmar_4141_Yangon.jpg/960px-20131115_Myanmar_4141_Yangon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2362,7 +2362,7 @@ window.NAVORA_SYNC = {
    "qid": "Q921",
    "title": "Budaya Brunei",
    "extract": "Budaya Brunei sangat dipengaruhi oleh budaya Melayu dan Islam. Budaya ini juga dipengaruhi susunan demografis negara. Lebih dari dua pertiga penduduk Brunei adalah orang Melayu, dan selebihnya terdiri dari orang Tionghoa, India, dan kelompok pribumi seperti Murut, Dusun, dan Kedayan. Walaupun bahasa Melayu baku adalah bahasa resmi Brunei, bahasa-bahasa seperti bahasa Melayu Brunei dan Inggris lebih umum dituturkan.",
-   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Baju_kurung_Melayu.JPG/960px-Baju_kurung_Melayu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/BN-bsb-jame-asr-hassanil-m-2.jpg/1280px-BN-bsb-jame-asr-hassanil-m-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Baju_kurung_Melayu.JPG/960px-Baju_kurung_Melayu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -2399,7 +2399,7 @@ window.NAVORA_SYNC = {
    "qid": "Q574",
    "title": "Culture of Timor-Leste",
    "extract": "The culture of Timor-Leste reflects numerous cultural influences, including Portuguese, Roman Catholic, and Malay, on the indigenous Austronesian cultures in Timor-Leste.",
-   "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2022-02-24_Rama_ambon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Lospalos_klein.jpg/1280px-Lospalos_klein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "gallery": [
     {
      "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/2022-02-24_Rama_ambon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -2999,7 +2999,7 @@ window.NAVORA_SYNC = {
    },
    {
     "id": "1194",
-    "name": "Cultural Landscape of Bali Province: the <em>Subak</em> System as a Manifestation of the <em>Tri Hita Karana</em> Philosophy",
+    "name": "Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy",
     "year": 2012,
     "category": "Cultural",
     "danger": false,
@@ -3662,6 +3662,186 @@ window.NAVORA_SYNC = {
     "text": "Até logo",
     "source": "MyMemory",
     "at": "2026-12-15T14:42:55Z"
+   },
+   "id|en|apakah wifi tersedia?": {
+    "text": "Is Wi-Fi available?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:28Z"
+   },
+   "id|en|bisakah anda memanggil taksi?": {
+    "text": "Could you call a taxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:30Z"
+   },
+   "id|en|kapan sarapan dimulai?": {
+    "text": "When does breakfast start?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:32Z"
+   },
+   "id|en|restoran halal terdekat?": {
+    "text": "Nearest halal restaurant?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:33Z"
+   },
+   "id|th|apakah wifi tersedia?": {
+    "text": "มี Wi-Fi ให้บริการหรือไม่?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:34Z"
+   },
+   "id|th|bisakah anda memanggil taksi?": {
+    "text": "คุณช่วยเรียกแท็กซี่ให้หน่อยได้ไหม?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:35Z"
+   },
+   "id|th|kapan sarapan dimulai?": {
+    "text": "อาหารเช้าเริ่มกี่โมง?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:36Z"
+   },
+   "id|th|restoran halal terdekat?": {
+    "text": "ร้านอาหารฮาลาลที่ใกล้ที่สุด?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:37Z"
+   },
+   "id|vi|apakah wifi tersedia?": {
+    "text": "Có Wi-Fi không?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:38Z"
+   },
+   "id|vi|bisakah anda memanggil taksi?": {
+    "text": "Bạn có thể gọi taxi không?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:39Z"
+   },
+   "id|vi|kapan sarapan dimulai?": {
+    "text": "Bữa sáng bắt đầu lúc mấy giờ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:41Z"
+   },
+   "id|vi|restoran halal terdekat?": {
+    "text": "Nhà hàng halal gần nhất?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:42Z"
+   },
+   "id|ms|apakah wifi tersedia?": {
+    "text": "Adakah wifi tersedia?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:43Z"
+   },
+   "id|ms|bisakah anda memanggil taksi?": {
+    "text": "Bolehkah anda memanggil teksi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:44Z"
+   },
+   "id|ms|kapan sarapan dimulai?": {
+    "text": "Bila sarapan bermula?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:45Z"
+   },
+   "id|ms|restoran halal terdekat?": {
+    "text": "Restoran halal terdekat?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:46Z"
+   },
+   "id|fil|apakah wifi tersedia?": {
+    "text": "Available ba ang wifi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:48Z"
+   },
+   "id|fil|bisakah anda memanggil taksi?": {
+    "text": "Puwede ka bang tumawag ng taxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:49Z"
+   },
+   "id|fil|kapan sarapan dimulai?": {
+    "text": "Kailan nagsisimula ang almusal?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:50Z"
+   },
+   "id|fil|restoran halal terdekat?": {
+    "text": "Ang pinakamalapit na halal na restawran?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:51Z"
+   },
+   "id|km|apakah wifi tersedia?": {
+    "text": "តើមាន Wi-Fi ដែរឬទេ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:53Z"
+   },
+   "id|km|bisakah anda memanggil taksi?": {
+    "text": "តើអ្នកអាចហៅតាក់ស៊ីបានទេ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:54Z"
+   },
+   "id|km|kapan sarapan dimulai?": {
+    "text": "តើអាហារពេលព្រឹកចាប់ផ្តើមនៅពេលណា?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:55Z"
+   },
+   "id|km|restoran halal terdekat?": {
+    "text": "ភោជនីយដ្ឋានហាឡាល់ដែលនៅជិតបំផុត?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:57Z"
+   },
+   "id|lo|apakah wifi tersedia?": {
+    "text": "ມີ Wi-Fi ບໍ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:58Z"
+   },
+   "id|lo|bisakah anda memanggil taksi?": {
+    "text": "ທ່ານສາມາດໂທຫາລົດແທັກຊີໄດ້ບໍ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:03:59Z"
+   },
+   "id|lo|kapan sarapan dimulai?": {
+    "text": "ອາຫານເຊົ້າເລີ່ມຕົ້ນເວລາໃດ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:00Z"
+   },
+   "id|lo|restoran halal terdekat?": {
+    "text": "ຮ້ານອາຫານຮາລານທີ່ໃກ້ທີ່ສຸດ?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:02Z"
+   },
+   "id|my|apakah wifi tersedia?": {
+    "text": "Wifi ရှိပါသလား။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:03Z"
+   },
+   "id|my|bisakah anda memanggil taksi?": {
+    "text": "တက္ကစီတစ်စီး ခေါ်ပေးနိုင်မလား။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:04Z"
+   },
+   "id|my|kapan sarapan dimulai?": {
+    "text": "မနက်စာ ဘယ်အချိန် စစားရမလဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:05Z"
+   },
+   "id|my|restoran halal terdekat?": {
+    "text": "အနီးဆုံး ဟာလာစားသောက်ဆိုင်က ဘယ်မှာလဲ။",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:07Z"
+   },
+   "id|pt|apakah wifi tersedia?": {
+    "text": "Há Wi-Fi disponível?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:08Z"
+   },
+   "id|pt|bisakah anda memanggil taksi?": {
+    "text": "Você pode chamar um táxi?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:09Z"
+   },
+   "id|pt|kapan sarapan dimulai?": {
+    "text": "A que horas começa o café da manhã?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:10Z"
+   },
+   "id|pt|restoran halal terdekat?": {
+    "text": "Qual é o restaurante halal mais próximo?",
+    "source": "MyMemory",
+    "at": "2026-12-15T15:04:11Z"
    }
   },
   "from": "id",
@@ -3677,17 +3857,17 @@ window.NAVORA_SYNC = {
    "pt"
   ],
   "azureActive": false,
-  "updatedAt": "2026-12-15T14:42:56Z"
+  "updatedAt": "2026-12-15T15:04:11Z"
  },
  "flights": {},
  "weather": {
   "thailand": {
-   "temp": 29.4,
-   "feels": 37.5,
-   "hum": 87,
-   "wind": 0.3,
+   "temp": 29.3,
+   "feels": 37.3,
+   "hum": 88,
+   "wind": 1.3,
    "code": 3,
-   "rain": 2,
+   "rain": 0,
    "rainToday": 67,
    "tmax": 33.2,
    "tmin": 25.1,
@@ -3695,16 +3875,16 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T10:52:40+00:00",
    "offset": 7.0,
    "timezone": "Asia/Bangkok",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "indonesia": {
-   "temp": 26.5,
-   "feels": 31.5,
+   "temp": 26.4,
+   "feels": 31.2,
    "hum": 87,
-   "wind": 8.1,
+   "wind": 8.5,
    "code": 51,
-   "rain": 49,
+   "rain": 35,
    "rainToday": 100,
    "tmax": 31.8,
    "tmin": 25.0,
@@ -3712,16 +3892,16 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T10:32:51+00:00",
    "offset": 8.0,
    "timezone": "Asia/Makassar",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "malaysia": {
-   "temp": 27.4,
-   "feels": 34.1,
+   "temp": 27.2,
+   "feels": 33.8,
    "hum": 92,
-   "wind": 4.4,
+   "wind": 4.2,
    "code": 3,
-   "rain": 25,
+   "rain": 18,
    "rainToday": 100,
    "tmax": 33.4,
    "tmin": 24.1,
@@ -3729,33 +3909,33 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T11:06:32+00:00",
    "offset": 8.0,
    "timezone": "Asia/Kuala_Lumpur",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "singapura": {
    "temp": 25.8,
-   "feels": 31.0,
+   "feels": 30.9,
    "hum": 94,
-   "wind": 9.9,
+   "wind": 10.2,
    "code": 3,
-   "rain": 7,
-   "rainToday": 94,
+   "rain": 16,
+   "rainToday": 96,
    "tmax": 34.5,
    "tmin": 25.8,
    "sunrise": "2026-12-14T22:58:04+00:00",
    "sunset": "2026-12-15T11:01:04+00:00",
    "offset": 8.0,
    "timezone": "Asia/Singapore",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "filipina": {
-   "temp": 27.5,
+   "temp": 27.4,
    "feels": 32.1,
-   "hum": 72,
-   "wind": 2.3,
+   "hum": 73,
+   "wind": 2.0,
    "code": 1,
-   "rain": 0,
+   "rain": 2,
    "rainToday": 59,
    "tmax": 33.0,
    "tmin": 25.0,
@@ -3763,32 +3943,32 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T09:29:11+00:00",
    "offset": 8.0,
    "timezone": "Asia/Manila",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "vietnam": {
-   "temp": 28.2,
-   "feels": 32.8,
-   "hum": 75,
-   "wind": 6.9,
-   "code": 3,
-   "rain": 1,
-   "rainToday": 16,
+   "temp": 28.0,
+   "feels": 32.6,
+   "hum": 76,
+   "wind": 6.7,
+   "code": 2,
+   "rain": 0,
+   "rainToday": 18,
    "tmax": 34.7,
    "tmin": 25.9,
    "sunrise": "2026-12-14T23:03:09+00:00",
    "sunset": "2026-12-15T10:33:11+00:00",
    "offset": 7.0,
    "timezone": "Asia/Ho_Chi_Minh",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "kamboja": {
-   "temp": 26.8,
-   "feels": 31.6,
-   "hum": 77,
-   "wind": 2.7,
-   "code": 1,
+   "temp": 26.3,
+   "feels": 30.8,
+   "hum": 79,
+   "wind": 4.0,
+   "code": 2,
    "rain": 0,
    "rainToday": 2,
    "tmax": 32.8,
@@ -3797,32 +3977,32 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T10:39:56+00:00",
    "offset": 7.0,
    "timezone": "Asia/Phnom_Penh",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "laos": {
-   "temp": 23.3,
-   "feels": 27.4,
-   "hum": 85,
-   "wind": 0.9,
+   "temp": 23.0,
+   "feels": 27.1,
+   "hum": 87,
+   "wind": 1.0,
    "code": 0,
    "rain": 0,
-   "rainToday": 90,
+   "rainToday": 36,
    "tmax": 29.5,
    "tmin": 20.4,
    "sunrise": "2026-12-14T23:38:13+00:00",
    "sunset": "2026-12-15T10:34:37+00:00",
    "offset": 7.0,
    "timezone": "Asia/Vientiane",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "myanmar": {
-   "temp": 25.4,
-   "feels": 28.1,
+   "temp": 25.1,
+   "feels": 27.6,
    "hum": 73,
-   "wind": 8.2,
-   "code": 1,
+   "wind": 8.6,
+   "code": 0,
    "rain": 0,
    "rainToday": 0,
    "tmax": 32.1,
@@ -3831,41 +4011,41 @@ window.NAVORA_SYNC = {
    "sunset": "2026-12-15T11:04:28+00:00",
    "offset": 6.5,
    "timezone": "Asia/Yangon",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "brunei": {
-   "temp": 29.0,
-   "feels": 34.8,
+   "temp": 29.1,
+   "feels": 34.9,
    "hum": 82,
-   "wind": 9.8,
+   "wind": 9.2,
    "code": 3,
-   "rain": 35,
-   "rainToday": 67,
+   "rain": 29,
+   "rainToday": 71,
    "tmax": 32.5,
    "tmin": 26.1,
    "sunrise": "2026-12-14T22:19:54+00:00",
    "sunset": "2026-12-15T10:10:30+00:00",
    "offset": 8.0,
    "timezone": "Asia/Brunei",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "timorleste": {
-   "temp": 27.1,
-   "feels": 34.6,
+   "temp": 27.0,
+   "feels": 34.4,
    "hum": 96,
-   "wind": 1.6,
+   "wind": 1.5,
    "code": 2,
-   "rain": 22,
-   "rainToday": 35,
-   "tmax": 31.6,
-   "tmin": 26.2,
+   "rain": 6,
+   "rainToday": 40,
+   "tmax": 31.4,
+   "tmin": 26.0,
    "sunrise": "2026-12-14T21:14:06+00:00",
    "sunset": "2026-12-15T09:51:19+00:00",
    "offset": 9.0,
    "timezone": "Asia/Dili",
-   "at": "2026-12-15T14:42:56Z",
+   "at": "2026-12-15T15:04:12Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   }
  },
@@ -3876,7 +4056,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "indonesia": {
    "iana": "Asia/Makassar",
@@ -3884,7 +4064,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "WITA",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "vietnam": {
    "iana": "Asia/Ho_Chi_Minh",
@@ -3892,7 +4072,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "malaysia": {
    "iana": "Asia/Kuala_Lumpur",
@@ -3900,7 +4080,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "singapura": {
    "iana": "Asia/Singapore",
@@ -3908,7 +4088,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "filipina": {
    "iana": "Asia/Manila",
@@ -3916,7 +4096,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "PST",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "kamboja": {
    "iana": "Asia/Phnom_Penh",
@@ -3924,7 +4104,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "laos": {
    "iana": "Asia/Vientiane",
@@ -3932,7 +4112,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "myanmar": {
    "iana": "Asia/Yangon",
@@ -3940,7 +4120,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 6.5,
    "abbr": "+0630",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "brunei": {
    "iana": "Asia/Brunei",
@@ -3948,7 +4128,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   },
   "timorleste": {
    "iana": "Asia/Dili",
@@ -3956,7 +4136,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 9.0,
    "abbr": "+09",
    "dst": false,
-   "at": "2026-12-15T14:42:59Z"
+   "at": "2026-12-15T15:04:15Z"
   }
  },
  "holidays": {
@@ -4555,15 +4735,16 @@ window.NAVORA_SYNC = {
   }
  },
  "updated": {
-  "hotels": "2026-12-15T13:53:06Z",
-  "culture": "2026-12-15T13:58:42Z",
-  "unesco": "2026-12-15T14:41:26Z",
-  "translate": "2026-12-15T14:41:26Z",
-  "weather": "2026-12-15T14:41:26Z",
-  "timezones": "2026-12-15T14:41:26Z",
-  "holidays": "2026-12-15T14:41:26Z",
-  "worldbank": "2026-12-15T14:43:38Z"
+  "hotels": "2026-12-15T15:02:22Z",
+  "culture": "2026-12-15T15:02:22Z",
+  "unesco": "2026-12-15T15:02:22Z",
+  "translate": "2026-12-15T15:02:22Z",
+  "weather": "2026-12-15T15:02:22Z",
+  "timezones": "2026-12-15T15:02:22Z",
+  "holidays": "2026-12-15T15:02:22Z",
+  "worldbank": "2026-12-15T15:02:22Z"
  },
- "hotelsUpdated": "2026-12-15T13:53:06Z",
- "cultureUpdated": "2026-12-15T13:58:42Z"
+ "tzdataVersion": "2026f",
+ "hotelsUpdated": "2026-12-15T15:02:22Z",
+ "cultureUpdated": "2026-12-15T15:02:22Z"
 };
