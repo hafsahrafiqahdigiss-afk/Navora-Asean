@@ -125,7 +125,7 @@ const I18N = {
     'flights.how': '1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.\n2. Aplikasi mencatat keberangkatan terbuka di tab baru.\n3. Cari nomor penerbangan, rute, atau bandara di sana.\n4. NAVORA tetap terbuka. Kembali ke tab ini setelah selesai.',
     'flights.adminOnly': 'Hanya Admin yang bisa mengatur link ini.',
     'flights.about': 'Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN: tampilkan penerbangan keberangkatan hari ini dari bandara pilihan, lengkap dengan nomor penerbangan, kota tujuan, dan status.',
-    'flights.liveNote': 'Data nyata: keberangkatan yang terpantau hari ini oleh jaringan pelacak pesawat (planedata.io). Tabel berganti otomatis mengikuti keberangkatan nyata.',
+    'flights.liveNote': 'Data nyata: keberangkatan hari ini dari {p}. Tabel berganti otomatis mengikuti jadwal nyata.',
     'flights.genNote': 'Data nyata untuk bandara ini belum tersedia. Menampilkan jadwal perkiraan buatan NAVORA yang berganti tiap hari.',
     'flights.loading': 'Memuat data keberangkatan nyata...',
     'flights.openExt': 'Buka papan keberangkatan luar (opsional)',
@@ -169,7 +169,13 @@ const I18N = {
     'w.title': 'Cuaca', 'w.feels': 'Terasa', 'w.rain': 'Hujan', 'w.wind': 'Angin',
     'w.hourly': 'Per Jam', 'w.daily': 'Harian', 'w.weekly': 'Mingguan',
     'w.alert': 'Peringatan Bencana Alam', 'w.alertSub': 'Tidak ada peringatan aktif',
-    'w.source': 'Sumber: Open-Meteo (cuaca langsung)', 'w.updated': 'Diperbarui',
+    'w.source': 'Sumber: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Diperbarui', 'w.sunrise': 'Matahari terbit', 'w.sunset': 'Matahari terbenam',
+    'sync.title': 'Budaya Langsung', 'sync.hint': 'Ringkasan budaya, bahasa resmi, dan foto diambil dari Wikipedia, Wikidata, dan Wikimedia Commons.',
+    'sync.langs': 'Bahasa resmi', 'sync.currency': 'Mata uang', 'sync.read': 'Baca di Wikipedia',
+    'sync.source': 'Sumber: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Data budaya belum tersedia. Jalankan sinkronisasi dulu.',
+    'sync.updated': 'Sinkron', 'sync.photo': 'Foto: Wikimedia Commons',
+    'tr.online': 'Terjemahan online: Azure AI Translator', 'tr.offlineMode': 'Kamus offline (terjemahan online belum aktif).', 'tr.translating': 'Menerjemahkan…',
+    'hotels.syncNote': 'Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.',
     'wx.clear': 'Cerah', 'wx.cloudy': 'Berawan', 'wx.lightRain': 'Hujan ringan', 'wx.rain': 'Hujan',
     'wx.partly': 'Berawan sebagian', 'wx.drizzle': 'Gerimis', 'wx.storm': 'Hujan badai', 'wx.fog': 'Berkabut',
     'wx.offline': 'Cuaca langsung belum termuat. Memakai angka contoh.',
@@ -363,7 +369,7 @@ const I18N = {
     'flights.how': '1. Tap Check Departure Schedule.\n2. The departure board app opens in a new tab.\n3. Search your flight number, route or airport there.\n4. NAVORA stays open. Come back to this tab when done.',
     'flights.adminOnly': 'Only the Admin can set this link.',
     'flights.about': 'This departure board is built in NAVORA for ASEAN airports only: it shows today’s departures from the chosen airport with flight number, destination city and status.',
-    'flights.liveNote': 'Real data: departures tracked today by the aircraft tracking network (planedata.io). The table updates automatically with real departures.',
+    'flights.liveNote': 'Real data: today’s departures from {p}. The table updates automatically with real schedules.',
     'flights.genNote': 'Real data for this airport is not available yet. Showing a NAVORA estimated schedule that changes every day.',
     'flights.loading': 'Loading real departure data...',
     'flights.openExt': 'Open external departure board (optional)',
@@ -407,7 +413,13 @@ const I18N = {
     'w.title': 'Weather', 'w.feels': 'Feels', 'w.rain': 'Rain', 'w.wind': 'Wind',
     'w.hourly': 'Hourly', 'w.daily': 'Daily', 'w.weekly': 'Weekly',
     'w.alert': 'Disaster Warning', 'w.alertSub': 'No active warnings',
-    'w.source': 'Source: Open-Meteo (live weather)', 'w.updated': 'Updated',
+    'w.source': 'Source: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Updated', 'w.sunrise': 'Sunrise', 'w.sunset': 'Sunset',
+    'sync.title': 'Live Culture', 'sync.hint': 'Culture highlights, official languages and photos come from Wikipedia, Wikidata and Wikimedia Commons.',
+    'sync.langs': 'Official languages', 'sync.currency': 'Currency', 'sync.read': 'Read on Wikipedia',
+    'sync.source': 'Source: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Culture data is not ready yet. Run the sync first.',
+    'sync.updated': 'Synced', 'sync.photo': 'Photo: Wikimedia Commons',
+    'tr.online': 'Online translation: Azure AI Translator', 'tr.offlineMode': 'Offline dictionary (online translation is not active yet).', 'tr.translating': 'Translating…',
+    'hotels.syncNote': 'Extra hotels come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Admin changes still take priority.',
     'wx.clear': 'Sunny', 'wx.cloudy': 'Cloudy', 'wx.lightRain': 'Light rain', 'wx.rain': 'Rain',
     'wx.partly': 'Partly cloudy', 'wx.drizzle': 'Drizzle', 'wx.storm': 'Thunderstorm', 'wx.fog': 'Foggy',
     'wx.offline': 'Live weather did not load. Showing sample numbers.',
@@ -621,6 +633,40 @@ const WX_POINTS = {
 };
 const LIVE = {};
 let liveAt = 0, liveLoading = false, liveFail = false;
+const SUN = {};
+
+/* Zona waktu IANA resmi tiap negara (tanpa DST di ASEAN).
+   Jam dihitung di perangkat pakai Intl.DateTimeFormat, jadi tidak perlu API tambahan. */
+const IANA_TZ = {
+  thailand: 'Asia/Bangkok', indonesia: 'Asia/Makassar', vietnam: 'Asia/Ho_Chi_Minh',
+  malaysia: 'Asia/Kuala_Lumpur', singapura: 'Asia/Singapore', filipina: 'Asia/Manila',
+  kamboja: 'Asia/Phnom_Penh', laos: 'Asia/Vientiane', myanmar: 'Asia/Yangon',
+  brunei: 'Asia/Brunei', timorleste: 'Asia/Dili',
+};
+function ianaOffset(key, date = new Date()) {
+  const tz = IANA_TZ[key];
+  if (!tz) return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    }).formatToParts(date);
+    const o = {};
+    parts.forEach(p => { if (p.type !== 'literal') o[p.type] = p.value; });
+    const asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
+    const diff = asUTC - Math.floor(date.getTime() / 1000) * 1000;
+    return Math.round(diff / 900000) / 4;
+  } catch { return COUNTRIES[key] ? COUNTRIES[key].tz : 7; }
+}
+function fmtInZone(value, key, opts) {
+  const d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return '--:--';
+  try {
+    return new Intl.DateTimeFormat(state.lang === 'en' ? 'en-GB' : 'id-ID', Object.assign({
+      timeZone: IANA_TZ[key] || 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hour12: false,
+    }, opts || {})).format(d);
+  } catch { return hhmm(d); }
+}
 
 const WX_CODE = [
   [[0], 'wx.clear', 'sun'],
@@ -638,10 +684,10 @@ function wxInfo(code) {
 }
 const wxOf = key => LIVE[key] || null;
 function tzOf(key) {
-  // Jam mengikuti zona waktu asli lokasi yang ditampilkan (offset dari Open-Meteo).
+  // Jam mengikuti zona waktu asli lokasi yang ditampilkan (Open-Meteo) atau zona IANA negara.
   const w = LIVE[key];
   if (w && Number.isFinite(w.offset)) return w.offset;
-  return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
+  return ianaOffset(key);
 }
 function wxTemp(key) {
   const w = LIVE[key];
@@ -932,6 +978,29 @@ function updateWorldClock() {
    ============================================================ */
 function weatherKey() { return COUNTRIES[state.weather] ? state.weather : 'thailand'; }
 
+/* Jam matahari terbit & terbenam dari Sunrise-Sunset.org (gratis, tanpa kunci). */
+function renderSunTimes(key) {
+  const s = SUN[key];
+  const a = $('#wxSunrise'), b = $('#wxSunset');
+  if (!s) { if (a) a.textContent = '--:--'; if (b) b.textContent = '--:--'; return; }
+  if (a) a.textContent = fmtInZone(s.sunrise, key);
+  if (b) b.textContent = fmtInZone(s.sunset, key);
+}
+function ensureSunTimes(key) {
+  const p = WX_POINTS[key];
+  if (!p) return;
+  const s = SUN[key];
+  if (s && Date.now() - s.at < 6 * 3600000) { renderSunTimes(key); return; }
+  fetch('https://api.sunrise-sunset.org/json?lat=' + p[0] + '&lng=' + p[1] + '&formatted=0')
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+    .then(d => {
+      if (!d || !d.results || !d.results.sunrise) return;
+      SUN[key] = { sunrise: d.results.sunrise, sunset: d.results.sunset, at: Date.now() };
+      if (key === weatherKey()) renderSunTimes(key);
+    })
+    .catch(() => { renderSunTimes(key); });
+}
+
 function renderWeather() {
   const c = COUNTRIES[weatherKey()];
   if (!c) return;
@@ -950,6 +1019,8 @@ function renderWeather() {
   $('#wClock').textContent = hhmm(nowAt(tzOf(weatherKey())));
   $('#srcTime').textContent = hhmm(nowAt(tzOf(weatherKey())));
   renderHourly();
+  ensureSunTimes(weatherKey());
+  renderSunTimes(weatherKey());
 }
 
 function openWeather(key) {
@@ -1043,6 +1114,7 @@ function applyLang(lang, save = true) {
   if (typeof renderFriendsPanel === 'function') renderFriendsPanel();
   if (typeof renderDepartures === 'function') renderDepartures();
   if (typeof renderHotels === 'function') renderHotels();
+  if (typeof renderSyncCulture === 'function') renderSyncCulture();
   syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
@@ -3231,12 +3303,62 @@ function translate(text, from, to) {
   return { text: res, ok: true };
 }
 
-function runTranslate() {
+/* Terjemahan online memakai Azure AI Translator (paket gratis F0).
+   Kunci diatur di config.js. Bila kosong atau gagal, kamus offline tetap dipakai. */
+const AZURE_LANG = { id: 'id', en: 'en', th: 'th', vi: 'vi', ms: 'ms', fil: 'fil', km: 'km', lo: 'lo', my: 'my', pt: 'pt' };
+function azureConfigured() {
+  const c = window.NAVORA_CONFIG || {};
+  return !!(c.AZURE_TRANSLATOR_KEY && c.AZURE_TRANSLATOR_REGION);
+}
+async function translateAzure(text, from, to) {
+  const c = window.NAVORA_CONFIG || {};
+  const url = 'https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&from=' +
+    encodeURIComponent(AZURE_LANG[from] || from) + '&to=' + encodeURIComponent(AZURE_LANG[to] || to);
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Ocp-Apim-Subscription-Key': c.AZURE_TRANSLATOR_KEY,
+      'Ocp-Apim-Subscription-Region': c.AZURE_TRANSLATOR_REGION,
+    },
+    body: JSON.stringify([{ Text: String(text || '') }]),
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  return (d && d[0] && d[0].translations && d[0].translations[0] && d[0].translations[0].text) || '';
+}
+let trSeq = 0;
+async function runTranslate() {
   const outEl = $('#transOutput');
-  const res = translate($('#transInput').value, state.transLang, state.transTo);
-  outEl.textContent = res.text || t('tr.notFound');
-  outEl.classList.toggle('is-muted', !res.text);
-  return res;
+  const srcEl = $('#transSource');
+  const text = $('#transInput').value;
+  const seq = ++trSeq;
+  const res = translate(text, state.transLang, state.transTo);
+  if (res.text) {
+    outEl.textContent = res.text;
+    outEl.classList.remove('is-muted');
+    if (srcEl) srcEl.textContent = t('tr.offline');
+    return res;
+  }
+  if (azureConfigured() && String(text || '').trim()) {
+    outEl.textContent = t('tr.translating');
+    outEl.classList.add('is-muted');
+    try {
+      const out = await translateAzure(text, state.transLang, state.transTo);
+      if (seq !== trSeq) return { text: out, ok: !!out };
+      if (out) {
+        outEl.textContent = out;
+        outEl.classList.remove('is-muted');
+        if (srcEl) srcEl.textContent = t('tr.online');
+        return { text: out, ok: true, online: true };
+      }
+    } catch (e) { /* jatuh ke kamus offline */ }
+    if (seq !== trSeq) return { text: '', ok: false };
+  }
+  outEl.textContent = t('tr.notFound');
+  outEl.classList.add('is-muted');
+  if (srcEl) srcEl.textContent = azureConfigured() ? t('tr.offlineMode') : t('tr.offline');
+  return { text: '', ok: false };
 }
 
 function renderTransTarget() {
@@ -3344,11 +3466,12 @@ $('#phrases').addEventListener('click', e => {
   $('#transInput').value = p.id;
   state.transLang = 'id';
   $$('.lang-pill').forEach(x => x.classList.toggle('is-active', x.dataset.lang === 'id'));
-  const res = runTranslate();
-  if (res.text) {
-    const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
-    speakText(res.text, meta.speech, { missing: t('tr.voiceMissing') });
-  }
+  runTranslate().then(res => {
+    if (res && res.text) {
+      const meta = (typeof TR_LANGS !== 'undefined' && TR_LANGS[state.transTo]) || { speech: 'en-GB' };
+      speakText(res.text, meta.speech, { missing: t('tr.voiceMissing') });
+    }
+  });
   toast(t('toast.phraseDone'));
 });
 
@@ -4091,48 +4214,107 @@ const FLY_AIRLINES = [
   ['OD', 'Batik Air Malaysia'], ['TG', 'Thai Airways'], ['FD', 'Thai AirAsia'], ['VN', 'Vietnam Airlines'],
   ['VJ', 'VietJet Air'], ['PR', 'Philippine Airlines'], ['5J', 'Cebu Pacific'], ['BR', 'EVA Air'], ['CX', 'Cathay Pacific'], ['EK', 'Emirates']
 ];
-let depLive = { code: '', at: 0, rows: null, busy: false, failed: false };
+let depLive = { code: '', at: 0, rows: null, busy: false, failed: false, provider: '' };
+function aeroStatus(raw) {
+  const s = String(raw || '').toLowerCase();
+  if (s.includes('cancel')) return 'cancelled';
+  if (s.includes('delay')) return 'delayed';
+  if (s.includes('board')) return 'boarding';
+  if (s.includes('depart') || s.includes('arriv') || s.includes('expect')) return 'departed';
+  return 'scheduled';
+}
+function parseAeroBox(d, ap) {
+  const list = Array.isArray(d && d.departures) ? d.departures : [];
+  const today = nowAt(ap.tz);
+  const todayKey = today.getUTCFullYear() * 10000 + (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
+  const rows = [];
+  list.forEach(x => {
+    if (!x) return;
+    const dep = x.departure || {};
+    const arr = x.arrival || {};
+    const local = dep.scheduledTimeLocal || dep.scheduledTimeUtc || {};
+    const date = String(local.date || '').slice(0, 10);
+    const time = String(local.time || '').slice(0, 5);
+    if (!date || !time) return;
+    const ymd = date.split('-').map(Number);
+    if (ymd.length === 3 && ymd[0] * 10000 + ymd[1] * 100 + ymd[2] !== todayKey) return;
+    const hm = time.split(':').map(Number);
+    if (!Number.isFinite(hm[0]) || !Number.isFinite(hm[1])) return;
+    const destAp = arr.airport || {};
+    rows.push({
+      time: hm[0] * 60 + hm[1],
+      code: String(x.number || '—').replace(/\s+/g, '-'),
+      airline: String((x.airline && x.airline.name) || ''),
+      destCode: String(destAp.iata || '—'),
+      destCity: String(destAp.municipalityName || destAp.name || '—'),
+      status: aeroStatus(x.status)
+    });
+  });
+  rows.sort((a, b) => a.time - b.time);
+  return rows;
+}
+function parsePlanedata(d, ap) {
+  const off = Math.round((ap.tz || 0) * 3600);
+  const today = nowAt(ap.tz);
+  const todayKey = today.getUTCFullYear() * 10000 + (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
+  const list = Array.isArray(d && d.departures) ? d.departures : [];
+  const rows = [];
+  list.forEach(x => {
+    if (!x || !x.takeoff_at) return;
+    const dt = new Date((Number(x.takeoff_at) + off) * 1000);
+    if (isNaN(dt.getTime())) return;
+    const dest = x.destination || {};
+    const dk = dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
+    if (dk !== todayKey) return;
+    rows.push({
+      time: dt.getUTCHours() * 60 + dt.getUTCMinutes(),
+      code: String(x.flight || x.callsign || '—'),
+      airline: String(x.airline || ''),
+      destCode: String(dest.iata || dest.code || '—'),
+      destCity: String(dest.city || dest.name || '—'),
+      status: 'departed'
+    });
+  });
+  rows.sort((a, b) => b.time - a.time);
+  return rows;
+}
 function fetchLiveDepartures(ap, force) {
   if (!ap || typeof fetch !== 'function') return;
   const now = Date.now();
   if (!force && depLive.code === ap.code && (depLive.busy || (depLive.rows && now - depLive.at < 90000))) return;
   if (force && depLive.busy && depLive.code === ap.code) return;
   const keep = depLive.code === ap.code && !force;
-  depLive = { code: ap.code, at: keep ? depLive.at : 0, rows: keep ? depLive.rows : null, busy: true, failed: false };
+  const cfg = window.NAVORA_CONFIG || {};
+  const rapidKey = String(cfg.AERODATABOX_KEY || '').trim();
+  const provider = rapidKey ? 'aerodatabox' : 'planedata';
+  depLive = {
+    code: ap.code, at: keep ? depLive.at : 0, rows: keep ? depLive.rows : null,
+    busy: true, failed: false, provider: keep && depLive.provider ? depLive.provider : provider
+  };
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, 9000) : null;
-  fetch('https://planedata.io/api/airports/' + encodeURIComponent(ap.code) + '/board', ctrl ? { signal: ctrl.signal } : {})
+  const timer = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch {} }, 12000) : null;
+  let url;
+  const opts = {};
+  if (rapidKey) {
+    // AeroDataBox via RapidAPI: jadwal keberangkatan 24 jam ke depan, waktu lokal bandara.
+    url = 'https://aerodatabox.p.rapidapi.com/flights/airports/iata/' + encodeURIComponent(ap.code) +
+      '?offsetMinutes=0&durationMinutes=1440&direction=Departure&withCancelled=true&withCodeshared=false&withCargo=false&withDiversion=false&withPrivate=false&withLeg=false';
+    opts.headers = { 'X-RapidAPI-Key': rapidKey, 'X-RapidAPI-Host': 'aerodatabox.p.rapidapi.com' };
+  } else {
+    url = 'https://planedata.io/api/airports/' + encodeURIComponent(ap.code) + '/board';
+  }
+  if (ctrl) opts.signal = ctrl.signal;
+  fetch(url, opts)
     .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
     .then(d => {
       if (timer) clearTimeout(timer);
-      const off = Math.round((ap.tz || 0) * 3600);
-      const today = nowAt(ap.tz);
-      const todayKey = today.getUTCFullYear() * 10000 + (today.getUTCMonth() + 1) * 100 + today.getUTCDate();
-      const list = Array.isArray(d && d.departures) ? d.departures : [];
-      const rows = [];
-      list.forEach(x => {
-        if (!x || !x.takeoff_at) return;
-        const dt = new Date((Number(x.takeoff_at) + off) * 1000);
-        if (isNaN(dt.getTime())) return;
-        const dest = x.destination || {};
-        const dk = dt.getUTCFullYear() * 10000 + (dt.getUTCMonth() + 1) * 100 + dt.getUTCDate();
-        if (dk !== todayKey) return;
-        rows.push({
-          time: dt.getUTCHours() * 60 + dt.getUTCMinutes(),
-          code: String(x.flight || x.callsign || '—'),
-          airline: String(x.airline || ''),
-          destCode: String(dest.iata || dest.code || '—'),
-          destCity: String(dest.city || dest.name || '—'),
-          status: 'departed'
-        });
-      });
-      rows.sort((a, b) => b.time - a.time);
-      depLive = { code: ap.code, at: Date.now(), rows: rows, busy: false, failed: false };
+      const rows = rapidKey ? parseAeroBox(d, ap) : parsePlanedata(d, ap);
+      depLive = { code: ap.code, at: Date.now(), rows: rows, busy: false, failed: false, provider: provider };
       renderDepartures();
     })
     .catch(() => {
       if (timer) clearTimeout(timer);
-      depLive = { code: ap.code, at: Date.now(), rows: [], busy: false, failed: true };
+      depLive = { code: ap.code, at: Date.now(), rows: [], busy: false, failed: true, provider: provider };
       renderDepartures();
     });
 }
@@ -4187,7 +4369,8 @@ function renderDepartures() {
   if (updated) updated.textContent = ap.code + ' · ' + ap.name + ' — ' + t('flights.depToday') + ' · ' + t('flights.updated') + ' ' + hhmm(new Date());
   if (sourceEl) {
     const loading = depLive.code === ap.code && depLive.busy && !depLive.rows;
-    sourceEl.textContent = isLive ? t('flights.liveNote') : (loading ? t('flights.loading') : t('flights.genNote'));
+    const prov = (depLive.provider === 'aerodatabox' ? 'AeroDataBox (RapidAPI)' : 'planedata.io');
+    sourceEl.textContent = isLive ? fill(t('flights.liveNote'), { p: prov }) : (loading ? t('flights.loading') : t('flights.genNote'));
     sourceEl.dataset.depLive = isLive ? '1' : '0';
   }
   if (empty) { empty.hidden = rows.length > 0; empty.textContent = t('flights.noFlights'); }
@@ -4221,20 +4404,25 @@ function hotelStore() {
     removed: Array.isArray(s.removed) ? s.removed : []
   };
 }
+function syncedHotels() {
+  const s = window.NAVORA_SYNC;
+  return (s && Array.isArray(s.hotels)) ? s.hotels : [];
+}
 function allHotels() {
   const st = hotelStore();
   const gone = new Set(st.removed);
   const out = [];
-  (window.HOTELS || []).forEach(h => {
-    if (gone.has(h.id)) return;
+  const seen = new Set();
+  const push = h => {
+    if (!h || !h.id || gone.has(h.id) || seen.has(h.id)) return;
+    seen.add(h.id);
     const e = st.edits[h.id];
     out.push(e ? Object.assign({}, h, e) : h);
-  });
-  st.added.forEach(h => {
-    if (!h || !h.id || gone.has(h.id)) return;
-    const e = st.edits[h.id];
-    out.push(e ? Object.assign({}, h, e) : h);
-  });
+  };
+  (window.HOTELS || []).forEach(push);
+  // Hotel hasil sinkronisasi OpenStreetMap Overpass API (lihat sync_navora.py).
+  syncedHotels().forEach(push);
+  st.added.forEach(push);
   return out;
 }
 function hotelCardHtml(h) {
@@ -4243,9 +4431,10 @@ function hotelCardHtml(h) {
   const link = cfg.url;
   const pid = 'hotel:' + h.id;
   const photo = photoFrameHtml(pid, h.name, 'place');
+  const osmTag = h.src === 'osm' ? ' <span class="hotel-src">OpenStreetMap</span>' : '';
   return '<article class="wz-card hotel-card">' + photo +
     '<div class="wz-card__body"><div class="hotel-card__top"><h4>' + esc(h.name) + '</h4><span class="hotel-tier film-tier--' + esc(h.tier) + '">' + esc(t('hotels.tier.' + h.tier)) + '</span></div>' +
-    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + '</p>' +
+    '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + osmTag + '</p>' +
     '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
     '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
     '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a></div></article>';
@@ -4270,6 +4459,8 @@ function renderHotels() {
   });
   if (count) count.textContent = list.length + ' ' + t('hotels.count');
   if (empty) { empty.hidden = list.length > 0; empty.textContent = t('hotels.noResults'); }
+  const note = box.querySelector('#hotelSyncNote');
+  if (note) note.textContent = t('hotels.syncNote');
   grid.innerHTML = list.map(hotelCardHtml).join('');
 }
 document.addEventListener('input', e => {
@@ -4565,11 +4756,59 @@ function renderASEANWeather() {
       '</button>';
   }).join('');
 }
+/* Budaya dari Wikipedia + Wikidata + Wikimedia Commons (hasil sync_navora.py). */
+let syncCultureKey = '';
+function renderSyncCulture() {
+  const box = $('#cultureSync');
+  if (!box) return;
+  const data = (window.NAVORA_SYNC && window.NAVORA_SYNC.culture) || {};
+  const keys = Object.keys(COUNTRIES).filter(k => data[k]);
+  if (!keys.length) {
+    box.innerHTML = '<p class="flight-empty">' + esc(t('sync.empty')) + '</p>';
+    return;
+  }
+  if (!data[syncCultureKey]) {
+    const pref = state.weather;
+    syncCultureKey = (pref && data[pref]) ? pref : keys[0];
+  }
+  const c = data[syncCultureKey];
+  const co = COUNTRIES[syncCultureKey];
+  const chips = Object.keys(COUNTRIES).map(k =>
+    '<button type="button" class="sc-chip' + (k === syncCultureKey ? ' is-active' : '') + '" data-sync-country="' + k + '">' +
+    COUNTRIES[k].flag + ' ' + esc(cname(COUNTRIES[k])) + '</button>').join('');
+  const img = c.image || ((c.gallery || [])[0] || {}).url || co.img;
+  const gallery = (c.gallery || []).filter(g => g.url && g.url !== img).slice(0, 4).map(g =>
+    '<a class="sc-shot" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.title || cname(co)) + '"></a>').join('');
+  const langs = (c.langs || []).map(x => '<span class="sc-tag">' + esc(x) + '</span>').join('');
+  const currencies = (c.currencies || []).map(x => '<span class="sc-tag sc-tag--soft">' + esc(x) + '</span>').join('');
+  box.innerHTML = '<div class="sc-chips">' + chips + '</div>' +
+    '<article class="sc-card">' +
+    '<div class="sc-card__img"><img loading="lazy" src="' + esc(img) + '" alt="' + esc(c.title || cname(co)) + '"></div>' +
+    '<div class="sc-card__body">' +
+    '<p class="sc-kicker">' + co.flag + ' ' + esc(cname(co)) + '</p>' +
+    '<h4>' + esc(c.title || cname(co)) + '</h4>' +
+    (c.extract ? '<p class="sc-extract">' + esc(c.extract) + '</p>' : '') +
+    (langs ? '<p class="sc-row"><b>' + esc(t('sync.langs')) + ':</b> ' + langs + '</p>' : '') +
+    (currencies ? '<p class="sc-row"><b>' + esc(t('sync.currency')) + ':</b> ' + currencies + '</p>' : '') +
+    (gallery ? '<div class="sc-gallery">' + gallery + '</div>' : '') +
+    '<div class="sc-foot"><span>' + esc(t('sync.source')) + '</span>' +
+    (c.wiki ? '<a class="sc-link" href="' + esc(c.wiki) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sync.read')) + ' →</a>' : '') +
+    '</div></div></article>';
+}
+const _cultureSync = $('#cultureSync');
+if (_cultureSync) _cultureSync.addEventListener('click', e => {
+  const b = e.target.closest('[data-sync-country]');
+  if (!b) return;
+  syncCultureKey = b.dataset.syncCountry;
+  renderSyncCulture();
+});
+
 function setExpTab(tab) {
   state.expTab = tab || 'budaya';
   $$('#expTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.etab === state.expTab));
   $$('.exp-panel').forEach(p => { p.hidden = p.dataset.epanel !== state.expTab; });
   const v = $('#view-eksplorasi'); if (v) v.scrollTop = 0;
+  if (state.expTab === 'budaya') renderSyncCulture();
   if (state.expTab === 'cuaca') renderASEANWeather();
   if (state.expTab === 'pesawat') renderDepartures();
   if (state.expTab === 'hotel') renderHotels();
@@ -4608,6 +4847,7 @@ if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
   renderFlightCard();
   renderDepartures();
   renderHotels();
+  renderSyncCulture();
   loadJournal();
   friendsEnsureUser().then(u => { if (u) { friendsLoad(); friendsSyncShareToggle(); } });
   friendsStartPolling();

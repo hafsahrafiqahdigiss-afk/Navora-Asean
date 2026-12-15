@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=asean3b">
+<link rel="stylesheet" href="styles.css?v=sync1">
 </head>
 <body>
 
@@ -252,6 +252,13 @@
         </div>
 
         <div class="section-head">
+          <h3 data-i18n="sync.title">Budaya Langsung</h3>
+          <span class="muted" data-i18n="sync.source">Sumber: Wikipedia · Wikidata · Wikimedia Commons</span>
+        </div>
+        <p class="exp-panel__hint" data-i18n="sync.hint">Ringkasan budaya, bahasa resmi, dan foto diambil dari Wikipedia, Wikidata, dan Wikimedia Commons.</p>
+        <div class="culture-sync" id="cultureSync"></div>
+
+        <div class="section-head">
           <h3 data-i18n="saved.title">Destinasi Tersimpan</h3>
           <span class="muted" id="savedCount">0 tersimpan</span>
         </div>
@@ -281,7 +288,7 @@
 
       <!-- ===== Panel 2: Tiket Pesawat ===== -->
       <div class="exp-panel" data-epanel="pesawat" hidden>
-        <p class="exp-panel__hint" data-i18n="flights.panelHint">Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata berganti otomatis tiap hari dan tiap 60 detik; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.</p>
+        <p class="exp-panel__hint" data-i18n="flights.panelHint">Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya aktif; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.</p>
         <div class="flight-card" id="flightCard">
           <div class="flight-card__head">
             <span class="quick__ic"><svg><use href="#ic-compass"/></svg></span>
@@ -322,6 +329,7 @@
             <input type="search" class="dep-search" data-hotel-search placeholder="Cari hotel atau kota..." autocomplete="off" aria-label="Cari hotel atau kota">
           </div>
           <p class="flight-empty" data-hotel-count></p>
+          <p class="flight-empty" id="hotelSyncNote" data-i18n="hotels.syncNote">Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.</p>
           <div class="hotel-grid" data-hotel-grid></div>
           <p class="flight-empty" data-hotel-empty hidden></p>
           <p class="flight-empty" data-i18n="hotels.note">Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.</p>
@@ -577,6 +585,8 @@
           <div><svg><use href="#ic-download"/></svg><small data-i18n="w.rain">Hujan</small><strong id="wxRain">10%</strong></div>
           <div><svg><use href="#ic-location"/></svg><small data-i18n="w.humidity">Kelembapan</small><strong id="wxHum">70%</strong></div>
           <div><svg><use href="#ic-arrows"/></svg><small data-i18n="w.wind">Angin</small><strong id="wxWind">12 km/j</strong></div>
+          <div><svg><use href="#ic-sun"/></svg><small data-i18n="w.sunrise">Matahari terbit</small><strong id="wxSunrise">--:--</strong></div>
+          <div><svg><use href="#ic-moon"/></svg><small data-i18n="w.sunset">Matahari terbenam</small><strong id="wxSunset">--:--</strong></div>
         </div>
 
         <div class="segmented segmented--dark" id="weatherTabs">
@@ -644,6 +654,7 @@
           <button class="icon-btn icon-btn--plain" id="speakBtn" aria-label="Dengarkan"><svg><use href="#ic-speaker"/></svg></button>
         </div>
       </div>
+      <p class="trans-source" id="transSource"></p>
 
       <h3 class="phrase-head" data-i18n="tr.phrases">Frasa Populer untuk Traveler</h3>
       <div class="phrases" id="phrases"></div>
@@ -858,7 +869,7 @@
           </form>
           <div class="adm-card">
             <h3>Papan Keberangkatan ASEAN</h3>
-            <p class="adm-sub">Papan ini dibuat otomatis oleh NAVORA. Data nyata diambil dari planedata.io dan diperbarui tiap 60 detik. Bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Tidak perlu diatur manual.</p>
+            <p class="adm-sub">Papan ini dibuat otomatis oleh NAVORA. Data nyata diambil dari AeroDataBox (via RapidAPI) bila kuncinya diisi di config.js, atau planedata.io bila kosong. Diperbarui tiap 60 detik. Bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.</p>
           </div>
         </div>
 
@@ -914,6 +925,7 @@
 <script src="config.js"></script>
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
-<script src="app.js?v=asean3"></script>
+<script src="sync-data.js?v=sync1"></script>
+<script src="app.js?v=sync1"></script>
 </body>
 </html>
