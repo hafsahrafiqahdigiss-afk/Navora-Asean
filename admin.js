@@ -70,8 +70,8 @@ async function openPanel() {
   if (!sb) return showLogin();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return showLogin();
-  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
-  if (error || !prof || !prof.is_admin) {
+  const { data: isAdmin, error } = await sb.rpc('my_is_admin');
+  if (error || !isAdmin) {
     await sb.auth.signOut();
     return showLogin('Akun ini bukan admin.');
   }
