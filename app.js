@@ -36,6 +36,10 @@ const I18N = {
     'exs.chipFakta': 'Fakta menarik', 'exs.chipCur': 'Mata uang',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
+    'exp.tabCulture': 'Budaya', 'exp.tabFlights': 'Pesawat', 'exp.tabHotels': 'Hotel', 'exp.tabWeather': 'Cuaca',
+    'flights.panelHint': 'Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata berganti otomatis tiap hari dan tiap 60 detik; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.',
+    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Pesan Hotel. Info dan link pesan hotel diatur admin.',
+    'wx.aseanTitle': 'Cuaca ASEAN Hari Ini', 'wx.aseanSub': 'Data nyata', 'wx.aseanHint': 'Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'Pantai putih, air biru, dan pulau-pulau kecil.',
     'feature.hint': 'Foto berganti sendiri ke negara lain. Ketuk titik untuk pilih.',
@@ -108,12 +112,12 @@ const I18N = {
     'detail.plan': 'Rencanakan Perjalanan',
     'wz.tab': 'Tempat Wisata', 'wz.title': 'Tempat Wisata', 'wz.fact': 'Fakta Wisata',
     'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
-    'wz.photoNone': 'Belum ada foto. Admin bisa memasangnya dengan Ganti Foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
+    'wz.photoNone': 'Belum ada foto.', 'wz.change': 'Ganti Foto', 'wz.upload': 'Upload Foto', 'wz.reset': 'Hapus Foto',
     'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
     'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
-    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya di bawah ini.',
+    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya dari panel admin.',
     'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
     'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
     'flights.errUrl': 'URL harus diawali http:// atau https://',
@@ -270,6 +274,10 @@ const I18N = {
     'exs.chipFakta': 'Fun facts', 'exs.chipCur': 'Currency',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
+    'exp.tabCulture': 'Culture', 'exp.tabFlights': 'Flights', 'exp.tabHotels': 'Hotels', 'exp.tabWeather': 'Weather',
+    'flights.panelHint': "Pick an ASEAN airport to see today's departures. Real data updates by itself every day and every 60 seconds; airports not yet tracked use a clearly labelled estimated schedule.",
+    'hotels.panelHint': 'Find hotels across every ASEAN country and city, then tap Book Hotel. Hotel info and booking link are managed by the admin.',
+    'wx.aseanTitle': 'ASEAN Weather Today', 'wx.aseanSub': 'Live data', 'wx.aseanHint': 'Temperature, rain chance and local time for each country come straight from Open-Meteo. Tap a country to see the hourly and 7-day forecast.',
     'feature.pill': 'Popular this week', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'White beaches, blue water and small islands.',
     'feature.hint': 'The photo changes to another country. Tap a dot to pick one.',
@@ -342,12 +350,12 @@ const I18N = {
     'detail.plan': 'Plan a Trip',
     'wz.tab': 'Tourist Attractions', 'wz.title': 'Tourist Attractions', 'wz.fact': 'Attraction Fact',
     'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
-    'wz.photoNone': 'No photo yet. The Admin can add one with Change Photo.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
+    'wz.photoNone': 'No photo yet.', 'wz.change': 'Change Photo', 'wz.upload': 'Upload Photo', 'wz.reset': 'Remove Photo',
     'wz.photoSaved': 'Photo saved', 'wz.photoRemoved': 'Photo removed', 'wz.photoErr': 'Photo could not be saved. Use a smaller photo.',
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
     'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
-    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it below.',
+    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it from the admin panel.',
     'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
     'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
     'flights.errUrl': 'URL must start with http:// or https://',
@@ -481,6 +489,7 @@ const state = {
   lang: 'id',
   dark: false,
   tab: 'peta',
+  expTab: 'budaya',
   map: 'thailand',
   detail: null,
   weatherTab: 'jam',
@@ -510,7 +519,7 @@ const COUNTRIES = {
   },
   indonesia: {
     name: 'Indonesia', nameEn: 'Indonesia', native: 'Republic of Indonesia', flag: '🇮🇩',
-    temp: 31, city: 'Jakarta', popCity: 'Bali', tz: 7, pop: 277.5, popUnit: 'juta', area: 1904569,
+    temp: 31, city: 'Jakarta', popCity: 'Bali', tz: 8, pop: 277.5, popUnit: 'juta', area: 1904569,
     tag: 'Negeri Seribu Pulau', tagEn: 'Archipelago of Wonders', img: 'img/indonesia.jpg',
     about: 'Indonesia adalah negara kepulauan terbesar di dunia, dengan lebih dari 17.000 pulau, budaya yang beragam, dan pantai tropis yang memukau.',
     aboutEn: 'Indonesia is the largest archipelago in the world, with more than 17,000 islands, diverse cultures and stunning tropical beaches.',
@@ -629,9 +638,7 @@ function wxInfo(code) {
 }
 const wxOf = key => LIVE[key] || null;
 function tzOf(key) {
-  // Indonesia: jam selalu WIB (Jakarta, UTC+7) sesuai keterangan di widget.
-  // Suhu cuaca tetap dari titik Bali (WX_POINTS) — itu data terpisah.
-  if (key === 'indonesia') return 7;
+  // Jam mengikuti zona waktu asli lokasi yang ditampilkan (offset dari Open-Meteo).
   const w = LIVE[key];
   if (w && Number.isFinite(w.offset)) return w.offset;
   return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
@@ -652,7 +659,7 @@ async function loadLiveWeather() {
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
     '&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m' +
     '&hourly=temperature_2m,weather_code,precipitation_probability' +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min' +
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
     '&timezone=auto&forecast_days=7';
   try {
     const res = await fetch(url, { cache: 'no-store' });
@@ -677,6 +684,7 @@ async function loadLiveWeather() {
       const daily = (dd.time || []).map((time, j) => ({
         time, code: dd.weather_code[j],
         max: dd.temperature_2m_max[j], min: dd.temperature_2m_min[j],
+        rain: Number.isFinite((dd.precipitation_probability_max || [])[j]) ? dd.precipitation_probability_max[j] : 0,
       })).filter(d2 => Number.isFinite(d2.max));
       LIVE[k] = {
         offset: Number.isFinite(d.utc_offset_seconds) ? d.utc_offset_seconds / 3600 : COUNTRIES[k].tz,
@@ -686,6 +694,7 @@ async function loadLiveWeather() {
         wind: cur.wind_speed_10m,
         code: cur.weather_code,
         rain: Number.isFinite((h.precipitation_probability || [])[idx]) ? h.precipitation_probability[idx] : 0,
+        rainToday: Number.isFinite((dd.precipitation_probability_max || [])[0]) ? dd.precipitation_probability_max[0] : 0,
         hourly, daily,
       };
     });
@@ -705,6 +714,7 @@ function refreshWeatherViews() {
   renderWorldClock();
   renderWeather();
   renderSavedPanel();
+  if (typeof renderASEANWeather === 'function') renderASEANWeather();
   if (state.detail) fillDetail(state.detail);
   Object.entries(markers).forEach(([k, m]) => {
     if (m && m.setTooltipContent && COUNTRIES[k]) {
@@ -878,7 +888,7 @@ function tzLabel(tz) {
 
 const TZ_ZONES = {
   thailand: ['ICT', 'Indochina Time'],
-  indonesia: ['WIB', 'Waktu Indonesia Barat'], // utama: WIB; + WITA (UTC+8), WIT (UTC+9)
+  indonesia: ['WITA', 'Waktu Indonesia Tengah'], // titik cuaca di Bali (UTC+8); WIB UTC+7, WIT UTC+9
   vietnam: ['ICT', 'Indochina Time'],
   malaysia: ['MYT', 'Malaysia Time'],
   singapura: ['SGT', 'Singapore Time'],
@@ -932,7 +942,7 @@ function renderWeather() {
   $('#wxTemp').textContent = wxTemp(weatherKey()) + '°C';
   $('#wxDesc').textContent = wxDesc(weatherKey());
   $('#wxFeels').textContent = (w && Number.isFinite(w.feels) ? Math.round(w.feels) : c.temp + 3) + '°C';
-  $('#wxRain').textContent = (w ? Math.round(w.rain || 0) : (c.temp >= 32 ? 35 : 15)) + '%';
+  $('#wxRain').textContent = (w ? Math.round(w.rain || w.rainToday || 0) : (c.temp >= 32 ? 35 : 15)) + '%';
   $('#wxHum').textContent = (w && Number.isFinite(w.hum) ? Math.round(w.hum) : 62 + (c.temp % 12)) + '%';
   $('#wxWind').textContent = (w && Number.isFinite(w.wind) ? Math.round(w.wind) : 8 + (c.temp % 7)) + ' ' + pick('km/j', 'km/h');
   const heroSun = document.querySelector('.weather-hero__sun use');
@@ -1029,6 +1039,7 @@ function applyLang(lang, save = true) {
   renderWeather();
   renderSavedPanel();
   renderDestNotes();
+  if (typeof renderASEANWeather === 'function') renderASEANWeather();
   if (typeof renderFriendsPanel === 'function') renderFriendsPanel();
   if (typeof renderDepartures === 'function') renderDepartures();
   if (typeof renderHotels === 'function') renderHotels();
@@ -1077,6 +1088,33 @@ function authHash(s) {
   let h = 5381; const str = String(s);
   for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
   return 'h' + h.toString(36);
+}
+/* Dua akun admin bawaan: Admin 1 = Hafsah, Admin 2 = Icha.
+   Akun ini selalu ada di perangkat; pendaftar biasa selalu menjadi pengguna biasa. */
+const ADMIN_SEED = [
+  { name: 'Hafsah', email: 'hafsah', pass: 'Hafsah2026!', adminNo: 1 },
+  { name: 'Icha', email: 'icha', pass: 'Icha2026!', adminNo: 2 },
+];
+function ensureAdminAccounts() {
+  let users;
+  try { users = authUsers(); } catch { return; }
+  let changed = false;
+  ADMIN_SEED.forEach(a => {
+    const u = users.find(x => x && String(x.email || '').toLowerCase() === a.email);
+    if (!u) {
+      users.push({ name: a.name, email: a.email, pass: authHash(a.pass), at: Date.now(), role: 'admin', adminNo: a.adminNo });
+      changed = true;
+    } else if (String(u.role || '').toLowerCase() !== 'admin' || u.adminNo !== a.adminNo) {
+      u.role = 'admin'; u.adminNo = a.adminNo; changed = true;
+    }
+  });
+  // Hanya dua akun di atas yang menjadi admin; akun lain tetap pengguna biasa.
+  users.forEach(u => {
+    if (u && String(u.role || '').toLowerCase() === 'admin' && !ADMIN_SEED.some(a => a.email === String(u.email || '').toLowerCase())) {
+      u.role = 'user'; delete u.adminNo; changed = true;
+    }
+  });
+  if (changed) saveJSON(AUTH_USERS_KEY, users);
 }
 function authFind(email) {
   const e = String(email || '').trim().toLowerCase();
@@ -1143,7 +1181,7 @@ $('#signupForm').addEventListener('submit', e => {
   if (!name || !email || !pass) return authMsg('up', t('auth.errFields'));
   if (authFind(email)) { authMsg('up', t('auth.errDup')); return; }
   const users = authUsers();
-  users.push({ name, email, pass: authHash(pass), at: Date.now(), role: users.length === 0 ? 'admin' : 'user' });
+  users.push({ name, email, pass: authHash(pass), at: Date.now(), role: 'user' });
   saveJSON(AUTH_USERS_KEY, users);
   const user = authFind(email);
   enterApp(user);
@@ -3359,7 +3397,31 @@ function admShowLogin(text) {
   $('#aWho').textContent = '';
   admMsg(text || '');
 }
-
+function admSetTab(tab) {
+  $$('#aTabs button').forEach(x => x.classList.toggle('is-active', x.dataset.atab === tab));
+  const panes = { hotel: '#aTabHotel', pesawat: '#aTabPesawat', foto: '#aTabFoto', isi: '#aTabIsi', jurnal: '#aTabJurnal' };
+  Object.keys(panes).forEach(k => { const el = $(panes[k]); if (el) el.hidden = k !== tab; });
+  if (tab === 'hotel') { admRenderHotelLink(); admRenderHotelList(); }
+  if (tab === 'pesawat') admRenderFlightLink();
+  if (tab === 'foto') admRenderPhotos();
+  if (tab === 'isi') admLoadEntries();
+  if (tab === 'jurnal') admLoadPosts();
+}
+function admShowPanel(who) {
+  ensureAdminAccounts();
+  $('#aLogin').hidden = true;
+  $('#aPanel').hidden = false;
+  $('#aLogout').hidden = false;
+  $('#aWho').textContent = who || '';
+  jIsAdmin = true;
+  adminCheckPromise = Promise.resolve();
+  renderJournal();
+  renderTravelerFeeds();
+  admSetTab('hotel');
+}
+function admOpenLocal(user) {
+  admShowPanel((user.adminNo ? 'Admin ' + user.adminNo + ' · ' : '') + (user.name || user.email));
+}
 function admBind() {
   if (admBound) return;
   admBound = true;
@@ -3367,10 +3429,19 @@ function admBind() {
 
   $('#aLogin').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!sb) return admMsg('Penyimpanan online belum diatur.');
-    const email = $('#aEmail').value.trim();
+    ensureAdminAccounts();
+    const email = $('#aEmail').value.trim().toLowerCase();
     const password = $('#aPass').value;
-    if (!email || !password) return admMsg('Isi email dan kata sandi.');
+    if (!email || !password) return admMsg('Isi email/username dan kata sandi.');
+    const local = authFind(email);
+    if (local && String(local.role || '').toLowerCase() === 'admin') {
+      if (local.pass !== authHash(password)) return admMsg('Kata sandi admin salah.');
+      $('#aPass').value = '';
+      admMsg('');
+      admOpenLocal(local);
+      return;
+    }
+    if (!sb) return admMsg('Username atau kata sandi admin salah.');
     admMsg('Memeriksa...');
     const { error } = await sb.auth.signInWithPassword({ email, password });
     if (error) return admMsg('Gagal masuk: ' + error.message);
@@ -3381,17 +3452,15 @@ function admBind() {
 
   $('#aLogout').addEventListener('click', async () => {
     if (sb) await sb.auth.signOut();
+    jIsAdmin = false;
     admShowLogin('Kamu sudah keluar.');
   });
 
   $('#aClose').addEventListener('click', admClose);
 
   $$('#aTabs button').forEach(b => b.addEventListener('click', () => {
-    $$('#aTabs button').forEach(x => x.classList.remove('is-active'));
-    b.classList.add('is-active');
-    $('#aTabIsi').hidden = b.dataset.atab !== 'isi';
-    $('#aTabJurnal').hidden = b.dataset.atab !== 'jurnal';
-    if (b.dataset.atab === 'jurnal') admLoadPosts();
+    if (!isLocalAdmin()) return;
+    admSetTab(b.dataset.atab);
   }));
 
   $('#aForm').addEventListener('submit', admSaveEntry);
@@ -3413,18 +3482,7 @@ async function admOpenPanel() {
     await sb.auth.signOut();
     return admShowLogin('Akun ini bukan admin.');
   }
-  $('#aLogin').hidden = true;
-  $('#aPanel').hidden = false;
-  $('#aLogout').hidden = false;
-  $('#aWho').textContent = user.email || '';
-  $$('#aTabs button').forEach((x, i) => x.classList.toggle('is-active', i === 0));
-  $('#aTabIsi').hidden = false;
-  $('#aTabJurnal').hidden = true;
-  jIsAdmin = true;
-  adminCheckPromise = Promise.resolve();
-  renderJournal();
-  renderTravelerFeeds();
-  admLoadEntries();
+  admShowPanel(user.email || '');
 }
 
 async function admLoadEntries() {
@@ -3551,10 +3609,13 @@ async function admDeletePost(e) {
 
 async function openAdmin() {
   admBind();
+  ensureAdminAccounts();
   const adm = $('#adm');
   adm.hidden = false;
   requestAnimationFrame(() => adm.classList.add('is-open'));
-  if (!sb) return admShowLogin('Penyimpanan online belum diatur.');
+  const cu = currentUser();
+  if (cu && String(cu.role || '').toLowerCase() === 'admin') return admOpenLocal(cu);
+  if (!sb) return admShowLogin('');
   const { data } = await sb.auth.getSession();
   if (data.session) admOpenPanel(); else admShowLogin();
 }
@@ -3882,13 +3943,38 @@ function photosAll() {
 }
 function photoOf(id) { return photosAll()[id] || ''; }
 function savePhoto(id, dataUrl) {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  if (!id || !dataUrl) return;
+  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return false; }
+  if (!id || !dataUrl) return false;
   const p = photosAll(); p[id] = dataUrl;
   try { saveJSON(PHOTOS_KEY, p); }
-  catch { toast(t('wz.photoErr')); return; }
+  catch { toast(t('wz.photoErr')); return false; }
   toast(t('wz.photoSaved'));
   refreshPhotoFrames(id);
+  return true;
+}
+/* Perkecil foto sebelum disimpan agar muat di penyimpanan browser. */
+function readImageScaled(file, cb) {
+  if (!file) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const raw = String(fr.result || '');
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 960;
+        const scale = Math.min(1, max / Math.max(img.width || 1, img.height || 1));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        const out = cv.toDataURL('image/jpeg', 0.78);
+        cb(out.length < raw.length ? out : raw);
+      } catch { cb(raw); }
+    };
+    img.onerror = () => cb(raw);
+    img.src = raw;
+  };
+  fr.readAsDataURL(file);
 }
 function removePhoto(id) {
   if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
@@ -3902,20 +3988,17 @@ function refreshPhotoFrames(id) {
   renderDetailGuide && state.detail && renderDetailGuide(state.detail);
   if (state.guide) renderGuide();
   renderSavedPanel();
+  const hc = $('#hotelCard'); if (hc && typeof renderHotels === 'function') renderHotels();
+  if (typeof admRenderFotoPreview === 'function') admRenderFotoPreview();
 }
 function photoFrameHtml(id, name, kind) {
+  /* Tombol ganti foto TIDAK dirender di halaman publik. Penggantian foto
+     hanya dilakukan admin lewat panel admin (tab Foto Wisata & Hotel). */
   const src = photoOf(id);
-  const admin = isLocalAdmin();
   const body = src
     ? `<img class="photo-frame__img" src="${esc(src)}" alt="${esc(name || '')}" loading="lazy">`
     : `<span class="photo-frame__empty">${esc(t('wz.photoNone'))}</span>`;
-  const adminBtns = admin
-    ? `<span class="photo-frame__acts">
-        <button type="button" class="photo-btn" data-photo-btn="${esc(id)}">${esc(t('wz.change'))}</button>
-        ${src ? `<button type="button" class="photo-btn photo-btn--ghost" data-photo-remove="${esc(id)}">${esc(t('wz.reset'))}</button>` : ''}
-        <input type="file" accept="image/*" class="photo-input" data-photo-input="${esc(id)}" hidden>
-      </span>` : '';
-  return `<div class="photo-frame photo-frame--${esc(kind || 'place')}" data-photo-frame="${esc(id)}">${body}${adminBtns}</div>`;
+  return `<div class="photo-frame photo-frame--${esc(kind || 'place')}" data-photo-frame="${esc(id)}">${body}</div>`;
 }
 function findWisata(id) {
   const all = window.WISATA || {};
@@ -3971,7 +4054,6 @@ function renderFlightCard() {
   if (!box) return;
   const { cfg, custom } = flyConfig();
   const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
-  const admin = isLocalAdmin();
   const linkEl = box.querySelector('[data-flights-link]');
   linkEl.hidden = !has;
   linkEl.href = has ? cfg.url : '#';
@@ -3981,10 +4063,6 @@ function renderFlightCard() {
   if (emptyEl) emptyEl.hidden = has;
   const noteEl = box.querySelector('[data-flights-default-note]');
   if (noteEl) noteEl.hidden = !(has && !custom);
-  const form = box.querySelector('[data-flights-form]');
-  if (form) form.hidden = !admin;
-  box.querySelector('[data-flights-url]').value = has ? cfg.url : '';
-  box.querySelector('[data-flights-name]').value = has ? (cfg.label || '') : '';
 }
 document.addEventListener('click', e => {
   const how = e.target.closest('[data-flights-how]');
@@ -3992,26 +4070,6 @@ document.addEventListener('click', e => {
   const rem = e.target.closest('[data-wz-remove]');
   if (rem) { toggleSavedPlace(rem.dataset.wzRemove); }
 });
-const _flyFormEl = document.querySelector('[data-flights-form]');
-if (_flyFormEl) _flyFormEl.addEventListener('submit', e => {
-  e.preventDefault();
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  const box = $('#flightCard');
-  const url = box.querySelector('[data-flights-url]').value.trim();
-  const label = box.querySelector('[data-flights-name]').value.trim();
-  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
-  saveJSON(FLY_KEY, { url, label });
-  renderFlightCard();
-  toast(t('flights.saved'));
-});
-const _flyClear = document.querySelector('[data-flights-clear]');
-if (_flyClear) _flyClear.addEventListener('click', () => {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  saveJSON(FLY_KEY, null);
-  renderFlightCard();
-  toast(t('flights.cleared'));
-});
-
 /* ============================================================
    PAPAN KEBERANGKATAN ASEAN (dibuat di NAVORA, khusus ASEAN)
    + REKOMENDASI HOTEL — link pesan diatur admin,
@@ -4185,18 +4243,12 @@ function hotelCardHtml(h) {
   const link = cfg.url;
   const pid = 'hotel:' + h.id;
   const photo = photoFrameHtml(pid, h.name, 'place');
-  const adminActs = isLocalAdmin()
-    ? '<div class="hotel-admin-acts">' +
-      '<button type="button" class="photo-btn" data-hotel-edit="' + esc(h.id) + '">' + esc(t('hotels.editBtn')) + '</button>' +
-      '<button type="button" class="photo-btn photo-btn--ghost" data-hotel-del="' + esc(h.id) + '">' + esc(t('hotels.delBtn')) + '</button>' +
-      '</div>'
-    : '';
   return '<article class="wz-card hotel-card">' + photo +
     '<div class="wz-card__body"><div class="hotel-card__top"><h4>' + esc(h.name) + '</h4><span class="hotel-tier film-tier--' + esc(h.tier) + '">' + esc(t('hotels.tier.' + h.tier)) + '</span></div>' +
     '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + '</p>' +
     '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
     '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
-    '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a>' + adminActs + '</div></article>';
+    '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a></div></article>';
 }
 function renderHotels() {
   const box = $('#hotelCard'); if (!box) return;
@@ -4219,46 +4271,7 @@ function renderHotels() {
   if (count) count.textContent = list.length + ' ' + t('hotels.count');
   if (empty) { empty.hidden = list.length > 0; empty.textContent = t('hotels.noResults'); }
   grid.innerHTML = list.map(hotelCardHtml).join('');
-  const form = box.querySelector('[data-hotels-admin-form]');
-  if (form) form.hidden = !isLocalAdmin();
-  const tools = box.querySelector('[data-hotels-admin-tools]');
-  if (tools) tools.hidden = !isLocalAdmin();
-  const editForm = box.querySelector('[data-hotel-edit-form]');
-  if (editForm) {
-    if (!isLocalAdmin()) { editForm.hidden = true; hotelEditId = null; }
-    else {
-      const ttl = editForm.querySelector('[data-hotel-edit-title]');
-      if (ttl) ttl.textContent = hotelEditId ? t('hotels.editTitle') : t('hotels.addTitle');
-    }
-  }
-  const { cfg } = hotelLinkConfig();
-  const u = box.querySelector('[data-hotels-admin-url]');
-  const l = box.querySelector('[data-hotels-admin-label]');
-  if (u) u.value = cfg.url || '';
-  if (l) l.value = cfg.label || '';
 }
-function openHotelForm(h) {
-  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
-  const box = $('#hotelCard'); if (!box) return;
-  const form = box.querySelector('[data-hotel-edit-form]'); if (!form) return;
-  hotelEditId = h ? h.id : null;
-  form.hidden = false;
-  const ttl = form.querySelector('[data-hotel-edit-title]');
-  if (ttl) ttl.textContent = h ? t('hotels.editTitle') : t('hotels.addTitle');
-  const cs = form.querySelector('[data-hotel-f-country]');
-  cs.innerHTML = Object.keys(COUNTRIES).map(k => '<option value="' + esc(k) + '">' + esc((COUNTRIES[k].flag || '') + ' ' + cname(COUNTRIES[k])) + '</option>').join('');
-  const ts = form.querySelector('[data-hotel-f-tier]');
-  ts.innerHTML = ['mewah', 'sedang', 'hemat'].map(k => '<option value="' + k + '">' + esc(t('hotels.tier.' + k)) + '</option>').join('');
-  form.querySelector('[data-hotel-f-name]').value = h ? (h.name || '') : '';
-  form.querySelector('[data-hotel-f-city]').value = h ? (h.city || '') : '';
-  cs.value = h ? h.country : (hotelSel.country || Object.keys(COUNTRIES)[0]);
-  ts.value = h ? (['mewah', 'sedang', 'hemat'].includes(h.tier) ? h.tier : 'sedang') : 'sedang';
-  form.querySelector('[data-hotel-f-desc]').value = h ? (h.desc || '') : '';
-  form.querySelector('[data-hotel-f-amen]').value = h ? (h.amen || '') : '';
-  try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
-  form.querySelector('[data-hotel-f-name]').focus();
-}
-function renderHotelAdmin() { renderHotels(); }
 document.addEventListener('input', e => {
   if (e.target.matches('[data-dep-search]')) { depSel.query = e.target.value; renderDepartures(); }
   if (e.target.matches('[data-hotel-search]')) { hotelSel.query = e.target.value; renderHotels(); }
@@ -4267,88 +4280,309 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-dep-airport]')) { depSel.airport = e.target.value; renderDepartures(); }
   if (e.target.matches('[data-hotel-country]')) { hotelSel.country = e.target.value; renderHotels(); }
 });
-document.addEventListener('click', e => {
-  const add = e.target.closest('[data-hotel-add]');
-  if (add) { openHotelForm(null); return; }
-  const ed = e.target.closest('[data-hotel-edit]');
+
+/* ============================================================
+   PANEL ADMIN — link hotel, info hotel, link penerbangan,
+   dan foto tempat wisata/hotel. Semua pengaturan hanya ada di sini.
+   ============================================================ */
+let admHotelEditId = null;
+const admHotelMsg = (text, ok) => admSetMsg('#aHotelLinkMsg', text, ok);
+const admFlightMsg = (text, ok) => admSetMsg('#aFlightMsg', text, ok);
+const admFotoMsg = (text, ok) => admSetMsg('#aFotoMsg', text, ok);
+
+function admCountryOptions() {
+  return Object.keys(COUNTRIES).map(k => '<option value="' + esc(k) + '">' + esc((COUNTRIES[k].flag || '') + ' ' + cname(COUNTRIES[k])) + '</option>').join('');
+}
+function admTierOptions() {
+  return ['mewah', 'sedang', 'hemat'].map(k => '<option value="' + k + '">' + esc(t('hotels.tier.' + k)) + '</option>').join('');
+}
+function admRenderHotelLink() {
+  const { cfg } = hotelLinkConfig();
+  const u = $('#aHotelUrl'), l = $('#aHotelLabel');
+  if (u) u.value = cfg.url || '';
+  if (l) l.value = cfg.label || '';
+}
+function admRenderHotelList() {
+  const box = $('#aHotelList'); if (!box) return;
+  const q = (($('#aHotelSearch') && $('#aHotelSearch').value) || '').trim().toLowerCase();
+  const list = allHotels().filter(h => {
+    if (!q) return true;
+    const c = COUNTRIES[h.country];
+    return (h.name + ' ' + h.city + ' ' + h.country + ' ' + (c ? cname(c) : '')).toLowerCase().includes(q);
+  });
+  const cnt = $('#aHotelCount');
+  if (cnt) cnt.textContent = list.length + ' ' + t('hotels.count');
+  if (!list.length) { box.innerHTML = '<p class="adm-empty">' + esc(t('hotels.noResults')) + '</p>'; return; }
+  box.innerHTML = list.map(h => {
+    const c = COUNTRIES[h.country] || {};
+    const src = photoOf('hotel:' + h.id);
+    return '<article class="adm-item adm-hotel">' +
+      (src ? '<img src="' + esc(src) + '" alt="">' : '<span class="adm-thumb-empty">' + esc(c.flag || '🏨') + '</span>') +
+      '<div class="adm-item__txt"><b>' + esc(h.name) + '</b><small>' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city + ' · ' + t('hotels.tier.' + h.tier)) + '</small>' +
+      (h.desc ? '<p>' + esc(h.desc) + '</p>' : '') + '</div>' +
+      '<div class="adm-item__acts">' +
+      '<button type="button" class="adm-edit" data-ah-edit="' + esc(h.id) + '">Edit</button>' +
+      '<button type="button" class="adm-del" data-ah-del="' + esc(h.id) + '">Hapus</button>' +
+      '</div></article>';
+  }).join('');
+}
+function admOpenHotelForm(h) {
+  const form = $('#aHotelForm'); if (!form) return;
+  admHotelEditId = h ? h.id : null;
+  form.hidden = false;
+  const ttl = $('#aHotelFormTitle'); if (ttl) ttl.textContent = h ? 'Edit Info Hotel' : 'Tambah Hotel Baru';
+  $('#aHotelCountry').innerHTML = admCountryOptions();
+  $('#aHotelTier').innerHTML = admTierOptions();
+  $('#aHotelName').value = h ? (h.name || '') : '';
+  $('#aHotelCity').value = h ? (h.city || '') : '';
+  $('#aHotelCountry').value = h ? h.country : (hotelSel.country || 'indonesia');
+  $('#aHotelTier').value = h && ['mewah', 'sedang', 'hemat'].includes(h.tier) ? h.tier : 'sedang';
+  $('#aHotelDesc').value = h ? (h.desc || '') : '';
+  $('#aHotelAmen').value = h ? (h.amen || '') : '';
+  try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
+  const inp = $('#aHotelName'); if (inp) inp.focus();
+}
+function admRenderFlightLink() {
+  const { cfg } = flyConfig();
+  const u = $('#aFlightUrl'), l = $('#aFlightLabel');
+  if (u) u.value = cfg.url || '';
+  if (l) l.value = cfg.label || '';
+}
+
+/* ----- Foto: hanya admin, di panel admin ----- */
+let admFoto = { kind: 'wisata', country: 'indonesia', item: '' };
+function admFotoFill() {
+  const kindSel = $('#aFotoKind'), cSel = $('#aFotoCountry'), iSel = $('#aFotoItem');
+  if (!kindSel || !cSel || !iSel) return;
+  admFoto.kind = kindSel.value;
+  cSel.innerHTML = admCountryOptions();
+  if (!COUNTRIES[admFoto.country]) admFoto.country = 'indonesia';
+  cSel.value = admFoto.country;
+  let items = [];
+  if (admFoto.kind === 'hotel') {
+    items = allHotels().filter(h => h.country === admFoto.country).map(h => ({ id: 'hotel:' + h.id, name: h.name }));
+  } else if (admFoto.kind === 'wisata') {
+    items = ((window.WISATA || {})[admFoto.country] || []).map(w => ({ id: 'wz:' + w.id, name: w.name }));
+  } else {
+    items = [{ id: 'country:' + admFoto.country, name: 'Foto negara ' + cname(COUNTRIES[admFoto.country]) }];
+  }
+  if (!items.some(x => x.id === admFoto.item)) admFoto.item = items.length ? items[0].id : '';
+  iSel.innerHTML = items.length ? items.map(x => '<option value="' + esc(x.id) + '">' + esc(x.name) + '</option>').join('') : '<option value="">— belum ada data —</option>';
+  if (admFoto.item) iSel.value = admFoto.item;
+  admRenderFotoPreview();
+}
+function admRenderFotoPreview() {
+  const box = $('#aFotoPreview'); if (!box) return;
+  const id = admFoto.item;
+  if (!id) { box.innerHTML = '<p class="adm-empty">Pilih item dulu.</p>'; return; }
+  const kind = id.startsWith('country:') ? 'country' : 'place';
+  box.innerHTML = photoFrameHtml(id, '', kind);
+}
+function admRenderPhotos() {
+  if (!$('#aFotoKind')) return;
+  $('#aFotoKind').value = admFoto.kind;
+  admFotoFill();
+}
+
+/* ----- Event panel admin: link + info hotel ----- */
+const _aHotelLinkForm = $('#aHotelLinkForm');
+if (_aHotelLinkForm) _aHotelLinkForm.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!isLocalAdmin()) return admHotelMsg(t('flights.adminOnly'));
+  const url = $('#aHotelUrl').value.trim();
+  const label = $('#aHotelLabel').value.trim();
+  if (!/^https?:\/\//i.test(url)) return admHotelMsg(t('flights.errUrl'));
+  saveJSON(HOTELS_KEY, { url, label });
+  renderHotels();
+  admRenderHotelLink();
+  admHotelMsg(t('hotels.saved'), true);
+});
+const _aHotelLinkClear = $('#aHotelLinkClear');
+if (_aHotelLinkClear) _aHotelLinkClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) return admHotelMsg(t('flights.adminOnly'));
+  saveJSON(HOTELS_KEY, null);
+  renderHotels();
+  admRenderHotelLink();
+  admHotelMsg(t('hotels.cleared'), true);
+});
+const _aHotelAdd = $('#aHotelAdd');
+if (_aHotelAdd) _aHotelAdd.addEventListener('click', () => {
+  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
+  admOpenHotelForm(null);
+});
+const _aHotelCancel = $('#aHotelCancel');
+if (_aHotelCancel) _aHotelCancel.addEventListener('click', () => {
+  const f = $('#aHotelForm'); if (f) f.hidden = true;
+  admHotelEditId = null;
+});
+const _aHotelSearch = $('#aHotelSearch');
+if (_aHotelSearch) _aHotelSearch.addEventListener('input', admRenderHotelList);
+const _aHotelList = $('#aHotelList');
+if (_aHotelList) _aHotelList.addEventListener('click', e => {
+  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
+  const ed = e.target.closest('[data-ah-edit]');
   if (ed) {
-    if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
-    const h = allHotels().find(x => x.id === ed.dataset.hotelEdit);
-    if (h) openHotelForm(h);
+    const h = allHotels().find(x => x.id === ed.dataset.ahEdit);
+    if (h) admOpenHotelForm(h);
     return;
   }
-  const del = e.target.closest('[data-hotel-del]');
+  const del = e.target.closest('[data-ah-del]');
   if (del) {
-    if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
-    const id = del.dataset.hotelDel;
+    const id = del.dataset.ahDel;
     const st = hotelStore();
     if (st.added.some(x => x.id === id)) st.added = st.added.filter(x => x.id !== id);
     else if (!st.removed.includes(id)) st.removed.push(id);
     delete st.edits[id];
     saveJSON(HOTELS_CUSTOM_KEY, st);
-    if (hotelEditId === id) { hotelEditId = null; const f = document.querySelector('[data-hotel-edit-form]'); if (f) f.hidden = true; }
+    if (admHotelEditId === id) { admHotelEditId = null; const f = $('#aHotelForm'); if (f) f.hidden = true; }
+    admRenderHotelList();
     renderHotels();
+    if (admFoto.kind === 'hotel') admRenderPhotos();
     toast(t('hotels.infoDeleted'));
-    return;
-  }
-  const cancel = e.target.closest('[data-hotel-edit-cancel]');
-  if (cancel) {
-    const f = document.querySelector('[data-hotel-edit-form]');
-    if (f) f.hidden = true;
-    hotelEditId = null;
   }
 });
-const _hotelEditForm = document.querySelector('[data-hotel-edit-form]');
-if (_hotelEditForm) _hotelEditForm.addEventListener('submit', e => {
+const _aHotelForm = $('#aHotelForm');
+if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
   e.preventDefault();
-  if (!isLocalAdmin()) { toast(t('hotels.adminOnly')); return; }
-  const f = _hotelEditForm;
-  const name = f.querySelector('[data-hotel-f-name]').value.trim();
+  if (!isLocalAdmin()) return;
+  const name = $('#aHotelName').value.trim();
   if (!name) { toast(t('hotels.errName')); return; }
   const data = {
     name: name,
-    city: f.querySelector('[data-hotel-f-city]').value.trim(),
-    country: f.querySelector('[data-hotel-f-country]').value || 'indonesia',
-    tier: ['mewah', 'sedang', 'hemat'].includes(f.querySelector('[data-hotel-f-tier]').value) ? f.querySelector('[data-hotel-f-tier]').value : 'sedang',
-    desc: f.querySelector('[data-hotel-f-desc]').value.trim(),
-    amen: f.querySelector('[data-hotel-f-amen]').value.trim()
+    city: $('#aHotelCity').value.trim(),
+    country: $('#aHotelCountry').value || 'indonesia',
+    tier: ['mewah', 'sedang', 'hemat'].includes($('#aHotelTier').value) ? $('#aHotelTier').value : 'sedang',
+    desc: $('#aHotelDesc').value.trim(),
+    amen: $('#aHotelAmen').value.trim()
   };
   const st = hotelStore();
-  if (hotelEditId) {
-    const builtin = (window.HOTELS || []).some(x => x.id === hotelEditId);
-    if (builtin) st.edits[hotelEditId] = data;
+  if (admHotelEditId) {
+    const builtin = (window.HOTELS || []).some(x => x.id === admHotelEditId);
+    if (builtin) st.edits[admHotelEditId] = data;
     else {
-      const i = st.added.findIndex(x => x.id === hotelEditId);
+      const i = st.added.findIndex(x => x.id === admHotelEditId);
       if (i >= 0) st.added[i] = Object.assign({}, st.added[i], data);
-      else st.edits[hotelEditId] = data;
+      else st.edits[admHotelEditId] = data;
     }
   } else {
     st.added.push(Object.assign({ id: 'hx-' + Date.now().toString(36) }, data));
   }
   saveJSON(HOTELS_CUSTOM_KEY, st);
-  f.hidden = true;
-  hotelEditId = null;
+  _aHotelForm.hidden = true;
+  admHotelEditId = null;
+  admRenderHotelList();
   renderHotels();
+  if (admFoto.kind === 'hotel') admRenderPhotos();
   toast(t('hotels.infoSaved'));
 });
-const _hotelFormEl = document.querySelector('[data-hotels-admin-form]');
-if (_hotelFormEl) _hotelFormEl.addEventListener('submit', e => {
+
+/* ----- Event panel admin: link penerbangan ----- */
+const _aFlightForm = $('#aFlightForm');
+if (_aFlightForm) _aFlightForm.addEventListener('submit', e => {
   e.preventDefault();
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  const box = $('#hotelCard');
-  const url = box.querySelector('[data-hotels-admin-url]').value.trim();
-  const label = box.querySelector('[data-hotels-admin-label]').value.trim();
-  if (!/^https?:\/\//i.test(url)) { toast(t('flights.errUrl')); return; }
-  saveJSON(HOTELS_KEY, { url, label });
-  renderHotels();
-  toast(t('hotels.saved'));
+  if (!isLocalAdmin()) return admFlightMsg(t('flights.adminOnly'));
+  const url = $('#aFlightUrl').value.trim();
+  const label = $('#aFlightLabel').value.trim();
+  if (!/^https?:\/\//i.test(url)) return admFlightMsg(t('flights.errUrl'));
+  saveJSON(FLY_KEY, { url, label });
+  renderFlightCard();
+  admFlightMsg(t('flights.saved'), true);
 });
-const _hotelClear = document.querySelector('[data-hotels-admin-clear]');
-if (_hotelClear) _hotelClear.addEventListener('click', () => {
-  if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  saveJSON(HOTELS_KEY, null);
-  renderHotels();
-  toast(t('hotels.cleared'));
+const _aFlightClear = $('#aFlightClear');
+if (_aFlightClear) _aFlightClear.addEventListener('click', () => {
+  if (!isLocalAdmin()) return admFlightMsg(t('flights.adminOnly'));
+  saveJSON(FLY_KEY, null);
+  renderFlightCard();
+  admFlightMsg(t('flights.cleared'), true);
+});
+
+/* ----- Event panel admin: foto wisata & hotel ----- */
+const _aFotoKind = $('#aFotoKind');
+if (_aFotoKind) _aFotoKind.addEventListener('change', () => {
+  admFoto.kind = _aFotoKind.value;
+  admFoto.item = '';
+  admFotoMsg('');
+  admFotoFill();
+});
+const _aFotoCountry = $('#aFotoCountry');
+if (_aFotoCountry) _aFotoCountry.addEventListener('change', () => {
+  admFoto.country = _aFotoCountry.value;
+  admFoto.item = '';
+  admFotoMsg('');
+  admFotoFill();
+});
+const _aFotoItem = $('#aFotoItem');
+if (_aFotoItem) _aFotoItem.addEventListener('change', () => {
+  admFoto.item = _aFotoItem.value;
+  admFotoMsg('');
+  admRenderFotoPreview();
+});
+const _aFotoPick = $('#aFotoPick');
+const _aFotoFile = $('#aFotoFile');
+if (_aFotoPick && _aFotoFile) {
+  _aFotoPick.addEventListener('click', () => {
+    if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+    if (!admFoto.item) { admFotoMsg('Pilih item dulu.'); return; }
+    _aFotoFile.click();
+  });
+  _aFotoFile.addEventListener('change', () => {
+    const f = _aFotoFile.files && _aFotoFile.files[0];
+    _aFotoFile.value = '';
+    if (!f || !admFoto.item) return;
+    if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+    admFotoMsg('Memproses foto...');
+    readImageScaled(f, data => {
+      const ok = savePhoto(admFoto.item, data);
+      admFotoMsg(ok ? t('wz.photoSaved') : t('wz.photoErr'), ok);
+      admRenderFotoPreview();
+    });
+  });
+}
+const _aFotoRemove = $('#aFotoRemove');
+if (_aFotoRemove) _aFotoRemove.addEventListener('click', () => {
+  if (!isLocalAdmin()) { admFotoMsg(t('flights.adminOnly')); return; }
+  if (!admFoto.item) { admFotoMsg('Pilih item dulu.'); return; }
+  removePhoto(admFoto.item);
+  admFotoMsg(t('wz.photoRemoved'), true);
+  admRenderFotoPreview();
+});
+
+/* ============================================================
+   TAB FITUR EKSPLORASI (Budaya / Pesawat / Hotel / Cuaca)
+   + CUACA ASEAN NYATA (Open-Meteo)
+   ============================================================ */
+function renderASEANWeather() {
+  const box = $('#aseanWeather'); if (!box) return;
+  box.innerHTML = Object.keys(COUNTRIES).map(k => {
+    const c = COUNTRIES[k];
+    const w = LIVE[k];
+    const rain = w ? Math.round(w.rain || w.rainToday || 0) : null;
+    return '<button type="button" class="wx-card" data-wx-open="' + k + '">' +
+      '<span class="wx-card__flag">' + c.flag + '</span>' +
+      '<span class="wx-card__main"><b>' + esc(cname(c)) + '</b><small>' + esc(c.popCity) + ' · ' + esc(hhmm(nowAt(tzOf(k)))) + '</small></span>' +
+      '<span class="wx-card__ic"><svg><use href="#ic-' + wxIcon(k) + '"/></svg></span>' +
+      '<span class="wx-card__temp"><strong>' + wxTemp(k) + '°C</strong><small>' + esc(wxDesc(k)) + (rain !== null ? ' · ' + rain + '%' : '') + '</small></span>' +
+      '</button>';
+  }).join('');
+}
+function setExpTab(tab) {
+  state.expTab = tab || 'budaya';
+  $$('#expTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.etab === state.expTab));
+  $$('.exp-panel').forEach(p => { p.hidden = p.dataset.epanel !== state.expTab; });
+  const v = $('#view-eksplorasi'); if (v) v.scrollTop = 0;
+  if (state.expTab === 'cuaca') renderASEANWeather();
+  if (state.expTab === 'pesawat') renderDepartures();
+  if (state.expTab === 'hotel') renderHotels();
+}
+const _expTabs = $('#expTabs');
+if (_expTabs) _expTabs.addEventListener('click', e => {
+  const b = e.target.closest('[data-etab]');
+  if (b) setExpTab(b.dataset.etab);
+});
+const _aseanWeather = $('#aseanWeather');
+if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
+  const b = e.target.closest('[data-wx-open]');
+  if (b) openWeather(b.dataset.wxOpen);
 });
 
 /* ============================================================
@@ -4366,6 +4600,7 @@ if (_hotelClear) _hotelClear.addEventListener('click', () => {
   renderChecklist();
   renderNotes();
   renderSavedPanel();
+  ensureAdminAccounts();
   const savedUser = currentUser();
   if (savedUser) enterApp(savedUser); else showAuthMode('signin');
   renderWorldClock();
