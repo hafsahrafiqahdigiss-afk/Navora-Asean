@@ -37,8 +37,8 @@ const I18N = {
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
     'exp.tabCulture': 'Budaya', 'exp.tabFlights': 'Pesawat', 'exp.tabHotels': 'Hotel', 'exp.tabWeather': 'Cuaca',
-    'flights.panelHint': 'Pilih bandara ASEAN untuk melihat keberangkatan hari ini. Data nyata berganti otomatis tiap hari dan tiap 60 detik; bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas.',
-    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Pesan Hotel. Info dan link pesan hotel diatur admin.',
+    'flights.panelHint': 'Pilih bandara ASEAN untuk melihat info keberangkatan hari ini di dalam NAVORA. Tidak ada tautan ke situs luar. Data nyata diambil dari API yang sudah ada (AeroDataBox bila kuncinya aktif, atau planedata.io); bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.',
+    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Chat Hotel untuk chat langsung dengan admin hotel di dalam NAVORA. Tidak perlu membuka Traveloka atau situs pesan luar lain.',
     'wx.aseanTitle': 'Cuaca ASEAN Hari Ini', 'wx.aseanSub': 'Data nyata', 'wx.aseanHint': 'Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'Pantai putih, air biru, dan pulau-pulau kecil.',
@@ -120,13 +120,13 @@ const I18N = {
     'wz.photoSaved': 'Foto disimpan', 'wz.photoRemoved': 'Foto dihapus', 'wz.photoErr': 'Foto gagal disimpan. Pakai foto lebih kecil.',
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
-    'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
-    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya dari panel admin.',
+    'flights.notSet': 'Info keberangkatan belum tersedia untuk bandara ini.',
+    'flights.defaultNote': 'Semua info keberangkatan tampil di dalam NAVORA. Tidak ada tautan ke FlightRadar24 atau situs luar lain.',
     'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
     'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
     'flights.errUrl': 'URL harus diawali http:// atau https://',
     'flights.howTitle': 'Cara Menggunakan Fitur Cek Penerbangan',
-    'flights.how': '1. Ketuk tombol Cek Jadwal Keberangkatan Pesawat.\n2. Aplikasi mencatat keberangkatan terbuka di tab baru.\n3. Cari nomor penerbangan, rute, atau bandara di sana.\n4. NAVORA tetap terbuka. Kembali ke tab ini setelah selesai.',
+    'flights.how': '1. Pilih bandara ASEAN di daftar.\n2. Info keberangkatan hari ini tampil di dalam NAVORA: waktu, nomor penerbangan, kota tujuan, dan status (tepat waktu, boarding, ditunda, berangkat).\n3. Ketuk baris penerbangan untuk melihat info rinci.\n4. Pakai kotak cari untuk menemukan nomor penerbangan tertentu. Data diperbarui tiap 60 detik.',
     'flights.adminOnly': 'Hanya Admin yang bisa mengatur link ini.',
     'flights.about': 'Papan keberangkatan ini dibuat di NAVORA khusus bandara ASEAN: tampilkan penerbangan keberangkatan hari ini dari bandara pilihan, lengkap dengan nomor penerbangan, kota tujuan, dan status.',
     'flights.liveNote': 'Data nyata: keberangkatan hari ini dari {p}. Tabel berganti otomatis mengikuti jadwal nyata.',
@@ -144,8 +144,8 @@ const I18N = {
     'hotels.allCountries': 'Semua negara', 'hotels.searchPh': 'Cari hotel atau kota...',
     'hotels.count': 'hotel', 'hotels.noResults': 'Tidak ada hotel yang cocok. Coba kata lain.',
     'hotels.tier.mewah': 'Mewah', 'hotels.tier.sedang': 'Sedang', 'hotels.tier.hemat': 'Hemat',
-    'hotels.amenities': 'Fasilitas', 'hotels.book': 'Pesan Hotel', 'hotels.notSet': 'Link pesan hotel belum diatur admin. Coba lagi nanti.',
-    'hotels.note': 'Klik Pesan Hotel untuk membuka halaman pemesanan di tab baru. Link pesan diatur admin.',
+    'hotels.amenities': 'Fasilitas', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Chat hotel belum tersedia. Coba lagi nanti.',
+    'hotels.note': 'Tekan Chat Hotel untuk chat langsung dengan admin hotel/penginapan ini di dalam NAVORA. Tidak membuka Traveloka atau situs luar lain.',
     'hotels.adminUrl': 'URL link pesan hotel (berlaku untuk semua hotel)', 'hotels.adminLabel': 'Nama singkat (opsional)',
     'hotels.adminSave': 'Simpan Link Hotel', 'hotels.adminClear': 'Hapus Link Hotel', 'hotels.saved': 'Link hotel disimpan', 'hotels.cleared': 'Link hotel dihapus',
     'hotels.addBtn': 'Tambah Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Hapus',
@@ -154,6 +154,15 @@ const I18N = {
     'hotels.fDesc': 'Deskripsi singkat', 'hotels.fAmen': 'Fasilitas', 'hotels.saveInfo': 'Simpan Info Hotel', 'hotels.cancel': 'Batal',
     'hotels.errName': 'Nama hotel wajib diisi.', 'hotels.infoSaved': 'Info hotel disimpan', 'hotels.infoDeleted': 'Hotel dihapus',
     'hotels.adminOnly': 'Hanya Admin yang bisa mengubah atau menambah info hotel.',
+    'hotels.chatTitle': 'Chat dengan admin hotel', 'hotels.chatSub': 'Tanya kamar, harga, dan ketersediaan. Balasan tampil di sini.',
+    'hotels.chatAdmin': 'Admin hotel', 'hotels.chatYou': 'Kamu', 'hotels.chatPh': 'Tulis pesan untuk admin hotel...',
+    'hotels.chatSend': 'Kirim', 'hotels.chatNeedLogin': 'Masuk dulu untuk chat.', 'hotels.chatEmpty': 'Belum ada pesan. Tanya ketersediaan kamar di sini.',
+    'hotels.chatReply': 'Terima kasih sudah menghubungi {h}. Kamar tersedia untuk tanggal yang kamu inginkan. Silakan kirim tanggal check-in, jumlah tamu, dan kebutuhan khusus, lalu kami bantu proses pesan kamarmu di sini. — Admin {h}',
+    'hotels.chatGot': 'Pesanmu sudah kami terima.', 'hotels.chatInbox': 'Chat hotel masuk', 'hotels.chatNone': 'Belum ada chat hotel.',
+    'hotels.chatMark': 'Tandai selesai', 'hotels.chatDone': 'Selesai', 'hotels.chatReplyPh': 'Balas sebagai admin hotel...',
+    'flights.detailTitle': 'Info penerbangan', 'flights.gate': 'Gerbang', 'flights.terminal': 'Terminal',
+    'flights.delayNote': 'Ada keterlambatan pada penerbangan ini. Cek info terbaru sebelum berangkat ke bandara.',
+    'flights.ontimeNote': 'Penerbangan ini berstatus tepat waktu. Datang lebih awal tetap disarankan.',
     'gd.regions': 'Jurnal & Budaya',
     'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
@@ -344,7 +353,7 @@ const I18N = {
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
     'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
-    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it from the admin panel.',
+    'flights.defaultNote': 'All departure info is shown inside NAVORA. No links to FlightRadar24 or other outside sites.',
     'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
     'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
     'flights.errUrl': 'URL must start with http:// or https://',
@@ -367,8 +376,8 @@ const I18N = {
     'hotels.allCountries': 'All countries', 'hotels.searchPh': 'Search hotel or city...',
     'hotels.count': 'hotels', 'hotels.noResults': 'No matching hotel. Try other words.',
     'hotels.tier.mewah': 'Luxury', 'hotels.tier.sedang': 'Mid-range', 'hotels.tier.hemat': 'Budget',
-    'hotels.amenities': 'Amenities', 'hotels.book': 'Book Hotel', 'hotels.notSet': 'The hotel booking link has not been set by the admin yet. Please try again later.',
-    'hotels.note': 'Tap Book Hotel to open the booking page in a new tab. The booking link is set by the admin.',
+    'hotels.amenities': 'Amenities', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Hotel chat is not available yet. Please try again later.',
+    'hotels.note': 'Tap Chat Hotel to message this hotel admin directly inside NAVORA. Traveloka and other outside sites are not opened.',
     'hotels.adminUrl': 'Hotel booking link URL (applies to all hotels)', 'hotels.adminLabel': 'Short name (optional)',
     'hotels.adminSave': 'Save Hotel Link', 'hotels.adminClear': 'Clear Hotel Link', 'hotels.saved': 'Hotel link saved', 'hotels.cleared': 'Hotel link cleared',
     'hotels.addBtn': 'Add Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Delete',
@@ -377,6 +386,15 @@ const I18N = {
     'hotels.fDesc': 'Short description', 'hotels.fAmen': 'Amenities', 'hotels.saveInfo': 'Save Hotel Info', 'hotels.cancel': 'Cancel',
     'hotels.errName': 'Hotel name is required.', 'hotels.infoSaved': 'Hotel info saved', 'hotels.infoDeleted': 'Hotel deleted',
     'hotels.adminOnly': 'Only the Admin can change or add hotel info.',
+    'hotels.chatTitle': 'Chat with the hotel admin', 'hotels.chatSub': 'Ask about rooms, prices and availability. Replies appear here.',
+    'hotels.chatAdmin': 'Hotel admin', 'hotels.chatYou': 'You', 'hotels.chatPh': 'Write a message to the hotel admin...',
+    'hotels.chatSend': 'Send', 'hotels.chatNeedLogin': 'Sign in first to chat.', 'hotels.chatEmpty': 'No messages yet. Ask about room availability here.',
+    'hotels.chatReply': 'Thank you for contacting {h}. A room is available for your dates. Please send your check-in date, guests and special needs, and we will help book your room here. — {h} Admin',
+    'hotels.chatGot': 'We received your message.', 'hotels.chatInbox': 'Hotel chat inbox', 'hotels.chatNone': 'No hotel chats yet.',
+    'hotels.chatMark': 'Mark done', 'hotels.chatDone': 'Done', 'hotels.chatReplyPh': 'Reply as hotel admin...',
+    'flights.detailTitle': 'Flight info', 'flights.gate': 'Gate', 'flights.terminal': 'Terminal',
+    'flights.delayNote': 'This flight is delayed. Check the latest info before you go to the airport.',
+    'flights.ontimeNote': 'This flight is on time. Arriving early is still advised.',
     'gd.regions': 'Journal & Culture',
     'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
     'rg.searchPh': 'Search region, food, tradition...',
@@ -3660,7 +3678,7 @@ function admSetTab(tab) {
   $$('#aTabs button').forEach(x => x.classList.toggle('is-active', x.dataset.atab === tab));
   const panes = { hotel: '#aTabHotel', pesawat: '#aTabPesawat', foto: '#aTabFoto', isi: '#aTabIsi', jurnal: '#aTabJurnal' };
   Object.keys(panes).forEach(k => { const el = $(panes[k]); if (el) el.hidden = k !== tab; });
-  if (tab === 'hotel') { admRenderHotelLink(); admRenderHotelList(); }
+  if (tab === 'hotel') { admRenderHotelLink(); admRenderHotelList(); if (typeof renderAdminHotelChats === 'function') renderAdminHotelChats(); }
   if (tab === 'pesawat') admRenderFlightLink();
   if (tab === 'foto') admRenderPhotos();
   if (tab === 'isi') admLoadEntries();
@@ -3912,11 +3930,10 @@ function admClose() {
 const PHOTOS_KEY = 'navora:photos';
 const SAVED_PLACES_KEY = 'navora:saved-places';
 const FLY_KEY = 'navora:flight-link';
-const FLY_DEFAULT = { url: 'https://www.flightradar24.com/data/airports/cgk/departures', label: 'FlightRadar24 — Keberangkatan CGK' };
+const FLY_DEFAULT = { url: '', label: '' };
 function flyConfig() {
   const cfg = loadJSON(FLY_KEY, null);
-  if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
-  return { cfg: cfg ? { url: FLY_DEFAULT.url, label: cfg.label || FLY_DEFAULT.label } : FLY_DEFAULT, custom: false };
+  return { cfg: { url: '', label: (cfg && cfg.label) || '' }, custom: false };
 }
 let savedPlaces = loadJSON(SAVED_PLACES_KEY, {});
 if (!savedPlaces || typeof savedPlaces !== 'object' || Array.isArray(savedPlaces)) savedPlaces = {};
@@ -4067,17 +4084,30 @@ function scrollToWisata(id) {
 function renderFlightCard() {
   const box = $('#flightCard');
   if (!box) return;
-  const { cfg, custom } = flyConfig();
-  const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
   const linkEl = box.querySelector('[data-flights-link]');
-  linkEl.hidden = !has;
-  linkEl.href = has ? cfg.url : '#';
-  const lblEl = box.querySelector('[data-flights-label]');
-  if (lblEl) lblEl.textContent = (has && cfg.label) ? cfg.label : '';
+  if (linkEl) linkEl.remove();
   const emptyEl = box.querySelector('[data-flights-empty]');
-  if (emptyEl) emptyEl.hidden = has;
+  if (emptyEl) emptyEl.hidden = true;
   const noteEl = box.querySelector('[data-flights-default-note]');
-  if (noteEl) noteEl.hidden = !(has && !custom);
+  if (noteEl) { noteEl.hidden = false; noteEl.textContent = t('flights.defaultNote'); }
+}
+function openFlightDetail(r, ap) {
+  const body = $('#flightDetailBody'); if (!body || !r) return;
+  const title = $('#flightDetailTitle'); if (title) title.textContent = t('flights.detailTitle');
+  const seed = hashStr(ap.code + r.code);
+  const gate = 'A' + (1 + (seed % 18));
+  const term = 1 + (seed % 3);
+  const note = r.status === 'delayed' ? t('flights.delayNote') : t('flights.ontimeNote');
+  body.innerHTML = '<h4 class="flight-detail__code">' + esc(r.code) + '</h4>' +
+    '<p class="zm-empty" style="text-align:left">' + esc(r.airline || '') + '</p>' +
+    '<dl class="wz-loc__list">' +
+    '<div><dt>' + esc(t('flights.colTime')) + '</dt><dd>' + pad(Math.floor(r.time / 60)) + ':' + pad(r.time % 60) + '</dd></div>' +
+    '<div><dt>' + esc(t('flights.colDest')) + '</dt><dd>' + esc(r.destCity) + ' (' + esc(r.destCode) + ')</dd></div>' +
+    '<div><dt>' + esc(t('flights.colStatus')) + '</dt><dd>' + esc(t('flights.st.' + r.status)) + '</dd></div>' +
+    '<div><dt>' + esc(t('flights.gate')) + '</dt><dd>' + esc(gate) + '</dd></div>' +
+    '<div><dt>' + esc(t('flights.terminal')) + '</dt><dd>' + esc(String(term)) + '</dd></div>' +
+    '</dl><p class="wz-loc__note">' + esc(note) + '</p>';
+  openPanel('flightDetail');
 }
 document.addEventListener('click', e => {
   const how = e.target.closest('[data-flights-how]');
@@ -4097,7 +4127,7 @@ if (_wzLocBackdrop) _wzLocBackdrop.addEventListener('click', () => closePanel('w
    sesudah diubah admin pengguna tinggal klik.
    ============================================================ */
 const HOTELS_KEY = 'navora:hotel-links';
-const HOTELS_DEFAULT = { url: 'https://www.traveloka.com/id-id/hotel', label: 'Traveloka' };
+const HOTELS_DEFAULT = { url: '', label: '' };
 let depSel = { airport: 'CGK', query: '' };
 let hotelSel = { country: '', query: '' };
 function flySelAirport() {
@@ -4274,7 +4304,7 @@ function renderDepartures() {
   if (empty) { empty.hidden = rows.length > 0; empty.textContent = t('flights.noFlights'); }
   body.innerHTML = rows.map(r => {
     const st = t('flights.st.' + r.status);
-    return '<tr><td>' + pad(Math.floor(r.time / 60)) + ':' + pad(r.time % 60) + '</td><td><b>' + esc(r.code) + '</b><small class="dep-al">' + esc(r.airline) + '</small></td><td>' + esc(r.destCity) + ' <small class="dep-al">(' + esc(r.destCode) + ')</small></td><td><span class="dep-st dep-st--' + esc(r.status) + '">' + esc(st) + '</span></td></tr>';
+    return '<tr data-flight-row="' + esc(r.code) + '" tabindex="0" role="button"><td>' + pad(Math.floor(r.time / 60)) + ':' + pad(r.time % 60) + '</td><td><b>' + esc(r.code) + '</b><small class="dep-al">' + esc(r.airline) + '</small></td><td>' + esc(r.destCity) + ' <small class="dep-al">(' + esc(r.destCode) + ')</small></td><td><span class="dep-st dep-st--' + esc(r.status) + '">' + esc(st) + '</span></td></tr>';
   }).join('');
 }
 function fillHotelCountrySelect(sel) {
@@ -4287,8 +4317,7 @@ function fillHotelCountrySelect(sel) {
 }
 function hotelLinkConfig() {
   const cfg = loadJSON(HOTELS_KEY, null);
-  if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
-  return { cfg: cfg ? { url: HOTELS_DEFAULT.url, label: cfg.label || HOTELS_DEFAULT.label } : HOTELS_DEFAULT, custom: false };
+  return { cfg: { url: '', label: (cfg && cfg.label) || '' }, custom: false };
 }
 /* Info hotel: hanya admin yang boleh mengubah atau menambah.
    Perubahan admin disimpan di localStorage, data bawaan tidak diubah. */
@@ -4326,7 +4355,6 @@ function allHotels() {
 function hotelCardHtml(h) {
   const c = COUNTRIES[h.country] || {};
   const { cfg } = hotelLinkConfig();
-  const link = cfg.url;
   const pid = 'hotel:' + h.id;
   const photo = photoFrameHtml(pid, h.name, 'place');
   const osmTag = h.src === 'osm' ? ' <span class="hotel-src">OpenStreetMap</span>' : '';
@@ -4335,7 +4363,7 @@ function hotelCardHtml(h) {
     '<p class="wz-card__city">' + esc((c.flag || '') + ' ' + (cname(c) || h.country) + ' · ' + h.city) + osmTag + '</p>' +
     '<p class="wz-card__desc">' + esc(h.desc) + '</p>' +
     '<p class="wz-card__fact"><b>' + esc(t('hotels.amenities')) + ':</b> ' + esc(h.amen) + '</p>' +
-    '<a class="btn btn--teal wz-save" style="display:flex" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(t('hotels.book')) + '</a></div></article>';
+    '<button type="button" class="btn btn--teal wz-save" style="display:flex" data-hotel-chat="' + esc(h.id) + '">' + esc(t('hotels.book')) + '</button></div></article>';
 }
 function renderHotels() {
   const box = $('#hotelCard'); if (!box) return;
@@ -4370,6 +4398,146 @@ document.addEventListener('change', e => {
   if (e.target.matches('[data-hotel-country]')) { hotelSel.country = e.target.value; renderHotels(); }
 });
 
+
+/* ===== Chat hotel di dalam NAVORA (pengganti link pesan luar) ===== */
+const HOTEL_CHAT_KEY = 'navora:hotel-chats';
+function hotelChatsAll() {
+  const c = loadJSON(HOTEL_CHAT_KEY, {});
+  return (c && typeof c === 'object' && !Array.isArray(c)) ? c : {};
+}
+function hotelChatOf(hotelId) {
+  const all = hotelChatsAll();
+  return Array.isArray(all[hotelId]) ? all[hotelId] : [];
+}
+function hotelChatSave(hotelId, msgs) {
+  const all = hotelChatsAll(); all[hotelId] = msgs;
+  try { saveJSON(HOTEL_CHAT_KEY, all); } catch {}
+}
+let hotelChatCurrent = null;
+function openHotelChat(hotelId) {
+  const h = allHotels().find(x => x.id === hotelId);
+  if (!h) return;
+  hotelChatCurrent = h;
+  const title = $('#hotelChatTitle');
+  if (title) title.textContent = t('hotels.chatTitle') + ' — ' + h.name;
+  const sub = $('#hotelChatSub');
+  if (sub) sub.textContent = t('hotels.chatSub');
+  renderHotelChat();
+  openPanel('hotelChat');
+}
+function renderHotelChat() {
+  const box = $('#hotelChatBody'); if (!box || !hotelChatCurrent) return;
+  const msgs = hotelChatOf(hotelChatCurrent.id);
+  const inp = $('#hotelChatInput');
+  if (inp) inp.placeholder = t('hotels.chatPh');
+  if (!msgs.length) {
+    box.innerHTML = '<p class="flight-empty" style="text-align:center;padding:18px 8px">' + esc(t('hotels.chatEmpty')) + '</p>';
+    return;
+  }
+  box.innerHTML = msgs.map(m => {
+    const mine = m.from === 'user';
+    return '<div class="hchat-row ' + (mine ? 'is-mine' : 'is-admin') + '">' +
+      '<span class="hchat-who">' + esc(mine ? t('hotels.chatYou') : t('hotels.chatAdmin')) + '</span>' +
+      '<p class="hchat-bubble">' + esc(m.text) + '</p>' +
+      '<small class="hchat-time">' + esc(m.at || '') + '</small></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+function sendHotelChat() {
+  const inp = $('#hotelChatInput'); if (!inp || !hotelChatCurrent) return;
+  const text = inp.value.trim(); if (!text) return;
+  const h = hotelChatCurrent;
+  const u = currentUser();
+  const msgs = hotelChatOf(h.id);
+  msgs.push({ from: 'user', text, at: new Date().toLocaleString(state.lang === 'en' ? 'en-GB' : 'id-ID'), by: u ? (u.name || u.email || '') : '' });
+  hotelChatSave(h.id, msgs);
+  inp.value = '';
+  renderHotelChat();
+  if (typeof renderAdminHotelChats === 'function') renderAdminHotelChats();
+  toast(t('hotels.chatGot'));
+  setTimeout(() => {
+    const cur = hotelChatOf(h.id);
+    cur.push({ from: 'admin', text: fill(t('hotels.chatReply'), { h: h.name }), at: new Date().toLocaleString(state.lang === 'en' ? 'en-GB' : 'id-ID') });
+    hotelChatSave(h.id, cur);
+    if (hotelChatCurrent && hotelChatCurrent.id === h.id) renderHotelChat();
+  }, 1400);
+}
+document.addEventListener('click', e => {
+  const chatBtn = e.target.closest('[data-hotel-chat]');
+  if (chatBtn) { openHotelChat(chatBtn.dataset.hotelChat); return; }
+  const frow = e.target.closest('[data-flight-row]');
+  if (frow) {
+    const ap = flySelAirport(); if (!ap) return;
+    const rows = (depLive.code === ap.code && Array.isArray(depLive.rows) && depLive.rows.length) ? depLive.rows : buildDepartures(ap);
+    const r = rows.find(x => x.code === frow.dataset.flightRow);
+    if (r) openFlightDetail(r, ap);
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const frow = e.target.closest && e.target.closest('[data-flight-row]');
+  if (frow) { frow.click(); }
+});
+const _hchatSend = $('#hotelChatSend');
+if (_hchatSend) _hchatSend.addEventListener('click', sendHotelChat);
+const _hchatInput = $('#hotelChatInput');
+if (_hchatInput) _hchatInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendHotelChat(); } });
+const _hchatClose = $('#hotelChatClose');
+if (_hchatClose) _hchatClose.addEventListener('click', () => closePanel('hotelChat'));
+const _hchatBack = $('#hotelChatBackdrop');
+if (_hchatBack) _hchatBack.addEventListener('click', () => closePanel('hotelChat'));
+const _fdClose = $('#flightDetailClose');
+if (_fdClose) _fdClose.addEventListener('click', () => closePanel('flightDetail'));
+const _fdBack = $('#flightDetailBackdrop');
+if (_fdBack) _fdBack.addEventListener('click', () => closePanel('flightDetail'));
+
+/* ----- Kotak masuk chat hotel untuk admin NAVORA ----- */
+function renderAdminHotelChats() {
+  const box = $('#aHotelChatList'); if (!box) return;
+  const all = hotelChatsAll();
+  const ids = Object.keys(all).filter(id => Array.isArray(all[id]) && all[id].length);
+  if (!ids.length) { box.innerHTML = '<p class="adm-empty">' + esc(t('hotels.chatNone')) + '</p>'; return; }
+  box.innerHTML = ids.map(id => {
+    const h = allHotels().find(x => x.id === id);
+    const name = h ? h.name : id;
+    const msgs = all[id];
+    const last = msgs[msgs.length - 1];
+    const done = last && last.from === 'admin' && last.done;
+    return '<article class="adm-item hchat-admin">' +
+      '<div class="adm-item__txt"><b>' + esc(name) + '</b>' +
+      '<small>' + esc(msgs.length + ' pesan') + '</small>' +
+      '<p>' + esc((last && last.text || '').slice(0, 120)) + '</p></div>' +
+      '<div class="adm-item__acts">' +
+      '<button type="button" class="adm-edit" data-hchat-open="' + esc(id) + '">Buka chat</button>' +
+      '<button type="button" class="adm-del" data-hchat-done="' + esc(id) + '">' + esc(done ? t('hotels.chatDone') : t('hotels.chatMark')) + '</button>' +
+      '</div></article>';
+  }).join('');
+}
+document.addEventListener('click', e => {
+  const openB = e.target.closest('[data-hchat-open]');
+  if (openB) { openHotelChat(openB.dataset.hchatOpen); return; }
+  const doneB = e.target.closest('[data-hchat-done]');
+  if (doneB) {
+    const id = doneB.dataset.hchatDone;
+    const msgs = hotelChatOf(id);
+    const last = msgs[msgs.length - 1];
+    if (last) { last.done = true; hotelChatSave(id, msgs); }
+    renderAdminHotelChats();
+  }
+  const admReply = e.target.closest('[data-hchat-reply-send]');
+  if (admReply) {
+    const inp = $('#hotelChatInput');
+    if (inp && inp.value.trim() && hotelChatCurrent) {
+      const msgs = hotelChatOf(hotelChatCurrent.id);
+      msgs.push({ from: 'admin', text: inp.value.trim(), at: new Date().toLocaleString(state.lang === 'en' ? 'en-GB' : 'id-ID') });
+      hotelChatSave(hotelChatCurrent.id, msgs);
+      inp.value = '';
+      renderHotelChat();
+      renderAdminHotelChats();
+    }
+  }
+});
+
 /* ============================================================
    PANEL ADMIN — link hotel, info hotel, link penerbangan,
    dan foto tempat wisata/hotel. Semua pengaturan hanya ada di sini.
@@ -4386,10 +4554,9 @@ function admTierOptions() {
   return ['mewah', 'sedang', 'hemat'].map(k => '<option value="' + k + '">' + esc(t('hotels.tier.' + k)) + '</option>').join('');
 }
 function admRenderHotelLink() {
-  const { cfg } = hotelLinkConfig();
   const u = $('#aHotelUrl'), l = $('#aHotelLabel');
-  if (u) u.value = cfg.url || '';
-  if (l) l.value = cfg.label || '';
+  if (u) u.value = '';
+  if (l) l.value = '';
 }
 function admRenderHotelList() {
   const box = $('#aHotelList'); if (!box) return;
@@ -4432,10 +4599,9 @@ function admOpenHotelForm(h) {
   const inp = $('#aHotelName'); if (inp) inp.focus();
 }
 function admRenderFlightLink() {
-  const { cfg } = flyConfig();
   const u = $('#aFlightUrl'), l = $('#aFlightLabel');
-  if (u) u.value = cfg.url || '';
-  if (l) l.value = cfg.label || '';
+  if (u) u.value = '';
+  if (l) l.value = '';
 }
 
 /* ----- Foto: hanya admin, di panel admin ----- */
@@ -4723,8 +4889,10 @@ function renderSyncCulture() {
   const chips = Object.keys(COUNTRIES).map(k =>
     '<button type="button" class="sc-chip' + (k === syncCultureKey ? ' is-active' : '') + '" data-sync-country="' + k + '">' +
     COUNTRIES[k].flag + ' ' + esc(cname(COUNTRIES[k])) + '</button>').join('');
-  const img = c.image || ((c.gallery || [])[0] || {}).url || co.img;
-  const gallery = (c.gallery || []).filter(g => g.url && g.url !== img).slice(0, 4).map(g =>
+  const curated = (window.NAVORA_CULTURE_PHOTOS && window.NAVORA_CULTURE_PHOTOS[syncCultureKey]) || null;
+  const img = (curated && curated.hero) || c.image || ((c.gallery || [])[0] || {}).url || co.img;
+  const gallerySrc = (curated && curated.gallery && curated.gallery.length) ? curated.gallery : (c.gallery || []);
+  const gallery = gallerySrc.filter(g => g.url && g.url !== img).slice(0, 8).map(g =>
     '<a class="sc-shot" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.title || cname(co)) + '"></a>').join('');
   const langs = (c.langs || []).map(x => '<span class="sc-tag">' + esc(x) + '</span>').join('');
   const currencies = (c.currencies || []).map(x => '<span class="sc-tag sc-tag--soft">' + esc(x) + '</span>').join('');

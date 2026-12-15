@@ -1435,3 +1435,19 @@ img{display:block}
 .app.dark .sc-fold summary,.app.dark .sc-holidays b{color:#f4efe7}
 .sc-hol-note{font-size:10.5px;line-height:1.5;margin-top:2px}
 .sc-sync-at{margin:6px 0 0;font-size:10px;color:var(--muted)}
+
+/* ---------- detail penerbangan + chat hotel (di dalam NAVORA) ---------- */
+.flight-detail__code{font-size:20px;margin:2px 0 2px;color:var(--teal-deep)}
+.dep-table tr[data-flight-row]{cursor:pointer}
+.dep-table tr[data-flight-row]:hover{background:var(--cream)}
+.hchat-list{display:grid;gap:10px;max-height:46vh;overflow:auto;padding:6px 2px 12px}
+.hchat-row{display:grid;gap:3px;max-width:88%}
+.hchat-row.is-mine{justify-self:end;text-align:right}
+.hchat-row.is-admin{justify-self:start}
+.hchat-who{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.hchat-bubble{margin:0;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.55;background:var(--cream);color:var(--ink);border:1px solid var(--line)}
+.hchat-row.is-mine .hchat-bubble{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hchat-time{font-size:10.5px;color:var(--muted)}
+.hchat-admin{align-items:flex-start}
+.app.dark .hchat-bubble{background:#16211f;color:#d8e6e2}
+.app.dark .hchat-row.is-mine .hchat-bubble{background:var(--teal);color:#fff}
