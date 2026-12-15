@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=auth1">
+<link rel="stylesheet" href="styles.css?v=jurnalbudaya1">
 </head>
 <body>
 
@@ -162,23 +162,6 @@
             <button class="map-btn" id="zoomOut" aria-label="Perkecil"><svg><use href="#ic-minus"/></svg></button>
           </div>
         </div>
-      </div>
-
-      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
-      <div class="fr-card" id="friendsCard">
-        <div class="fr-head">
-          <b>Cari Teman</b>
-          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
-        </div>
-        <label class="fr-toggle">
-          <span>Lokasi GPS saya</span>
-          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
-        </label>
-        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
-        <div id="friendResults" class="fr-list"></div>
-        <div id="friendIncoming" class="fr-list"></div>
-        <div id="friendList" class="fr-list"></div>
-        <p class="fr-note" id="frMsg" role="status"></p>
       </div>
 
       <div class="map-card" id="mapCard" role="button" tabindex="0">
@@ -408,7 +391,7 @@
           <button class="is-active" data-dtab="overview" data-i18n="detail.overview">Overview</button>
           <button data-dtab="facts" data-i18n="detail.facts">Fakta Menarik</button>
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
-          <button data-dtab="regions" data-i18n="detail.regions">Jurnal Traveler</button>
+          <button data-dtab="regions" data-i18n="detail.regions">Jurnal &amp; Budaya</button>
         </div>
 
         <div class="stats" id="detailStats">
@@ -712,6 +695,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
-<script src="app.js?v=auth1"></script>
+<script src="app.js?v=jurnalbudaya1"></script>
 </body>
 </html>
