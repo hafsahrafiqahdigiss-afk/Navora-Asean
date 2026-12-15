@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       args:
-        description: "Argumen tambahan untuk sync_navora.py (mis. --capitals atau --only culture)"
+        description: "Argumen sync_navora.py (mis. --only hotels --capitals atau --only worldbank,unesco)"
         required: false
         default: ""
 jobs:
@@ -23,11 +23,16 @@ jobs:
           mkdir -p tools
           python3 - << 'PY'
           import gzip, urllib.request, pathlib
-          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync1-1797341749/a0bc4c67/sync_navora.py.gz"
+          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/f45bf2c5/sync_navora.py.gz"
           pathlib.Path("tools/sync_navora.py").write_bytes(gzip.decompress(urllib.request.urlopen(url, timeout=60).read()))
           print("skrip siap")
           PY
-      - name: Sinkronisasi hotel OSM dan budaya Wikipedia
+      - name: Sinkronisasi API
+        env:
+          AERODATABOX_KEY: ${{ secrets.AERODATABOX_KEY }}
+          AZURE_TRANSLATOR_KEY: ${{ secrets.AZURE_TRANSLATOR_KEY }}
+          AZURE_TRANSLATOR_REGION: ${{ secrets.AZURE_TRANSLATOR_REGION }}
+          MYMEMORY_EMAIL: ${{ secrets.MYMEMORY_EMAIL }}
         run: python3 tools/sync_navora.py ${{ github.event.inputs.args }}
       - name: Commit hasil sinkronisasi
         run: |
@@ -37,6 +42,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "tidak ada perubahan"
           else
-            git commit -m "chore: sinkronisasi otomatis hotel OSM & budaya Wikipedia"
+            git commit -m "chore: sinkronisasi otomatis API (World Bank, UNESCO, OSM, AeroDataBox, Azure/MyMemory, cuaca, waktu, Nager.Date)"
+            git pull --rebase origin main
             git push
           fi
