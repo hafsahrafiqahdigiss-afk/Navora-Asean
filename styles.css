@@ -1089,3 +1089,34 @@ img{display:block}
 .gd-group__ic .cvi{width:28px;height:28px}
 .gd-group>header:has(.cvi){align-items:center}
 @media (min-width:768px){ .cvi--main{width:64px} .rg-cat__ic .cvi{width:28px;height:28px} }
+/* ---------- Cari Teman + GPS (patch dari Navora Next.js) ---------- */
+.fr-card{margin:12px 12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)}
+.fr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.fr-head b{font-size:15px;color:var(--teal-deep)}
+.fr-status{font-size:11px;color:var(--muted);text-align:right}
+.fr-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:10px}
+.fr-switch{width:48px;height:28px;border-radius:999px;background:#cbd8d5;border:0;position:relative;cursor:pointer;flex:none;transition:.2s}
+.fr-switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:.2s}
+.fr-switch[aria-checked="true"]{background:var(--teal)}
+.fr-switch[aria-checked="true"] i{left:23px}
+.fr-switch:disabled{opacity:.45;cursor:not-allowed}
+.fr-input{width:100%;height:42px;border-radius:14px;border:1px solid var(--line);background:var(--cream);padding:0 14px;font:inherit;font-size:14px;color:var(--ink);outline:none}
+.fr-input:focus{border-color:var(--teal-2)}
+.fr-list{display:grid;gap:8px;margin-top:10px}
+.fr-list:empty{margin-top:0}
+.fr-row{display:flex;align-items:center;gap:10px}
+.fr-ava{width:38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.fr-row__txt{flex:1;min-width:0}
+.fr-row__txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-row__txt small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--teal-deep);cursor:pointer;flex:none}
+.fr-btn--primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.fr-btn--danger{background:#fdf0ec;border-color:#f3c6b8;color:#b64a2e}
+.fr-btn:disabled{opacity:.5;cursor:not-allowed}
+.fr-note{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:16px}
+.fr-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-2);margin:4px 0 0}
+.friend-pin{width:34px;height:34px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 6px 14px rgba(10,45,42,.35);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.me-pin{width:22px;height:22px;border-radius:50%;background:var(--teal-2);border:3px solid #fff;box-shadow:0 4px 10px rgba(10,45,42,.4)}
+.app.dark .fr-card{background:#16221f}
+.app.dark .fr-input{background:#1c2b29;color:#eae5db}
+.app.dark .fr-btn{background:#1c2b29;color:#eae5db}
