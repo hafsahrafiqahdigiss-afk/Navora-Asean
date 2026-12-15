@@ -149,7 +149,7 @@ const GUIDE = {
         rows: [
           ['Manila (Intramuros, Quiapo, Binondo)', 'Adobo, Sinigang, Halo-Halo, Lumpia Togue', 'Pesta Black Nazarene, Simbang Gabi (misa Natal subuh), tur kota bertembok Intramuros dan Benteng Santiago', 'Tagalog/Filipino, Inggris', 'Polvoron, mangga kering, kerajinan Capiz, kaos suvenir Kultura'],
           ['Quezon City', 'Pansit Malabon, Bulalo, Bibingka, Halo-Halo', 'Taman Peringatan Quezon, Universitas Filipina Diliman, museum dan festival kuliner jalanan', 'Tagalog/Filipino, Inggris', 'Kakanin (kue beras), Ube Jam, kerajinan tangan lokal'],
-          ['Makati & Bonifacio Global City', 'Kuliner internasional, Sisig, Kare-Kare, hidangan adobo modern', 'Museum Ayala, Greenbelt, distrik Poblacion, Life\'s Good Festival', 'Tagalog/Filipino, Inggris', 'Produk desain lokal, kopi Barako, cokelat tablea'],
+          ['Makati & Bonifacio Global City', 'Kuliner internasional, Sisig, Kare-Kare, hidangan adobo modern', 'Museum Ayala, taman Greenbelt, distrik Poblacion', 'Tagalog/Filipino, Inggris', 'Produk desain lokal, kopi Barako, cokelat tablea'],
         ],
         note: 'Metro Manila adalah ibu kota negara dan pusat pemerintahan. Manila adalah kota tertua di antara kota-kotanya; Binondo di Manila adalah Chinatown tertua di dunia.',
       },
