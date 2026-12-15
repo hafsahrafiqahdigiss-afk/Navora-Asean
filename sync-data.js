@@ -1,10 +1,10 @@
 /* NAVORA — data sinkronisasi API.
- * Dibuat otomatis oleh files/sync_navora.py pada 2026-12-15T13:53:06Z.
+ * Dibuat otomatis oleh files/sync_navora.py pada 2026-12-15T13:58:42Z.
  * Sumber: OpenStreetMap (ODbL) untuk hotel; Wikipedia (CC BY-SA),
  * Wikimedia Commons, dan Wikidata (CC0) untuk budaya.
  */
 window.NAVORA_SYNC = {
- "generatedAt": "2026-12-15T13:53:06Z",
+ "generatedAt": "2026-12-15T13:58:42Z",
  "sources": [
   "OpenStreetMap Overpass API",
   "AeroDataBox (RapidAPI)",
@@ -2429,5 +2429,5 @@ window.NAVORA_SYNC = {
   }
  },
  "hotelsUpdated": "2026-12-15T13:53:06Z",
- "cultureUpdated": "2026-12-15T13:23:27Z"
+ "cultureUpdated": "2026-12-15T13:58:42Z"
 };
