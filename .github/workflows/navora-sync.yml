@@ -1,0 +1,36 @@
+name: navora-sync
+on:
+  schedule:
+    - cron: "20 2 * * *"
+  workflow_dispatch:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil skrip sinkronisasi
+        run: |
+          python3 - << 'PY'
+          import gzip, urllib.request, pathlib
+          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync1-1797341749/eb230b02/sync_navora.py.gz"
+          pathlib.Path("sync_navora.py").write_bytes(gzip.decompress(urllib.request.urlopen(url, timeout=60).read()))
+          print("skrip siap")
+          PY
+      - name: Sinkronisasi hotel OSM dan budaya Wikipedia
+        run: python3 sync_navora.py
+      - name: Commit hasil sinkronisasi
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sync-data.js
+          if git diff --cached --quiet; then
+            echo "tidak ada perubahan"
+          else
+            git commit -m "chore: sinkronisasi otomatis hotel OSM & budaya Wikipedia"
+            git push
+          fi
