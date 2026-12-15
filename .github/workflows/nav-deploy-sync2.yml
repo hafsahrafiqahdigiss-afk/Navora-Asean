@@ -1,0 +1,37 @@
+name: nav-deploy-sync2
+on:
+  push:
+    paths:
+      - ".github/workflows/nav-deploy-sync2.yml"
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and apply sync2 update, then remove this workflow
+        run: |
+          python3 - << 'PY'
+          import gzip, urllib.request, pathlib
+          files = {
+            "app.js": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/f54bb023/app.js.gz",
+            "index.html": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/06ecb744/index.html.gz",
+            "styles.css": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/6b49c1b0/styles.css.gz",
+            "config.js": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/7101fec7/config.js.gz",
+            "sync-data.js": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/19a0bb77/sync-data.js.gz",
+            "tools/sync_navora.py": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/f45bf2c5/sync_navora.py.gz",
+          }
+          for name, url in files.items():
+              data = gzip.decompress(urllib.request.urlopen(url, timeout=60).read())
+              p = pathlib.Path(name)
+              p.parent.mkdir(parents=True, exist_ok=True)
+              p.write_bytes(data)
+              print(name, len(data))
+          PY
+          rm -f .github/workflows/nav-deploy-sync2.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.js index.html styles.css config.js sync-data.js tools/sync_navora.py .github/workflows/nav-deploy-sync2.yml
+          git commit -m "feat: sinkronisasi API lengkap (World Bank, UNESCO, Overpass, AeroDataBox, Azure/MyMemory, cuaca, IANA, Nager.Date) - sync2"
+          git push
