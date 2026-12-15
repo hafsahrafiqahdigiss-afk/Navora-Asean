@@ -12,7 +12,7 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profil',
     'splash.login': 'Masuk', 'splash.register': 'Daftar',
     'splash.guest': 'atau lanjut sebagai Tamu <span>→</span>',
-    'search.ph': 'Cari negara, kota, atau destinasi...',
+    'search.ph': 'Cari negara atau destinasi...',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
@@ -123,6 +123,17 @@ const I18N = {
     'toast.tripDetail': 'Detail trip: 12 – 18 Mei 2025, Bangkok',
     'toast.newNote': 'Catatan baru segera hadir',
     'toast.saved': 'Destinasi disimpan', 'toast.unsaved': 'Simpanan dihapus',
+    'saved.title': 'Destinasi Tersimpan', 'saved.count': '{n} tersimpan', 'saved.empty': 'Belum ada destinasi tersimpan. Simpan negara dari peta atau halaman detail, lalu tulis catatanmu di sini.',
+    'saved.open': 'Buka detail', 'saved.remove': 'Hapus simpanan',
+    'note.open': 'Catatan destinasi', 'note.sub': 'Tips kunjungan, jam buka, budget, atau catatan pribadi.',
+    'note.label': 'Tulis catatan', 'note.save': 'Tambah catatan', 'note.saveEdit': 'Simpan perubahan',
+    'note.empty': 'Belum ada catatan untuk destinasi ini.', 'note.edit': 'Ubah', 'note.delete': 'Hapus',
+    'note.added': 'Catatan ditambahkan', 'note.updated': 'Catatan diperbarui', 'note.deleted': 'Catatan dihapus',
+    'note.needText': 'Tulis isi catatan dulu.',
+    'save.dest': 'Simpan destinasi', 'save.saved': 'Tersimpan',
+    'lw.localTime': 'Waktu lokal', 'lw.weather': 'Cuaca', 'lw.loading': 'Memuat cuaca…',
+    'lw.offline': 'Cuaca langsung belum termuat — menampilkan suhu contoh. Jam tetap berjalan.',
+    'lw.indonesiaNote': 'Indonesia punya 3 zona waktu. Jam di sini memakai WIB (Jakarta). WITA = WIB+1, WIT = WIB+2.',
     'toast.storySaved': 'Cerita disimpan',
     'toast.linkCopied': 'Tautan cerita disalin',
     'toast.noStory': 'Belum ada cerita di tab ini.',
@@ -140,7 +151,7 @@ const I18N = {
     'nav.checkpoint': 'Checkpoint', 'nav.profile': 'Profile',
     'splash.login': 'Sign in', 'splash.register': 'Sign up',
     'splash.guest': 'or continue as a Guest <span>→</span>',
-    'search.ph': 'Search country, city or place...',
+    'search.ph': 'Search country or destination...',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
     'feature.pill': 'Popular this week', 'feature.title': 'Phuket, Thailand',
@@ -251,6 +262,17 @@ const I18N = {
     'toast.tripDetail': 'Trip detail: 12 – 18 May 2025, Bangkok',
     'toast.newNote': 'New note coming soon',
     'toast.saved': 'Destination saved', 'toast.unsaved': 'Removed from saved',
+    'saved.title': 'Saved Destinations', 'saved.count': '{n} saved', 'saved.empty': 'No saved destinations yet. Save a country from the map or its detail page, then write your note here.',
+    'saved.open': 'Open details', 'saved.remove': 'Remove',
+    'note.open': 'Destination note', 'note.sub': 'Visit tips, opening hours, budget, or your own note.',
+    'note.label': 'Write a note', 'note.save': 'Add note', 'note.saveEdit': 'Save changes',
+    'note.empty': 'No notes for this destination yet.', 'note.edit': 'Edit', 'note.delete': 'Delete',
+    'note.added': 'Note added', 'note.updated': 'Note updated', 'note.deleted': 'Note deleted',
+    'note.needText': 'Write the note first.',
+    'save.dest': 'Save destination', 'save.saved': 'Saved',
+    'lw.localTime': 'Local time', 'lw.weather': 'Weather', 'lw.loading': 'Loading weather…',
+    'lw.offline': 'Live weather did not load — showing sample temperature. The clock still runs.',
+    'lw.indonesiaNote': 'Indonesia has 3 time zones. The clock here uses WIB (Jakarta). WITA = WIB+1, WIT = WIB+2.',
     'toast.storySaved': 'Story saved',
     'toast.linkCopied': 'Story link copied',
     'toast.noStory': 'No stories in this tab yet.',
@@ -489,6 +511,7 @@ function refreshWeatherViews() {
   renderFeature();
   renderWorldClock();
   renderWeather();
+  renderSavedPanel();
   if (state.detail) fillDetail(state.detail);
   Object.entries(markers).forEach(([k, m]) => {
     if (m && m.setTooltipContent && COUNTRIES[k]) {
@@ -589,8 +612,10 @@ function clockTick() {
   }
   const country = COUNTRIES[state.map];
   if (country && $('#mapCardTime')) {
-    $('#mapCardTime').textContent = hhmm(nowAt(tzOf(state.map))) + ' ' + pick('waktu setempat', 'local time');
+    $('#mapCardTime').textContent = hhmm(nowAt(tzOf(state.map))) + ' ' + zoneName(state.map, tzOf(state.map));
   }
+  if (country && $('#mapCardWx')) $('#mapCardWx').textContent = wxTemp(state.map) + '°C · ' + wxDesc(state.map);
+  if (state.detail) updateLocalWidget();
   if (state.detail) {
     const c = COUNTRIES[state.detail];
     if (c && $('#detailTime')) $('#detailTime').textContent = hhmm(nowAt(tzOf(state.detail)));
@@ -658,13 +683,33 @@ function tzLabel(tz) {
   return 'UTC+' + h + (m ? ':' + pad(m) : '');
 }
 
+const TZ_ZONES = {
+  thailand: ['ICT', 'Indochina Time'],
+  indonesia: ['WIB', 'Waktu Indonesia Barat'], // utama: WIB; + WITA (UTC+8), WIT (UTC+9)
+  vietnam: ['ICT', 'Indochina Time'],
+  malaysia: ['MYT', 'Malaysia Time'],
+  singapura: ['SGT', 'Singapore Time'],
+  filipina: ['PHT', 'Philippine Time'],
+  kamboja: ['ICT', 'Indochina Time'],
+  laos: ['ICT', 'Indochina Time'],
+  myanmar: ['MMT', 'Myanmar Time'],
+  brunei: ['BNT', 'Brunei Time'],
+  timorleste: ['TLT', 'Timor-Leste Time'],
+};
+const hhmmss = d => hhmm(d) + ':' + pad(d.getSeconds());
+function zoneName(key, tz) {
+  const z = TZ_ZONES[key];
+  const base = z ? z[0] + ' · ' : '';
+  return base + tzLabel(tz);
+}
+
 function renderWorldClock() {
   const box = $('#worldClock');
   if (!box) return;
   box.innerHTML = FEATURE_ORDER.map(k => {
     const c = COUNTRIES[k];
     return `<button class="wclock" data-wc="${k}">
-      <span class="wclock__top"><span class="flag-sm">${c.flag}</span><em>${tzLabel(tzOf(k))}</em></span>
+      <span class="wclock__top"><span class="flag-sm">${c.flag}</span><em>${zoneName(k, tzOf(k))}</em></span>
       <b data-wc-time="${k}">--:--</b>
       <small>${esc(guideName(k))}</small>
     </button>`;
@@ -789,6 +834,9 @@ function applyLang(lang, save = true) {
   renderFlagGrid();
   renderNotes();
   renderWeather();
+  renderSavedPanel();
+  renderDestNotes();
+  syncSaveButtons();
   refreshCountry();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
 
@@ -917,6 +965,7 @@ function selectCountry(key) {
   $('#mapCardTag').textContent = ctag(c);
   $('#mapCard img').src = c.img;
   $('#mapCard img').alt = cname(c);
+  syncSaveButtons();
   clockTick();
   if (markers[key]) {
     markers[key].openTooltip();
@@ -925,6 +974,10 @@ function selectCountry(key) {
 }
 
 $('#mapCard').addEventListener('click', () => openDetail(state.map));
+const mapSaveBtn = $('#mapSaveBtn');
+if (mapSaveBtn) mapSaveBtn.addEventListener('click', e => { e.stopPropagation(); toggleSaved(state.map); });
+const mapOpenBtn = $('#mapOpenBtn');
+if (mapOpenBtn) mapOpenBtn.addEventListener('click', e => { e.stopPropagation(); openDetail(state.map); });
 $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(state.map); } });
 
 $('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
@@ -989,7 +1042,8 @@ document.addEventListener('click', e => {
 $$('#mapChips .chip').forEach(chip => chip.addEventListener('click', () => {
   $$('#mapChips .chip').forEach(c => c.classList.remove('is-active'));
   chip.classList.add('is-active');
-  const type = chip.dataset.chip;
+  const rawType = chip.dataset.chip;
+  const type = ['semua', 'negara', 'destinasi'].includes(rawType) ? rawType : 'semua';
   if (type === 'semua' || type === 'negara') {
     if (map) map.flyTo([4.5, 108], 4, { duration: .7 });
   } else {
@@ -1517,6 +1571,172 @@ $('#openGuide').addEventListener('click', () => {
 $('#openTranslator').addEventListener('click', () => openPush('penerjemah'));
 $('#openWeather').addEventListener('click', () => openWeather(featureKey()));
 
+
+/* ============================================================
+   DESTINASI TERSIMPAN + CATATAN (tersimpan di perangkat ini)
+   Kunci: navora:saved = { countryKey: { key, notes: [{id,text,ts}] } }
+   ============================================================ */
+const SAVED_KEY = 'navora:saved';
+let savedDest = loadJSON(SAVED_KEY, {});
+if (!savedDest || typeof savedDest !== 'object' || Array.isArray(savedDest)) savedDest = {};
+Object.keys(savedDest).forEach(k => {
+  if (!COUNTRIES[k]) delete savedDest[k];
+  else if (!Array.isArray(savedDest[k].notes)) savedDest[k] = { key: k, notes: [] };
+});
+function persistSaved() { saveJSON(SAVED_KEY, savedDest); }
+const isSaved = k => !!savedDest[k];
+const savedKeys = () => Object.keys(savedDest).filter(k => COUNTRIES[k]);
+
+function ensureSaved(k) {
+  if (!savedDest[k]) savedDest[k] = { key: k, notes: [] };
+  return savedDest[k];
+}
+function toggleSaved(k, silent) {
+  if (!COUNTRIES[k]) return false;
+  if (isSaved(k)) { delete savedDest[k]; if (!silent) toast(t('toast.unsaved')); }
+  else { ensureSaved(k); if (!silent) toast(t('toast.saved')); }
+  persistSaved();
+  renderSavedPanel(); syncSaveButtons();
+  return isSaved(k);
+}
+
+function destNoteItemHTML(k, n) {
+  return `<div class="note-item" data-note-id="${esc(n.id)}">
+    <p>${esc(n.text)}</p>
+    <div class="note-item__row">
+      <button class="mini-btn" data-note-edit="${esc(k)}" data-note-id="${esc(n.id)}">${esc(t('note.edit'))}</button>
+      <button class="mini-btn mini-btn--del" data-note-del="${esc(k)}" data-note-id="${esc(n.id)}">${esc(t('note.delete'))}</button>
+    </div>
+  </div>`;
+}
+
+function renderSavedPanel() {
+  const box = $('#savedPanel');
+  if (!box) return;
+  const keys = savedKeys();
+  const cnt = $('#savedCount');
+  if (cnt) cnt.textContent = fill(t('saved.count'), { n: keys.length });
+  if (!keys.length) {
+    box.innerHTML = `<div class="saved-empty">${esc(t('saved.empty'))}</div>`;
+    return;
+  }
+  box.innerHTML = keys.map(k => {
+    const c = COUNTRIES[k];
+    const notes = savedDest[k].notes || [];
+    return `<article class="saved-card">
+      <div class="saved-card__head">
+        <span class="flag-sm">${c.flag}</span>
+        <div><b>${esc(cname(c))}</b><small>${esc(c.popCity)} · ${wxTemp(k)}°C · ${esc(hhmm(nowAt(tzOf(k))))} ${esc(zoneName(k, tzOf(k)))}</small></div>
+        <div class="saved-card__acts">
+          <button class="mini-btn" data-saved-open="${esc(k)}">${esc(t('saved.open'))}</button>
+          <button class="mini-btn mini-btn--del" data-saved-remove="${esc(k)}">${esc(t('saved.remove'))}</button>
+        </div>
+      </div>
+      <div class="saved-card__notes">${notes.map(n => destNoteItemHTML(k, n)).join('')}</div>
+      <div class="saved-add">
+        <textarea data-saved-input="${esc(k)}" rows="2" maxlength="600" placeholder="${esc(t('note.label'))}…"></textarea>
+        <button class="btn btn--teal" style="height:42px" data-saved-add="${esc(k)}">${esc(t('note.save'))}</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function syncSaveButtons() {
+  const mk = $('#mapSaveBtn');
+  if (mk) mk.classList.toggle('is-saved', isSaved(state.map));
+  const dk = state.detail;
+  const bk = $('#bookmarkBtn');
+  if (bk && dk) bk.classList.toggle('is-saved', isSaved(dk));
+  const ds = $('#detailSaveBtn');
+  if (ds && dk) {
+    ds.classList.toggle('is-saved', isSaved(dk));
+    const lbl = $('#detailSaveLabel');
+    if (lbl) lbl.textContent = isSaved(dk) ? t('save.saved') : t('save.dest');
+  }
+}
+
+/* panel catatan di halaman detail */
+let editingNoteId = null;
+function renderDestNotes() {
+  const k = state.detail;
+  const list = $('#destNoteList');
+  const title = $('#destNoteTitle');
+  if (!list || !k) return;
+  const c = COUNTRIES[k];
+  if (title) title.textContent = t('note.open') + ' — ' + cname(c);
+  const notes = (savedDest[k] && savedDest[k].notes) || [];
+  list.innerHTML = notes.length
+    ? notes.map(n => destNoteItemHTML(k, n)).join('')
+    : `<p class="muted" style="font-size:12px">${esc(t('note.empty'))}</p>`;
+  const saveBtn = $('#destNoteSave');
+  if (saveBtn) saveBtn.querySelector('span').textContent = editingNoteId ? t('note.saveEdit') : t('note.save');
+  const cancel = $('#destNoteCancel');
+  if (cancel) cancel.hidden = !editingNoteId;
+}
+
+function startEditNote(k, id) {
+  const entry = savedDest[k];
+  const n = entry && entry.notes.find(x => x.id === id);
+  if (!n) return;
+  if (state.detail === k) {
+    editingNoteId = id;
+    $('#destNoteBox').hidden = false;
+    $('#destNoteInput').value = n.text || '';
+    renderDestNotes();
+    $('#destNoteInput').focus();
+  } else {
+    const ta = $(`[data-saved-input="${k}"]`);
+    if (ta) { ta.value = n.text || ''; ta.dataset.editing = id; ta.focus(); }
+  }
+}
+function deleteNote(k, id) {
+  const entry = savedDest[k];
+  if (!entry) return;
+  entry.notes = entry.notes.filter(x => x.id !== id);
+  persistSaved();
+  toast(t('note.deleted'));
+  renderSavedPanel(); renderDestNotes();
+}
+function upsertNote(k, text, editId) {
+  const entry = ensureSaved(k);
+  const clean = String(text || '').trim();
+  if (!clean) { toast(t('note.needText')); return false; }
+  if (editId) {
+    const n = entry.notes.find(x => x.id === editId);
+    if (n) { n.text = clean; n.ts = Date.now(); toast(t('note.updated')); }
+  } else {
+    entry.notes.unshift({ id: 'n' + Date.now() + Math.random().toString(36).slice(2, 6), text: clean, ts: Date.now() });
+    toast(t('note.added'));
+  }
+  persistSaved();
+  renderSavedPanel(); renderDestNotes(); syncSaveButtons();
+  return true;
+}
+
+/* widget jam lokal & cuaca di detail */
+function updateLocalWidget() {
+  const k = state.detail;
+  if (!k || !COUNTRIES[k]) return;
+  const c = COUNTRIES[k];
+  const w = wxOf(k);
+  const tm = $('#lwTime'); if (tm) tm.textContent = hhmmss(nowAt(tzOf(k)));
+  const zn = $('#lwZone'); if (zn) zn.textContent = zoneName(k, tzOf(k)) + (TZ_ZONES[k] ? ' · ' + TZ_ZONES[k][1] : '');
+  const city = $('#lwCity'); if (city) city.textContent = c.popCity + ', ' + cname(c);
+  const wx = $('#lwWx'); if (wx) wx.textContent = wxTemp(k) + '°C';
+  const wd = $('#lwWxDesc'); if (wd) wd.textContent = wxDesc(k);
+  const use = $('#lwWxIcon use'); if (use) use.setAttribute('href', '#ic-' + wxIcon(k));
+  const meta = $('#lwMeta');
+  if (meta) meta.innerHTML = w
+    ? `${pick('Terasa', 'Feels')} ${Number.isFinite(w.feels) ? Math.round(w.feels) : wxTemp(k) + 3}°C<br>${pick('Kelembapan', 'Humidity')} ${Number.isFinite(w.hum) ? Math.round(w.hum) : '—'}% · ${pick('Angin', 'Wind')} ${Number.isFinite(w.wind) ? Math.round(w.wind) : '—'} ${pick('km/j', 'km/h')}`
+    : (liveFail ? t('lw.offline') : t('lw.loading'));
+  const note = $('#lwNote');
+  if (note) {
+    if (k === 'indonesia') { note.hidden = false; note.textContent = t('lw.indonesiaNote'); }
+    else if (!w && liveFail) { note.hidden = false; note.textContent = t('lw.offline'); }
+    else note.hidden = true;
+  }
+}
+
 /* ============================================================
    DETAIL
    ============================================================ */
@@ -1543,12 +1763,18 @@ function fillDetail(key) {
   if (dw) { dw.src = c.img; dw.alt = cname(c); }
   renderDetailGuide(key);
   renderDetailCulture(key);
+  updateLocalWidget();
+  renderDestNotes();
+  syncSaveButtons();
 }
 
 function openDetail(key) {
   state.detail = key;
+  editingNoteId = null;
+  const dnInput = $('#destNoteInput'); if (dnInput) dnInput.value = '';
+  const dnBox = $('#destNoteBox'); if (dnBox) dnBox.hidden = true;
   fillDetail(key);
-  $('#bookmarkBtn').classList.remove('is-saved');
+  syncSaveButtons();
   $$('#detailTabs button').forEach((b, i) => b.classList.toggle('is-active', i === 0));
   openPush('detail');
 }
@@ -1584,8 +1810,7 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
 
 $('#bookmarkBtn').addEventListener('click', e => {
   e.stopPropagation();
-  const on = $('#bookmarkBtn').classList.toggle('is-saved');
-  toast(on ? t('toast.saved') : t('toast.unsaved'));
+  toggleSaved(state.detail || state.map);
 });
 
 $('#moreAbout').addEventListener('click', () => {
@@ -1598,6 +1823,46 @@ $('#moreAbout').addEventListener('click', () => {
 });
 $('#weatherCard').addEventListener('click', () => openWeather(state.detail || featureKey()));
 $('#planTrip').addEventListener('click', () => { showTab('checkpoint'); toast(t('toast.planOpen')); });
+
+const detailSaveBtn = $('#detailSaveBtn');
+if (detailSaveBtn) detailSaveBtn.addEventListener('click', () => toggleSaved(state.detail || state.map));
+const detailNoteBtn = $('#detailNoteBtn');
+if (detailNoteBtn) detailNoteBtn.addEventListener('click', () => {
+  const box = $('#destNoteBox');
+  if (!box) return;
+  box.hidden = !box.hidden;
+  if (!box.hidden) { renderDestNotes(); $('#destNoteInput') && $('#destNoteInput').focus(); }
+});
+const destNoteSave = $('#destNoteSave');
+if (destNoteSave) destNoteSave.addEventListener('click', () => {
+  const input = $('#destNoteInput');
+  if (upsertNote(state.detail || state.map, input.value, editingNoteId)) {
+    input.value = ''; editingNoteId = null; renderDestNotes();
+  }
+});
+const destNoteCancel = $('#destNoteCancel');
+if (destNoteCancel) destNoteCancel.addEventListener('click', () => {
+  editingNoteId = null; $('#destNoteInput').value = ''; renderDestNotes();
+});
+
+/* aksi di panel tersimpan & tombol catatan (delegasi, dipakai di 2 tempat) */
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-saved-open]');
+  if (open) { openDetail(open.dataset.savedOpen); return; }
+  const rem = e.target.closest('[data-saved-remove]');
+  if (rem) { toggleSaved(rem.dataset.savedRemove); return; }
+  const add = e.target.closest('[data-saved-add]');
+  if (add) {
+    const k = add.dataset.savedAdd;
+    const ta = document.querySelector(`[data-saved-input="${k}"]`);
+    if (ta && upsertNote(k, ta.value, ta.dataset.editing || null)) { ta.value = ''; delete ta.dataset.editing; }
+    return;
+  }
+  const ed = e.target.closest('[data-note-edit]');
+  if (ed) { startEditNote(ed.dataset.noteEdit, ed.dataset.noteId); return; }
+  const del = e.target.closest('[data-note-del]');
+  if (del) { deleteNote(del.dataset.noteDel, del.dataset.noteId); }
+});
 
 /* ============================================================
    CUACA
@@ -2660,6 +2925,7 @@ function admClose() {
   applyLang(savedLang, false);
   renderChecklist();
   renderNotes();
+  renderSavedPanel();
   renderWorldClock();
   renderWeather();
   loadJournal();
