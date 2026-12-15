@@ -1,0 +1,24 @@
+name: nav-auth1
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: ${{ !contains(github.event.head_commit.message, 'auth1-applied') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download auth1 files
+        run: |
+          for f in index.html app.js styles.css; do
+            curl -fsSL "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-auth1/49f7ed14/$f.gz" -o "$f.gz"
+            gunzip -f "$f.gz"
+          done
+          git config user.name "navora-bot"
+          git config user.email "bot@example.com"
+          git rm -f .github/workflows/nav-auth.yml
+          git add index.html app.js styles.css
+          git commit -m "feat: gerbang Masuk/Daftar + tab dikembalikan, Wilayah jadi Jurnal Traveler (auth1-applied)"
+          git push
