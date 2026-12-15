@@ -81,6 +81,11 @@ const I18N = {
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
     'detail.plan': 'Rencanakan Perjalanan',
+    'gd.regions': 'Wilayah & Daerah',
+    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.culture': 'Kuliner & Budaya',
+    'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
+    'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
+    'rg.items': 'item', 'rg.noResult': 'Tidak ada wilayah yang cocok. Coba kata lain.',
     'gd.entry': 'Ensiklopedia ASEAN',
     'gd.entrySub': 'Fakta negara, provinsi, kuliner, budaya, dan mata uang',
     'gd.title': 'Ensiklopedia ASEAN',
@@ -204,6 +209,11 @@ const I18N = {
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
     'detail.plan': 'Plan a Trip',
+    'gd.regions': 'Regions & Areas',
+    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.culture': 'Food & Culture',
+    'rg.searchPh': 'Search region, food, tradition...',
+    'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
+    'rg.items': 'items', 'rg.noResult': 'No region matches. Try another word.',
     'gd.entry': 'ASEAN Encyclopedia',
     'gd.entrySub': 'Country facts, provinces, food, culture and currencies',
     'gd.title': 'ASEAN Encyclopedia',
@@ -1233,6 +1243,175 @@ function renderGuideChips() {
     </button>`).join('');
 }
 
+function iconSvg(name) { return `<svg><use href="#ic-${name}"/></svg>`; }
+
+function splitItems(v) {
+  return String(v || '').split(/[,;]/).map(s => s.trim()).filter(Boolean);
+}
+
+function factCardsHtml(g) {
+  const cards = [];
+  if (g.fact) cards.push(`<article class="fact-card fact-card--country">
+    <span class="fact-card__ic">${iconSvg('star')}</span>
+    <div><small>${t('gd.fact')}</small><p>${esc(g.fact)}</p></div>
+  </article>`);
+  if (g.cityFact) cards.push(`<article class="fact-card fact-card--city">
+    <span class="fact-card__ic">${iconSvg('pin')}</span>
+    <div><small>${t('gd.cityFact')}</small><p>${esc(g.cityFact)}</p></div>
+  </article>`);
+  return cards.length ? `<div class="fact-row">${cards.join('')}</div>` : '';
+}
+
+function infoGridHtml(g) {
+  const parts = [];
+  if (g.lang) parts.push(`<article class="info-card">
+    <span class="info-card__ic">${iconSvg('lang')}</span>
+    <small>${t('gd.lang')}</small><p>${esc(g.lang)}</p>
+  </article>`);
+  if (g.cur) parts.push(`<article class="info-card info-card--money">
+    <span class="info-card__sym">${esc(g.cur.sym)}</span>
+    <small>${t('gd.currency')}</small>
+    <p><b>${esc(g.cur.code)}</b> · ${esc(g.cur.name)}</p>
+    <span class="info-card__note">${esc(g.cur.note || '')}</span>
+  </article>`);
+  return parts.length ? `<div class="info-grid">${parts.join('')}</div>` : '';
+}
+
+function rowCatsHtml(r) {
+  const defs = [
+    ['gd.food', 'food', r[1]],
+    ['gd.culture', 'culture', r[2]],
+    ['gd.localLang', 'lang', r[3]],
+    ['gd.gift', 'gift', r[4]],
+  ];
+  return defs.filter(([, , v]) => v && String(v).trim()).map(([lk, cls, v]) => `
+    <div class="rg-cat rg-cat--${cls}">
+      <span class="rg-cat__label"><i></i>${t(lk)}</span>
+      <div class="rg-chips">${splitItems(v).map(x => `<span class="rg-chip">${esc(x)}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+function regionGroupsHtml(g) {
+  return g.groups.map(gr => {
+    const isRows = Array.isArray(gr.rows) && gr.rows.length;
+    const items = isRows ? gr.rows : (gr.facts || []);
+    const open = items.length <= 6;
+    const kind = isRows ? 'rows' : 'facts';
+    const body = isRows
+      ? `<div class="rg-rows">${gr.rows.map(r => `<article class="rg-row" data-rg-item data-rg-search="${esc(r.join(' ').toLowerCase())}">
+          <header><span class="rg-row__ic">${iconSvg('pin')}</span><h5>${esc(r[0])}</h5></header>
+          <div class="rg-cats">${rowCatsHtml(r)}</div>
+        </article>`).join('')}</div>`
+      : `<div class="rg-facts">${(gr.facts || []).map(([n, f]) => `<article class="rg-fact" data-rg-item data-rg-search="${esc((n + ' ' + f).toLowerCase())}">
+          <span class="rg-fact__ic">${iconSvg('pin')}</span>
+          <div><b>${esc(n)}</b><p>${esc(f)}</p></div>
+        </article>`).join('')}</div>`;
+    const note = gr.note ? `<p class="rg-note"><b>${t('gd.note')}</b> ${esc(gr.note)}</p>` : '';
+    const sub = [gr.s, items.length + ' ' + t('rg.items')].filter(Boolean).join(' · ');
+    return `<section class="rg-group ${open ? 'is-open' : ''}" data-rg-kind="${kind}">
+      <button type="button" class="rg-group__head" data-rg-toggle aria-expanded="${open}">
+        <span class="rg-group__ic">${iconSvg(isRows ? 'bookmark' : 'pin')}</span>
+        <span class="rg-group__txt"><h4>${esc(gr.t)}</h4><small>${esc(sub)}</small></span>
+        <span class="rg-group__chev">${iconSvg('right')}</span>
+      </button>
+      <div class="rg-group__body">${body}${note}</div>
+    </section>`;
+  }).join('');
+}
+
+function regionsHtml(g) {
+  return `<div data-rg-box>
+    <div class="rg-tools">
+      <div class="rg-tabs" role="tablist">
+        <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="wilayah">${t('rg.wilayah')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="kuliner">${t('rg.culture')}</button>
+      </div>
+      <div class="rg-tools__row">
+        <label class="rg-search">${iconSvg('search')}<input type="search" data-rg-search placeholder="${esc(t('rg.searchPh'))}" autocomplete="off"></label>
+        <button type="button" class="rg-toggleall" data-rg-toggleall>${t('rg.openAll')}</button>
+      </div>
+    </div>
+    <div class="rg-list">${regionGroupsHtml(g)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
+  </div>`;
+}
+
+function setGroupOpen(gr, open) {
+  gr.classList.toggle('is-open', open);
+  const btn = gr.querySelector('[data-rg-toggle]');
+  if (btn) btn.setAttribute('aria-expanded', String(open));
+}
+
+function syncToggleAll(box) {
+  const btn = box.querySelector('[data-rg-toggleall]');
+  if (!btn) return;
+  const groups = [...box.querySelectorAll('.rg-group:not([hidden])')];
+  const allOpen = groups.length && groups.every(g => g.classList.contains('is-open'));
+  btn.textContent = allOpen ? t('rg.closeAll') : t('rg.openAll');
+}
+
+function applyRegionFilter(box) {
+  const tab = box.dataset.rgTab || 'all';
+  const q = (box.dataset.rgQuery || '').trim().toLowerCase();
+  let any = false;
+  box.querySelectorAll('.rg-group').forEach(gr => {
+    let show = true;
+    if (tab === 'wilayah' && gr.dataset.rgKind !== 'facts') show = false;
+    if (tab === 'kuliner' && gr.dataset.rgKind !== 'rows') show = false;
+    let visible = 0, total = 0;
+    gr.querySelectorAll('[data-rg-item]').forEach(it => {
+      total++;
+      const ok = !q || (it.dataset.rgSearch || '').includes(q);
+      it.hidden = !ok;
+      if (ok) visible++;
+    });
+    if (q && total && !visible) show = false;
+    gr.hidden = !show;
+    if (show) {
+      any = true;
+      if (q) setGroupOpen(gr, true);
+    }
+  });
+  const empty = box.querySelector('.rg-empty');
+  if (empty) empty.hidden = any;
+  syncToggleAll(box);
+}
+
+function bindRegionTools(box) {
+  if (!box || box.dataset.rgBound) return;
+  box.dataset.rgBound = '1';
+  box.addEventListener('click', e => {
+    const tabBtn = e.target.closest('[data-rg-tab]');
+    if (tabBtn) {
+      box.querySelectorAll('[data-rg-tab]').forEach(b => b.classList.toggle('is-active', b === tabBtn));
+      box.dataset.rgTab = tabBtn.dataset.rgTab;
+      applyRegionFilter(box);
+      return;
+    }
+    const allBtn = e.target.closest('[data-rg-toggleall]');
+    if (allBtn) {
+      const groups = [...box.querySelectorAll('.rg-group:not([hidden])')];
+      const open = !groups.every(g => g.classList.contains('is-open'));
+      groups.forEach(g => setGroupOpen(g, open));
+      syncToggleAll(box);
+      return;
+    }
+    const head = e.target.closest('[data-rg-toggle]');
+    if (head) {
+      const gr = head.closest('.rg-group');
+      if (gr) { setGroupOpen(gr, !gr.classList.contains('is-open')); syncToggleAll(box); }
+    }
+  });
+  const input = box.querySelector('[data-rg-search]');
+  if (input) input.addEventListener('input', () => {
+    box.dataset.rgQuery = input.value;
+    applyRegionFilter(box);
+  });
+  delete box.dataset.rgTab;
+  delete box.dataset.rgQuery;
+  syncToggleAll(box);
+}
+
 function guideKv(label, value) {
   if (!value) return '';
   return `<div class="gd-kv"><small>${label}</small><span>${value}</span></div>`;
@@ -1268,20 +1447,6 @@ function renderGuide() {
   const g = GUIDE[state.guide] || GUIDE.indonesia;
   const country = COUNTRIES[state.guide];
   const extraHtml = adminEntriesHtml(state.guide);
-  const groups = g.groups.map(gr => {
-    const head = `<header><h4>${gr.t}</h4>${gr.s ? `<span>${gr.s}</span>` : ''}</header>`;
-    const facts = gr.facts ? `<ul class="gd-facts">${gr.facts.map(([n, f]) => `<li><b>${n}</b><p>${f}</p></li>`).join('')}</ul>` : '';
-    const rows = gr.rows ? `<div class="gd-rows">${gr.rows.map(r => `
-      <article class="gd-row">
-        <h5>${r[0]}</h5>
-        ${guideKv(t('gd.food'), r[1])}
-        ${guideKv(t('gd.culture'), r[2])}
-        ${guideKv(t('gd.localLang'), r[3])}
-        ${guideKv(t('gd.gift'), r[4])}
-      </article>`).join('')}</div>` : '';
-    const note = gr.note ? `<p class="gd-note"><b>${t('gd.note')}</b> ${gr.note}</p>` : '';
-    return `<section class="gd-group">${head}${rows}${facts}${note}</section>`;
-  }).join('');
 
   body.innerHTML = `
     <div class="gd-head">
@@ -1292,23 +1457,29 @@ function renderGuide() {
       </div>
     </div>
 
-    <article class="gd-card gd-card--accent">
-      <span class="gd-card__tag">${t('gd.fact')}</span>
-      <p class="gd-text">${g.fact}</p>
-    </article>
-    <article class="gd-card">
-      <span class="gd-card__tag">${t('gd.cityFact')}</span>
-      <p class="gd-text">${g.cityFact}</p>
-    </article>
-    <article class="gd-card">
-      <div class="gd-kv"><small>${t('gd.lang')}</small><span>${g.lang}</span></div>
-      <div class="gd-kv"><small>${t('gd.currency')}</small><span><b>${g.cur.code}</b> · ${g.cur.name} (${g.cur.sym})</span></div>
-      <p class="gd-note">${g.cur.note}</p>
-    </article>
+    ${factCardsHtml(g)}
+    ${infoGridHtml(g)}
 
-    ${groups}
+    <h3 class="gd-sec-title">${t('gd.regions')}</h3>
+    ${regionsHtml(g)}
     ${extraHtml}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
+
+  const box = body.querySelector('[data-rg-box]');
+  if (box) bindRegionTools(box);
+}
+
+function renderDetailGuide(key) {
+  const f = $('#detailFacts'), info = $('#detailInfo'), reg = $('#detailRegions');
+  if (!f || !info || !reg) return;
+  const g = GUIDE[key] || GUIDE.indonesia;
+  if (!g) { f.innerHTML = ''; info.innerHTML = ''; reg.innerHTML = ''; return; }
+  f.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('detail.facts')}</span></h3>${factCardsHtml(g)}`;
+  f.hidden = !g.fact && !g.cityFact;
+  info.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.lang')} &amp; ${t('gd.currency')}</span></h3>${infoGridHtml(g)}`;
+  reg.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.regions')}</span></h3>${regionsHtml(g)}`;
+  const box = reg.querySelector('[data-rg-box]');
+  if (box) bindRegionTools(box);
 }
 
 function handleAudioClick(e) {
@@ -1371,6 +1542,7 @@ function fillDetail(key) {
   if (dwSun) dwSun.setAttribute('href', '#ic-' + wxIcon(key));
   const dw = $('#detailWeatherImg');
   if (dw) { dw.src = c.img; dw.alt = cname(c); }
+  renderDetailGuide(key);
   renderDetailCulture(key);
 }
 
@@ -1398,8 +1570,10 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   b.classList.add('is-active');
   const v = $('#view-detail');
   const dc = $('#detailCulture');
-  const target = b.dataset.dtab === 'facts' ? $('#detailStats')
-    : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : $('#aboutText')) : null;
+  const df = $('#detailFacts');
+  const dr = $('#detailRegions');
+  const target = b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
+    : b.dataset.dtab === 'culture' ? (dr && dr.innerHTML ? dr : (dc && !dc.hidden ? dc : $('#aboutText'))) : null;
   if (target) {
     const y = target.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 16;
     v.scrollTo({ top: y, behavior: 'smooth' });
