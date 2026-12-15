@@ -23,7 +23,7 @@ jobs:
           mkdir -p tools
           python3 - << 'PY'
           import gzip, urllib.request, pathlib
-          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-1797346144/f45bf2c5/sync_navora.py.gz"
+          url = "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-sync2-script-1797346524/1359f09a/sync_navora.py.gz"
           pathlib.Path("tools/sync_navora.py").write_bytes(gzip.decompress(urllib.request.urlopen(url, timeout=60).read()))
           print("skrip siap")
           PY
