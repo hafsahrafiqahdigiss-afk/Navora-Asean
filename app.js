@@ -75,7 +75,7 @@ const I18N = {
     'set.data': 'Data & Penyimpanan', 'set.help': 'Bantuan & Dukungan', 'set.about': 'Tentang NAVORA',
     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
-    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.culture': 'Budaya & Kuliner',
+    'detail.overview': 'Overview', 'detail.facts': 'Fakta Menarik', 'detail.regions': 'Wilayah & Daerah', 'detail.culture': 'Budaya & Kuliner',
     'detail.localCulture': 'Budaya khas {c}',
     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
@@ -203,7 +203,7 @@ const I18N = {
     'set.data': 'Data & Storage', 'set.help': 'Help & Support', 'set.about': 'About NAVORA',
     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
-    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.culture': 'Culture & Food',
+    'detail.overview': 'Overview', 'detail.facts': 'Fun Facts', 'detail.regions': 'Regions & Areas', 'detail.culture': 'Culture & Food',
     'detail.localCulture': 'Local culture of {c}',
     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
@@ -1228,7 +1228,7 @@ function renderDetailCulture(key) {
   const html = k ? adminEntriesHtml(k) : '';
   box.hidden = !html;
   box.innerHTML = html
-    ? `<h3 class="detail-h detail-h--culture"><span>${esc(fill(t('detail.localCulture'), { c: guideName(k) }))}</span></h3>${html}`
+    ? `<h3 class="detail-h detail-h--sec detail-h--culture"><span>${esc(fill(t('detail.localCulture'), { c: guideName(k) }))}</span></h3>${html}`
     : '';
 }
 
@@ -1356,7 +1356,6 @@ function applyRegionFilter(box) {
   let any = false;
   box.querySelectorAll('.rg-group').forEach(gr => {
     let show = true;
-    if (tab === 'wilayah' && gr.dataset.rgKind !== 'facts') show = false;
     if (tab === 'kuliner' && gr.dataset.rgKind !== 'rows') show = false;
     let visible = 0, total = 0;
     gr.querySelectorAll('[data-rg-item]').forEach(it => {
@@ -1573,7 +1572,8 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   const df = $('#detailFacts');
   const dr = $('#detailRegions');
   const target = b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
-    : b.dataset.dtab === 'culture' ? (dr && dr.innerHTML ? dr : (dc && !dc.hidden ? dc : $('#aboutText'))) : null;
+    : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : (dr && dr.innerHTML ? dr : $('#aboutText')))
+    : b.dataset.dtab === 'regions' ? (dr && dr.innerHTML ? dr : $('#aboutText')) : null;
   if (target) {
     const y = target.getBoundingClientRect().top - v.getBoundingClientRect().top + v.scrollTop - 16;
     v.scrollTo({ top: y, behavior: 'smooth' });

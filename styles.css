@@ -856,7 +856,7 @@ img{display:block}
 .detail-culture .gd-admin-list{margin-top:8px}
 
 /* ===== detail negara: kartu fakta, info dasar, kartu wilayah ===== */
-.detail-facts,.detail-info,.detail-regions{margin-top:20px}
+.detail-facts,.detail-info,.detail-regions,.detail-culture{margin-top:20px}
 .detail-h--sec{display:flex;align-items:center;gap:8px}
 .detail-h--sec::after{content:'';flex:1;height:1px;background:var(--line)}
 .fact-row{display:grid;gap:10px}
