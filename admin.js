@@ -100,9 +100,10 @@ async function loadEntries() {
   const { data, error } = await sb.from('guide_entries').select('*').order('created_at', { ascending: false });
   if (error) { box.innerHTML = `<p class="empty">Gagal memuat: ${esc(error.message)}</p>`; return; }
   if (!data.length) { box.innerHTML = '<p class="empty">Belum ada isi tambahan.</p>'; return; }
+  const SECTIONS = { food: 'Makanan khas', tradition: 'Tradisi', gift: 'Oleh-oleh', language: 'Bahasa' };
   box.innerHTML = data.map(e => {
     const name = (COUNTRIES.find(c => c[0] === e.country_key) || [e.country_key, e.country_key])[1];
-    const sec = e.section === 'food' ? 'Makanan khas' : 'Tradisi';
+    const sec = SECTIONS[e.section] || e.section;
     return `<article class="item">
       ${e.photo_url ? `<img src="${esc(e.photo_url)}" alt="">` : ''}
       <div class="item__txt">
@@ -134,20 +135,42 @@ $('#entryForm').addEventListener('submit', async e => {
     photoUrl = sb.storage.from('guide').getPublicUrl(path).data.publicUrl;
   }
 
-  const ins = await sb.from('guide_entries').insert({
+  const section = $('#eSection').value;
+  let audioUrl = null;
+  const audioFile = section === 'language' ? $('#eAudio').files[0] : null;
+  if (audioFile) {
+    if (audioFile.size > 8 * 1024 * 1024) { btn.disabled = false; return msg($('#entryMsg'), 'Audio terlalu besar. Maksimal 8 MB.'); }
+    const aext = (audioFile.name.split('.').pop() || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const apath = 'audio-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + aext;
+    const upA = await sb.storage.from('guide').upload(apath, audioFile, { cacheControl: '31536000', upsert: false });
+    if (upA.error) { btn.disabled = false; return msg($('#entryMsg'), 'Gagal unggah audio: ' + upA.error.message); }
+    audioUrl = sb.storage.from('guide').getPublicUrl(apath).data.publicUrl;
+  }
+  const row = {
     country_key: $('#eCountry').value,
-    section: $('#eSection').value,
+    section,
     title,
     body: $('#eBody').value.trim(),
     photo_url: photoUrl,
-  });
+  };
+  if (audioUrl) row.audio_url = audioUrl;
+  const ins = await sb.from('guide_entries').insert(row);
   btn.disabled = false;
-  if (ins.error) return msg($('#entryMsg'), 'Gagal menyimpan: ' + ins.error.message);
+  if (ins.error) {
+    const m = ins.error.message || '';
+    const hint = /audio_url|section|constraint/i.test(m) ? ' Jalankan file supabase-update-bahasa.sql di Supabase dulu.' : '';
+    return msg($('#entryMsg'), 'Gagal menyimpan: ' + m + hint);
+  }
   msg($('#entryMsg'), 'Tersimpan.', true);
   $('#eTitle').value = '';
   $('#eBody').value = '';
   $('#ePhoto').value = '';
+  $('#eAudio').value = '';
   loadEntries();
+});
+
+$('#eSection').addEventListener('change', () => {
+  $('#eAudioWrap').hidden = $('#eSection').value !== 'language';
 });
 
 $('#entryList').addEventListener('click', async e => {

@@ -321,6 +321,19 @@ img{display:block}
 .gd-admin div{padding:10px 12px}
 .gd-admin h5{font-size:13px}
 .gd-admin p{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+.gd-audio{
+  display:inline-flex;align-items:center;gap:6px;margin-top:9px;
+  background:var(--teal);color:#fff;border-radius:999px;padding:7px 13px;
+  font-size:11.5px;font-weight:600;box-shadow:0 8px 16px rgba(35,110,104,.18);
+  transition:transform .18s,filter .18s,background .18s;
+}
+.gd-audio svg{width:14px;height:14px}
+.gd-audio:hover{filter:brightness(1.07)}
+.gd-audio:active{transform:scale(.96)}
+.gd-audio.is-on{background:var(--orange);box-shadow:0 8px 16px rgba(230,126,34,.25)}
+.gd-note--top{margin:0 2px 8px}
+.app.dark .gd-audio{background:#2f8b83;color:#fff}
+.app.dark .gd-audio.is-on{background:#d97a2b}
 .app.dark .gd-admin{background:#1a2725;border-color:rgba(255,255,255,.08)}
 .app.dark .gd-admin h5{color:#f4efe7}
 

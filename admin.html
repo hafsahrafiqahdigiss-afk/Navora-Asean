@@ -24,6 +24,7 @@
   h2{font-size:15px;margin:0 0 12px}
   .sub{font-size:12px;color:#93a5a2;margin:0 0 14px}
   label{display:grid;gap:6px;margin-bottom:12px;font-size:12px;color:#93a5a2}
+  label[hidden],[hidden]{display:none!important}
   input,select,textarea{
     width:100%;background:#1c2b29;border:1px solid rgba(255,255,255,.1);color:#eae5db;
     border-radius:12px;padding:11px 12px;font:inherit;outline:none;
@@ -82,17 +83,21 @@
 
     <div id="tabIsi">
       <form class="card" id="entryForm">
-        <h2>Tambah kuliner / tradisi</h2>
+        <h2>Tambah isi ASEAN</h2>
+        <p class="sub">Kuliner, tradisi, oleh-oleh, dan bahasa. Untuk bahasa: tulis frasa lokal di Judul dan artinya di Keterangan. Tanpa unggah audio, aplikasi membacakannya otomatis.</p>
         <label>Negara <select id="eCountry"></select></label>
         <label>Bagian
           <select id="eSection">
             <option value="food">Makanan khas</option>
             <option value="tradition">Tradisi</option>
+            <option value="gift">Oleh-oleh rekomendasi</option>
+            <option value="language">Bahasa (teks + suara)</option>
           </select>
         </label>
         <label>Judul <input id="eTitle" maxlength="80" required placeholder="Contoh: Pad Thai"></label>
-        <label>Keterangan <textarea id="eBody" rows="3" maxlength="500" placeholder="Cerita singkat tentang kuliner atau tradisi ini."></textarea></label>
-        <label>Foto <input id="ePhoto" type="file" accept="image/*"></label>
+        <label>Keterangan <textarea id="eBody" rows="3" maxlength="500" placeholder="Cerita singkat, atau arti frasa bahasa."></textarea></label>
+        <label>Foto (opsional) <input id="ePhoto" type="file" accept="image/*"></label>
+        <label id="eAudioWrap" hidden>Audio bahasa (opsional, maks. 8 MB) <input id="eAudio" type="file" accept="audio/*"></label>
         <button class="btn" type="submit" id="entrySave">Simpan</button>
         <p class="msg" id="entryMsg"></p>
       </form>

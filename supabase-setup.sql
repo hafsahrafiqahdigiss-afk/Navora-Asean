@@ -34,12 +34,15 @@ create trigger on_auth_user_created
 create table if not exists public.guide_entries (
   id uuid primary key default gen_random_uuid(),
   country_key text not null,
-  section text not null check (section in ('food', 'tradition')),
+  section text not null check (section in ('food', 'tradition', 'gift', 'language')),
   title text not null,
   body text default '',
   photo_url text,
+  audio_url text,
   created_at timestamptz not null default now()
 );
+-- Untuk database yang dibuat sebelum bagian oleh-oleh & bahasa ada:
+-- jalankan juga file supabase-update-bahasa.sql.
 alter table public.guide_entries enable row level security;
 
 drop policy if exists "guide lihat semua" on public.guide_entries;

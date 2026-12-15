@@ -586,12 +586,14 @@
         </div>
         <div id="aTabIsi">
           <form class="adm-card" id="aForm">
-            <h3>Tambah kuliner / tradisi</h3>
+            <h3>Tambah isi ASEAN</h3>
+            <p class="adm-sub">Kuliner, tradisi, oleh-oleh, dan bahasa. Untuk bahasa: tulis frasa lokal di Judul dan artinya di Keterangan. Tanpa unggah audio, aplikasi membacakannya otomatis.</p>
             <label class="field"><small>Negara</small><select id="aCountry"></select></label>
-            <label class="field"><small>Bagian</small><select id="aSection"><option value="food">Makanan khas</option><option value="tradition">Tradisi</option></select></label>
+            <label class="field"><small>Bagian</small><select id="aSection"><option value="food">Makanan khas</option><option value="tradition">Tradisi</option><option value="gift">Oleh-oleh rekomendasi</option><option value="language">Bahasa (teks + suara)</option></select></label>
             <label class="field"><small>Judul</small><input id="aTitle" maxlength="80" required placeholder="Contoh: Pad Thai"></label>
-            <label class="field"><small>Keterangan</small><textarea id="aBody" rows="3" maxlength="500" placeholder="Cerita singkat tentang kuliner atau tradisi ini."></textarea></label>
-            <label class="field"><small>Foto</small><input id="aPhoto" type="file" accept="image/*"></label>
+            <label class="field"><small>Keterangan</small><textarea id="aBody" rows="3" maxlength="500" placeholder="Cerita singkat, atau arti frasa bahasa."></textarea></label>
+            <label class="field"><small>Foto (opsional)</small><input id="aPhoto" type="file" accept="image/*"></label>
+            <label class="field" id="aAudioWrap" hidden><small>Audio bahasa (opsional, maks. 8 MB)</small><input id="aAudio" type="file" accept="audio/*"></label>
             <button class="btn btn--teal" type="submit" id="aSave">Simpan</button>
             <p class="adm-msg" id="aFormMsg"></p>
           </form>

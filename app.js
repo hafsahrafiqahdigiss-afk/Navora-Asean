@@ -56,6 +56,10 @@ const I18N = {
     'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
     'jr.loading': 'Memuat jurnal...',
     'gd.adminFood': 'Kuliner dari admin', 'gd.adminTradition': 'Tradisi dari admin',
+    'gd.adminGift': 'Oleh-oleh rekomendasi', 'gd.adminLang': 'Belajar bahasa',
+    'gd.listen': 'Dengarkan', 'gd.listenTip': 'Teks dan suara. Ketuk Dengarkan untuk belajar cara mengucapkannya.',
+    'gd.audioFail': 'Audio tidak bisa diputar.',
+    'gd.voiceMissing': 'Suara bahasa ini belum ada di perangkat. Coba unggah audio lewat panel admin.',
     'cp.eyebrow': 'Checkpoint', 'cp.title': 'Travel Notes',
     'cp.trip': 'Trip ke Thailand', 'cp.date': '12 – 18 Mei 2025', 'cp.prep': 'Persiapan',
     'cp.item1': 'Passport', 'cp.item2': 'Tiket Pesawat', 'cp.item3': 'Hotel',
@@ -171,6 +175,10 @@ const I18N = {
     'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
     'jr.loading': 'Loading journal...',
     'gd.adminFood': 'Food from admin', 'gd.adminTradition': 'Traditions from admin',
+    'gd.adminGift': 'Recommended souvenirs', 'gd.adminLang': 'Learn the language',
+    'gd.listen': 'Listen', 'gd.listenTip': 'Text and audio. Tap Listen to learn how to say it.',
+    'gd.audioFail': 'Cannot play the audio.',
+    'gd.voiceMissing': 'This language voice is not on this device yet. Try uploading audio in the admin panel.',
     'cp.eyebrow': 'Checkpoint', 'cp.title': 'Travel Notes',
     'cp.trip': 'Trip to Thailand', 'cp.date': '12 – 18 May 2025', 'cp.prep': 'Preparation',
     'cp.item1': 'Passport', 'cp.item2': 'Flight Ticket', 'cp.item3': 'Hotel',
@@ -1031,7 +1039,61 @@ const GUIDE_FLAG = { timorleste: '🇹🇱' };
 const guideFlag = k => (COUNTRIES[k] ? COUNTRIES[k].flag : GUIDE_FLAG[k] || '🏳️');
 const guideName = k => (COUNTRIES[k] ? cname(COUNTRIES[k]) : 'Timor-Leste');
 
-/* Isi tambahan dari admin (foto kuliner & tradisi). */
+/* Bahasa untuk suara otomatis tiap negara. */
+const GUIDE_LANG = {
+  indonesia: ['id-ID', 'Bahasa Indonesia'],
+  thailand: ['th-TH', 'Bahasa Thailand'],
+  vietnam: ['vi-VN', 'Bahasa Vietnam'],
+  malaysia: ['ms-MY', 'Bahasa Melayu'],
+  singapura: ['en-SG', 'Bahasa Inggris'],
+  filipina: ['fil-PH', 'Bahasa Filipino'],
+  kamboja: ['km-KH', 'Bahasa Khmer'],
+  laos: ['lo-LA', 'Bahasa Lao'],
+  myanmar: ['my-MM', 'Bahasa Burma'],
+  brunei: ['ms-MY', 'Bahasa Melayu'],
+  timorleste: ['pt-PT', 'Bahasa Portugis'],
+};
+const guideLang = k => GUIDE_LANG[k] || GUIDE_LANG.indonesia;
+
+let guidePlayer = null;
+function guideStopAudio() {
+  if (guidePlayer) { guidePlayer.pause(); guidePlayer = null; }
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  $$('#guideBody .gd-audio.is-on').forEach(x => x.classList.remove('is-on'));
+}
+
+function guideSpeak(text, countryKey, btn) {
+  if (!('speechSynthesis' in window)) return toast(t('toast.noVoice'));
+  const [code] = guideLang(countryKey);
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = code;
+  u.rate = .82;
+  const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+  const c = code.toLowerCase();
+  const voice = voices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-') === c)
+    || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(c.slice(0, 2)));
+  if (voice) u.voice = voice;
+  else if (c.slice(0, 2) !== 'id' && c.slice(0, 2) !== 'en') toast(t('gd.voiceMissing'));
+  if (btn) {
+    btn.classList.add('is-on');
+    u.onend = () => btn.classList.remove('is-on');
+    u.onerror = () => btn.classList.remove('is-on');
+  }
+  speechSynthesis.cancel();
+  setTimeout(() => speechSynthesis.speak(u), 40);
+}
+
+function guidePlay(url, btn) {
+  guideStopAudio();
+  const a = new Audio(url);
+  guidePlayer = a;
+  btn.classList.add('is-on');
+  a.onended = guideStopAudio;
+  a.onerror = () => { btn.classList.remove('is-on'); toast(t('gd.audioFail')); };
+  a.play().catch(() => { btn.classList.remove('is-on'); toast(t('gd.audioFail')); });
+}
+
+/* Isi tambahan dari admin (foto kuliner, tradisi, oleh-oleh, bahasa). */
 let gEntries = [];
 async function loadGuideEntries() {
   if (!sb) return;
@@ -1089,13 +1151,33 @@ function renderGuide() {
   const extraBlock = (section, label) => {
     const list = extra.filter(e => e.section === section);
     if (!list.length) return '';
+    const isLang = section === 'language';
+    const langLabel = guideLang(state.guide)[1];
+    const tip = isLang ? `<p class="gd-note gd-note--top">${t('gd.listenTip')}</p>` : '';
     return `<section class="gd-group">
-      <header><h4>${label}</h4></header>
-      <div class="gd-admin-list">${list.map(e => `
-        <article class="gd-admin">
-          ${e.photo_url ? `<img src="${esc(e.photo_url)}" alt="${esc(e.title)}" loading="lazy">` : ''}
-          <div><h5>${esc(e.title)}</h5>${e.body ? `<p>${esc(e.body)}</p>` : ''}</div>
-        </article>`).join('')}</div>
+      <header><h4>${label}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
+      ${tip}
+      <div class="gd-admin-list">${list.map(e => {
+        const photo = e.photo_url ? `<img src="${esc(e.photo_url)}" alt="${esc(e.title)}" loading="lazy">` : '';
+        const body = e.body ? `<p>${esc(e.body)}</p>` : '';
+        if (isLang) {
+          const attr = e.audio_url
+            ? `data-gaudio="${esc(e.audio_url)}"`
+            : `data-gspeak="${esc(e.title)}" data-glang="${esc(e.country_key)}"`;
+          return `<article class="gd-admin gd-admin--lang">
+            ${photo}
+            <div>
+              <h5>${esc(e.title)}</h5>
+              ${body}
+              <button class="gd-audio" type="button" ${attr}><svg><use href="#ic-speaker"/></svg> ${t('gd.listen')}</button>
+            </div>
+          </article>`;
+        }
+        return `<article class="gd-admin">
+          ${photo}
+          <div><h5>${esc(e.title)}</h5>${body}</div>
+        </article>`;
+      }).join('')}</div>
     </section>`;
   };
   const groups = g.groups.map(gr => {
@@ -1139,8 +1221,18 @@ function renderGuide() {
     ${groups}
     ${extraBlock('food', t('gd.adminFood'))}
     ${extraBlock('tradition', t('gd.adminTradition'))}
+    ${extraBlock('gift', t('gd.adminGift'))}
+    ${extraBlock('language', t('gd.adminLang'))}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
 }
+
+$('#guideBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-gaudio],[data-gspeak]');
+  if (!b) return;
+  if (b.dataset.gaudio) return guidePlay(b.dataset.gaudio, b);
+  guideStopAudio();
+  guideSpeak(b.dataset.gspeak, b.dataset.glang, b);
+});
 
 $$('#guideTabs button').forEach(b => b.addEventListener('click', () => {
   $$('#guideTabs button').forEach(x => x.classList.remove('is-active'));
@@ -1971,6 +2063,9 @@ const ADM_COUNTRIES = [
   ['brunei', 'Brunei'], ['timorleste', 'Timor-Leste'],
 ];
 const admCountryName = k => (ADM_COUNTRIES.find(c => c[0] === k) || [k, k])[1];
+const ADM_SECTIONS = { food: 'Makanan khas', tradition: 'Tradisi', gift: 'Oleh-oleh', language: 'Bahasa' };
+const admDbHint = m => (/audio_url|section|constraint/i.test(m || '')
+  ? m + ' Jalankan file supabase-update-bahasa.sql di Supabase dulu.' : m);
 let admBound = false;
 
 function admSetMsg(sel, text, ok) {
@@ -2027,6 +2122,11 @@ function admBind() {
   $('#aForm').addEventListener('submit', admSaveEntry);
   $('#aEntries').addEventListener('click', admDeleteEntry);
   $('#aPostList').addEventListener('click', admDeletePost);
+
+  const sec = $('#aSection');
+  const syncAudioField = () => { $('#aAudioWrap').hidden = sec.value !== 'language'; };
+  sec.addEventListener('change', syncAudioField);
+  syncAudioField();
 }
 
 async function admOpenPanel() {
@@ -2055,12 +2155,13 @@ async function admLoadEntries() {
   if (error) { box.innerHTML = `<p class="adm-empty">Gagal memuat: ${esc(error.message)}</p>`; return; }
   if (!data.length) { box.innerHTML = '<p class="adm-empty">Belum ada isi tambahan.</p>'; return; }
   box.innerHTML = data.map(en => {
-    const sec = en.section === 'food' ? 'Makanan khas' : 'Tradisi';
+    const sec = ADM_SECTIONS[en.section] || en.section;
+    const audio = en.section === 'language' ? (en.audio_url ? ' · Audio' : ' · Suara otomatis') : '';
     return `<article class="adm-item">
       ${en.photo_url ? `<img src="${esc(en.photo_url)}" alt="">` : ''}
       <div class="adm-item__txt">
         <b>${esc(en.title)}</b>
-        <small>${esc(admCountryName(en.country_key))} · ${sec}</small>
+        <small>${esc(admCountryName(en.country_key))} · ${esc(sec)}${audio}</small>
         ${en.body ? `<p>${esc(en.body)}</p>` : ''}
       </div>
       <button class="adm-del" data-adel="${en.id}">Hapus</button>
@@ -2086,19 +2187,33 @@ async function admSaveEntry(e) {
     if (up.error) { btn.disabled = false; return admFormMsg('Gagal unggah foto: ' + up.error.message); }
     photoUrl = sb.storage.from('guide').getPublicUrl(path).data.publicUrl;
   }
-  const ins = await sb.from('guide_entries').insert({
+  const section = $('#aSection').value;
+  let audioUrl = null;
+  const audioFile = section === 'language' ? $('#aAudio').files[0] : null;
+  if (audioFile) {
+    if (audioFile.size > 8 * 1024 * 1024) { btn.disabled = false; return admFormMsg('Audio terlalu besar. Maksimal 8 MB.'); }
+    const ext = (audioFile.name.split('.').pop() || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = 'audio-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    const upA = await sb.storage.from('guide').upload(path, audioFile, { cacheControl: '31536000', upsert: false });
+    if (upA.error) { btn.disabled = false; return admFormMsg('Gagal unggah audio: ' + upA.error.message); }
+    audioUrl = sb.storage.from('guide').getPublicUrl(path).data.publicUrl;
+  }
+  const row = {
     country_key: $('#aCountry').value,
-    section: $('#aSection').value,
+    section,
     title,
     body: $('#aBody').value.trim(),
     photo_url: photoUrl,
-  });
+  };
+  if (audioUrl) row.audio_url = audioUrl;
+  const ins = await sb.from('guide_entries').insert(row);
   btn.disabled = false;
-  if (ins.error) return admFormMsg('Gagal menyimpan: ' + ins.error.message);
+  if (ins.error) return admFormMsg('Gagal menyimpan: ' + admDbHint(ins.error.message));
   admFormMsg('Tersimpan.', true);
   $('#aTitle').value = '';
   $('#aBody').value = '';
   $('#aPhoto').value = '';
+  $('#aAudio').value = '';
   admLoadEntries();
   loadGuideEntries();
 }
