@@ -164,6 +164,23 @@
         </div>
       </div>
 
+      <!-- Cari Teman + GPS (patch dari Navora Next.js) -->
+      <div class="fr-card" id="friendsCard">
+        <div class="fr-head">
+          <b>Cari Teman</b>
+          <span class="fr-status" id="frStatus">Masuk dulu untuk GPS teman.</span>
+        </div>
+        <label class="fr-toggle">
+          <span>Lokasi GPS saya</span>
+          <button type="button" class="fr-switch" id="gpsToggle" role="switch" aria-checked="false" aria-label="Lokasi GPS saya"><i></i></button>
+        </label>
+        <input class="fr-input" id="friendSearch" type="search" placeholder="Cari nama teman, atau email persisnya..." autocomplete="off">
+        <div id="friendResults" class="fr-list"></div>
+        <div id="friendIncoming" class="fr-list"></div>
+        <div id="friendList" class="fr-list"></div>
+        <p class="fr-note" id="frMsg" role="status"></p>
+      </div>
+
       <div class="map-card" id="mapCard" role="button" tabindex="0">
         <img src="img/watarun.jpg" alt="Thailand">
         <div class="map-card__text">
