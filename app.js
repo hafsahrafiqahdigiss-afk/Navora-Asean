@@ -93,7 +93,7 @@ const I18N = {
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
     'detail.plan': 'Rencanakan Perjalanan',
     'gd.regions': 'Jurnal & Budaya',
-    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.culture': 'Budaya & Kuliner',
+    'rg.all': 'Semua', 'rg.wilayah': 'Wilayah', 'rg.journal': 'Jurnal Traveler', 'rg.culture': 'Budaya & Kuliner',
     'rg.searchPh': 'Cari wilayah, makanan, tradisi...',
     'rg.openAll': 'Buka semua', 'rg.closeAll': 'Tutup semua',
     'rg.items': 'item', 'rg.noResult': 'Tidak ada wilayah yang cocok. Coba kata lain.',
@@ -243,7 +243,7 @@ const I18N = {
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
     'detail.plan': 'Plan a Trip',
     'gd.regions': 'Journal & Culture',
-    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.culture': 'Culture & Food',
+    'rg.all': 'All', 'rg.wilayah': 'Regions', 'rg.journal': 'Traveler Journal', 'rg.culture': 'Culture & Food',
     'rg.searchPh': 'Search region, food, tradition...',
     'rg.openAll': 'Expand all', 'rg.closeAll': 'Collapse all',
     'rg.items': 'items', 'rg.noResult': 'No region matches. Try another word.',
@@ -1522,13 +1522,17 @@ function regionsHtml(g, key) {
     <div class="rg-tools">
       <div class="rg-tabs" role="tablist">
         <button type="button" class="rg-tab is-active" data-rg-tab="all">${t('rg.all')}</button>
-        <button type="button" class="rg-tab" data-rg-tab="wilayah">${t('rg.wilayah')}</button>
+        <button type="button" class="rg-tab" data-rg-tab="jurnal">${t('rg.journal')}</button>
         <button type="button" class="rg-tab" data-rg-tab="kuliner">${t('rg.culture')}</button>
       </div>
       <div class="rg-tools__row">
         <label class="rg-search">${iconSvg('search')}<input type="search" data-rg-search placeholder="${esc(t('rg.searchPh'))}" autocomplete="off"></label>
         <button type="button" class="rg-toggleall" data-rg-toggleall>${t('rg.openAll')}</button>
       </div>
+    </div>
+    <div class="rg-jtrav" data-rg-jpane>
+      <div data-jtrav-feed></div>
+      <button type="button" class="btn btn--teal jtrav-up" data-jtrav-upload>${t('jr.new')}</button>
     </div>
     <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
   </div>`;
@@ -1551,10 +1555,15 @@ function syncToggleAll(box) {
 function applyRegionFilter(box) {
   const tab = box.dataset.rgTab || 'all';
   const q = (box.dataset.rgQuery || '').trim().toLowerCase();
+  const pane = box.querySelector('[data-rg-jpane]');
+  if (pane) pane.hidden = tab === 'kuliner';
+  const listEl = box.querySelector('.rg-list');
+  if (listEl) listEl.hidden = tab === 'jurnal';
   let any = false;
   box.querySelectorAll('.rg-group').forEach(gr => {
-    let show = true;
-    if (tab === 'kuliner' && gr.dataset.rgKind !== 'rows') show = false;
+    // Semua: postingan + fakta wilayah. Budaya & Kuliner: hanya baris makanan/tradisi/oleh-oleh yang sudah ada.
+    let show = tab === 'all' ? gr.dataset.rgKind === 'facts'
+      : tab === 'kuliner' ? gr.dataset.rgKind === 'rows' : false;
     let visible = 0, total = 0;
     gr.querySelectorAll('[data-rg-item]').forEach(it => {
       total++;
@@ -1569,8 +1578,11 @@ function applyRegionFilter(box) {
       if (q) setGroupOpen(gr, true);
     }
   });
-  const empty = box.querySelector('.rg-empty');
-  if (empty) empty.hidden = any;
+  renderTravelerFeed(box);
+  const feed = box.querySelector('[data-jtrav-feed]');
+  const hasPosts = tab !== 'kuliner' && !!feed && !!feed.querySelector('.post');
+  const empty = box.querySelector('.rg-list .rg-empty');
+  if (empty) empty.hidden = any || hasPosts;
   syncToggleAll(box);
 }
 
@@ -1606,6 +1618,7 @@ function bindRegionTools(box) {
   });
   delete box.dataset.rgTab;
   delete box.dataset.rgQuery;
+  renderTravelerFeed(box);
   syncToggleAll(box);
 }
 
@@ -2143,11 +2156,12 @@ function renderJournal() {
   if (!box) return;
   if (!jPosts.length) {
     box.innerHTML = `<p class="empty-feed">${jBusy ? t('jr.loading') : t('jr.empty')}</p>`;
+    renderTravelerFeeds();
     return;
   }
   box.innerHTML = jPosts.map(p => {
     const liked = jLikes.some(l => l.post_id === p.id && l.client_token === clientToken);
-    const mine = p.owner_token === clientToken;
+    const mine = canDelete(p);
     const media = p.kind === 'video'
       ? `<video src="${esc(p.media_url)}" controls playsinline preload="metadata"></video>`
       : `<img src="${esc(p.media_url)}" alt="${esc(p.caption || 'Foto jurnal')}" loading="lazy">`;
@@ -2171,6 +2185,7 @@ function renderJournal() {
       ${p.caption ? `<p class="post__cap"><b>${esc(p.name || t('jr.guest'))}</b>${esc(p.caption)}</p>` : ''}
     </article>`;
   }).join('');
+  renderTravelerFeeds();
 }
 
 async function loadJournal() {
@@ -2192,6 +2207,118 @@ async function loadJournal() {
   jBusy = false;
   renderJournal();
 }
+
+/* ---------- Jurnal Traveler di bagian Jurnal & Budaya ----------
+   Isinya postingan yang sama dengan feed Jurnal utama (tersimpan permanen
+   di penyimpanan online). Hapus hanya oleh pemilik postingan atau admin. */
+let jIsAdmin = false;
+let adminCheckPromise = null;
+function canDelete(p) { return !!p && (p.owner_token === clientToken || jIsAdmin); }
+
+function ensureAdminFlag() {
+  if (adminCheckPromise || !sb) return adminCheckPromise;
+  adminCheckPromise = (async () => {
+    try {
+      const { data } = await sb.auth.getUser();
+      const user = data && data.user;
+      if (!user) { jIsAdmin = false; return; }
+      const { data: prof } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
+      jIsAdmin = !!(prof && prof.is_admin);
+    } catch { jIsAdmin = false; }
+    renderJournal();
+    renderTravelerFeeds();
+  })();
+  return adminCheckPromise;
+}
+
+function travelerCardHtml(p) {
+  const liked = jLikes.some(l => l.post_id === p.id && l.client_token === clientToken);
+  const media = p.kind === 'video'
+    ? `<video src="${esc(p.media_url)}" controls playsinline preload="metadata"></video>`
+    : `<img src="${esc(p.media_url)}" alt="${esc(p.caption || 'Foto jurnal')}" loading="lazy">`;
+  return `
+  <article class="post">
+    <div class="post__head">
+      <span class="post__avatar">${esc((p.name || 'T').trim().charAt(0).toUpperCase())}</span>
+      <div><b>${esc(p.name || t('jr.guest'))}</b><span>${jAgo(p.created_at)}</span></div>
+      ${canDelete(p) ? `<button class="mini mini--danger post__del" data-jdel="${p.id}" aria-label="${t('jr.delete')}" title="${t('jr.delete')}"><svg><use href="#ic-trash"/></svg></button>` : ''}
+    </div>
+    <div class="post__media">${media}</div>
+    <div class="post__actions">
+      <button class="act ${liked ? 'is-liked' : ''}" data-jlike="${p.id}" aria-label="Suka">
+        <svg><use href="#ic-heart"/></svg><span>${abbreviate(jLikeCount(p.id))}</span>
+      </button>
+      <button class="act" data-jcmt="${p.id}" aria-label="${t('jr.comments')}">
+        <svg><use href="#ic-chat"/></svg><span>${jCmtCount(p.id)}</span>
+      </button>
+      <button class="act" data-jshare="${p.id}" aria-label="${t('jr.share')}"><svg><use href="#ic-share"/></svg></button>
+    </div>
+    ${p.caption ? `<p class="post__cap"><b>${esc(p.name || t('jr.guest'))}</b>${esc(p.caption)}</p>` : ''}
+  </article>`;
+}
+
+function renderTravelerFeed(box) {
+  const feed = box && box.querySelector('[data-jtrav-feed]');
+  if (!feed) return;
+  const q = (box.dataset.rgQuery || '').trim().toLowerCase();
+  let list = jPosts;
+  if (q) list = list.filter(p => ((p.name || '') + ' ' + (p.caption || '')).toLowerCase().includes(q));
+  feed.innerHTML = list.length ? list.map(travelerCardHtml).join('')
+    : `<p class="rg-empty">${t('jr.empty')}</p>`;
+}
+function renderTravelerFeeds() { $$('[data-rg-box]').forEach(renderTravelerFeed); }
+
+function openPostPanel() {
+  if (!CLOUD) return toast(t('jr.offline'));
+  const u = currentUser();
+  $('#postName').value = (u && u.name) || loadJSON('navora:name', '') || '';
+  $('#postCaption').value = '';
+  $('#postFile').value = '';
+  openPanel('post');
+}
+
+async function shareJournalPost(id) {
+  const url = location.origin + location.pathname + '#post-' + id;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'NAVORA Journal', url }); return; }
+    await navigator.clipboard.writeText(url);
+    toast(t('jr.linkCopied'));
+  } catch { return; }
+}
+
+async function deleteJournalPost(id) {
+  const p = jPosts.find(x => x.id === id);
+  if (!p || !canDelete(p)) return toast(t('jr.delFail'));
+  if (!confirm(t('jr.confirmDel'))) return;
+  if (!sb) return toast(t('jr.offline'));
+  let error = null;
+  if (p.owner_token === clientToken) {
+    const r = await sb.rpc('delete_post', { p_id: id, p_token: clientToken });
+    error = r.error || (!r.data ? { message: 'tidak terhapus' } : null);
+  } else {
+    const r = await sb.from('posts').delete().eq('id', id);
+    error = r.error;
+  }
+  if (error) return toast(t('jr.delFail'));
+  jPosts = jPosts.filter(x => x.id !== id);
+  renderJournal();
+  toast(t('jr.deleted'));
+}
+
+document.addEventListener('click', async e => {
+  const up = e.target.closest('[data-jtrav-upload]');
+  if (up) return openPostPanel();
+  const feed = e.target.closest('[data-jtrav-feed]');
+  if (!feed) return;
+  const like = e.target.closest('[data-jlike]');
+  if (like) return toggleLike(like.dataset.jlike);
+  const cmt = e.target.closest('[data-jcmt]');
+  if (cmt) return openComments(cmt.dataset.jcmt);
+  const share = e.target.closest('[data-jshare]');
+  if (share) return shareJournalPost(share.dataset.jshare);
+  const del = e.target.closest('[data-jdel]');
+  if (del) return deleteJournalPost(del.dataset.jdel);
+});
 
 async function toggleLike(id) {
   if (!sb) return toast(t('jr.offline'));
@@ -2246,6 +2373,7 @@ function renderDemoJournal() {
       </div>
       <p class="post__cap"><b>${p.user}</b>${p.cap}<span class="post__tags">${p.tags}</span></p>
     </article>`).join('') : `<p class="empty-feed">${t('toast.noStory')}</p>`;
+  renderTravelerFeeds();
 }
 
 $$('#journalTabs button').forEach(b => b.addEventListener('click', () => {
@@ -2283,35 +2411,14 @@ $('#journalFeed').addEventListener('click', async e => {
   if (jcmt) return openComments(jcmt.dataset.jcmt);
 
   const jshare = e.target.closest('[data-jshare]');
-  if (jshare) {
-    const url = location.origin + location.pathname + '#post-' + jshare.dataset.jshare;
-    try {
-      if (navigator.share) { await navigator.share({ title: 'NAVORA Journal', url }); return; }
-      await navigator.clipboard.writeText(url);
-      return toast(t('jr.linkCopied'));
-    } catch { return; }
-  }
+  if (jshare) return shareJournalPost(jshare.dataset.jshare);
 
   const jdel = e.target.closest('[data-jdel]');
-  if (jdel) {
-    if (!confirm(t('jr.confirmDel'))) return;
-    if (!sb) return toast(t('jr.offline'));
-    const { data, error } = await sb.rpc('delete_post', { p_id: jdel.dataset.jdel, p_token: clientToken });
-    if (error || !data) return toast(t('jr.delFail'));
-    jPosts = jPosts.filter(p => p.id !== jdel.dataset.jdel);
-    renderJournal();
-    return toast(t('jr.deleted'));
-  }
+  if (jdel) return deleteJournalPost(jdel.dataset.jdel);
 });
 
 /* ---------- unggah postingan ---------- */
-$('#newPost').addEventListener('click', () => {
-  if (!CLOUD) return toast(t('jr.offline'));
-  $('#postName').value = loadJSON('navora:name', '') || '';
-  $('#postCaption').value = '';
-  $('#postFile').value = '';
-  openPanel('post');
-});
+$('#newPost').addEventListener('click', () => openPostPanel());
 $('#postCancel').addEventListener('click', () => closePanel('post'));
 $('#postBackdrop').addEventListener('click', () => closePanel('post'));
 
@@ -2895,6 +3002,10 @@ async function admOpenPanel() {
   $$('#aTabs button').forEach((x, i) => x.classList.toggle('is-active', i === 0));
   $('#aTabIsi').hidden = false;
   $('#aTabJurnal').hidden = true;
+  jIsAdmin = true;
+  adminCheckPromise = Promise.resolve();
+  renderJournal();
+  renderTravelerFeeds();
   admLoadEntries();
 }
 
@@ -3036,6 +3147,9 @@ function admClose() {
   adm.classList.remove('is-open');
   setTimeout(() => { adm.hidden = true; }, 220);
   loadGuideEntries();
+  jIsAdmin = false;
+  adminCheckPromise = null;
+  ensureAdminFlag();
   loadJournal();
 }
 
@@ -3073,6 +3187,7 @@ function admClose() {
   renderWorldClock();
   renderWeather();
   loadJournal();
+  ensureAdminFlag();
   loadGuideEntries();
   initMap();
   startFeature();

@@ -92,11 +92,14 @@ create policy "post hapus admin" on public.posts
     select 1 from public.profiles p where p.id = auth.uid() and p.is_admin
   ));
 
--- Hapus hanya oleh pembuatnya (dicek lewat token di perangkat).
+-- Hapus hanya oleh pembuatnya (token perangkat) atau oleh admin.
 create or replace function public.delete_post(p_id uuid, p_token text)
 returns boolean language plpgsql security definer set search_path = public as $$
 begin
-  delete from public.posts where id = p_id and owner_token = p_token;
+  delete from public.posts
+  where id = p_id
+    and (owner_token = p_token
+      or exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_admin));
   return found;
 end $$;
 grant execute on function public.delete_post(uuid, text) to anon, authenticated;

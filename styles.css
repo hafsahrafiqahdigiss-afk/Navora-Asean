@@ -895,6 +895,11 @@ img{display:block}
 .rg-toggleall:hover{background:#d9eae6}
 /* grup wilayah (accordion) */
 .rg-list{display:grid;gap:12px}
+.rg-list[hidden]{display:none}
+.rg-jtrav{margin-bottom:12px}
+.rg-jtrav[hidden]{display:none}
+.rg-jtrav .post{margin:0 0 12px}
+.jtrav-up{width:100%;justify-content:center}
 .rg-group{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 20px rgba(13,58,56,.04);overflow:hidden}
 .rg-group[hidden]{display:none}
 .rg-group__head{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:13px 14px;transition:background .2s}
@@ -948,6 +953,7 @@ img{display:block}
 .app.dark .fact-card--city p,.app.dark .info-card p{color:#e8e3da}
 .app.dark .rg-tab{color:#93a5a2}
 .app.dark .rg-tab.is-active{background:var(--teal-2);color:#fff;border-color:var(--teal-2)}
+.app.dark .rg-jtrav .post{background:#1a2725;color:#e8e3da}
 .app.dark .rg-group__head:hover{background:#22332f}
 .app.dark .rg-group__txt h4,.app.dark .rg-row h5,.app.dark .rg-fact b{color:#8fd3ca}
 .app.dark .rg-fact,.app.dark .rg-row{background:#14201e;border-color:rgba(255,255,255,.07)}
