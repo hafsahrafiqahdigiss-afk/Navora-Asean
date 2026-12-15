@@ -439,6 +439,9 @@ function wxInfo(code) {
 }
 const wxOf = key => LIVE[key] || null;
 function tzOf(key) {
+  // Indonesia: jam selalu WIB (Jakarta, UTC+7) sesuai keterangan di widget.
+  // Suhu cuaca tetap dari titik Bali (WX_POINTS) — itu data terpisah.
+  if (key === 'indonesia') return 7;
   const w = LIVE[key];
   if (w && Number.isFinite(w.offset)) return w.offset;
   return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
