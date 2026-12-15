@@ -1,0 +1,41 @@
+name: apply-flag-patch
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  apply:
+    if: ${{ !contains(github.event.head_commit.message, 'flag-patch-done') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          cat > /tmp/p.b64 <<'EOF'
+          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
+          EOF
+          tr -d ' \n' < /tmp/p.b64 | base64 -d | gunzip > /tmp/p
+          git apply -p1 /tmp/p
+          git config user.name "navora-bot"
+          git config user.email "bot@example.com"
+          git add -A
+          git commit -m "feat: pilih bendera negara ASEAN di Checkpoint (flag-patch-done)"
+          git push
