@@ -221,6 +221,9 @@
           <svg class="brand__star"><use href="#ic-star"/></svg>
           <span>NAVORA Journal</span>
         </div>
+        <button class="text-btn" id="newPost">
+          <svg><use href="#ic-zoom"/></svg> <span data-i18n="jr.new">Unggah</span>
+        </button>
       </header>
       <p class="page-sub" data-i18n="jurnal.sub">Real Stories, Real Destinations.</p>
 
@@ -486,6 +489,42 @@
       <button class="btn btn--teal sheet__close" data-close-sheet data-i18n="common.close">Tutup</button>
     </div>
 
+    <!-- ---------- PANEL UNGGAH JURNAL ---------- -->
+    <div class="sheet-backdrop" id="postBackdrop" hidden></div>
+    <div class="sheet" id="postSheet" hidden role="dialog" aria-modal="true" aria-labelledby="postSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="postSheetTitle" data-i18n="jr.new">Unggah foto / video</h3>
+      <label class="field">
+        <small data-i18n="jr.file">Foto atau video</small>
+        <input id="postFile" type="file" accept="image/*,video/*">
+      </label>
+      <label class="field">
+        <small data-i18n="jr.name">Nama kamu</small>
+        <input id="postName" type="text" maxlength="40" autocomplete="off">
+      </label>
+      <label class="field">
+        <small data-i18n="jr.caption">Deskripsi</small>
+        <textarea id="postCaption" rows="3" maxlength="300"></textarea>
+      </label>
+      <div class="sheet-actions">
+        <button class="btn btn--soft" id="postCancel" data-i18n="common.cancel">Batal</button>
+        <button class="btn btn--teal" id="postSend" data-i18n="jr.upload">Unggah</button>
+      </div>
+    </div>
+
+    <!-- ---------- PANEL KOMENTAR ---------- -->
+    <div class="sheet-backdrop" id="cmtBackdrop" hidden></div>
+    <div class="sheet" id="cmtSheet" hidden role="dialog" aria-modal="true" aria-labelledby="cmtSheetTitle">
+      <div class="sheet__handle"></div>
+      <h3 id="cmtSheetTitle" data-i18n="jr.comments">Komentar</h3>
+      <div class="cmt-list" id="cmtList"></div>
+      <label class="field">
+        <small data-i18n="jr.writeComment">Tulis komentar...</small>
+        <input id="cmtInput" type="text" maxlength="200" autocomplete="off">
+      </label>
+      <button class="btn btn--teal" id="cmtSend" data-i18n="jr.send">Kirim</button>
+    </div>
+
     <!-- ---------- PANEL BENDERA NEGARA ---------- -->
     <div class="sheet-backdrop" id="flagBackdrop" hidden></div>
     <div class="sheet" id="flagSheet" hidden role="dialog" aria-modal="true" aria-labelledby="flagSheetTitle">
@@ -522,6 +561,7 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>

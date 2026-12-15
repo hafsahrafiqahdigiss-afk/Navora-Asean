@@ -42,6 +42,20 @@ const I18N = {
     'exp.clear': 'Cuaca cerah', 'exp.countries': 'negara',
     'jurnal.sub': 'Real Stories, Real Destinations.',
     'jurnal.you': 'Untuk Anda', 'jurnal.follow': 'Mengikuti', 'jurnal.new': 'Terbaru',
+    'jr.new': 'Unggah', 'jr.title': 'Unggah foto / video', 'jr.file': 'Foto atau video',
+    'jr.name': 'Nama kamu', 'jr.caption': 'Deskripsi', 'jr.upload': 'Unggah',
+    'jr.uploading': 'Mengunggah...', 'jr.posted': 'Postingan diunggah',
+    'jr.failed': 'Gagal. Coba lagi.', 'jr.pickFile': 'Pilih foto atau video dulu.',
+    'jr.guest': 'Tamu', 'jr.tooBig': 'File terlalu besar. Maksimal 50 MB.',
+    'jr.offline': 'Penyimpanan online belum tersambung.',
+    'jr.empty': 'Belum ada postingan. Ketuk Unggah untuk mulai.',
+    'jr.comments': 'Komentar', 'jr.writeComment': 'Tulis komentar...', 'jr.send': 'Kirim',
+    'jr.noComments': 'Belum ada komentar.', 'jr.deleted': 'Postingan dihapus',
+    'jr.delete': 'Hapus postingan', 'jr.confirmDel': 'Hapus postingan ini?',
+    'jr.delFail': 'Kamu tidak bisa menghapus postingan ini.',
+    'jr.share': 'Bagikan', 'jr.linkCopied': 'Tautan disalin',
+    'jr.loading': 'Memuat jurnal...',
+    'gd.adminFood': 'Kuliner dari admin', 'gd.adminTradition': 'Tradisi dari admin',
     'cp.eyebrow': 'Checkpoint', 'cp.title': 'Travel Notes',
     'cp.trip': 'Trip ke Thailand', 'cp.date': '12 – 18 Mei 2025', 'cp.prep': 'Persiapan',
     'cp.item1': 'Passport', 'cp.item2': 'Tiket Pesawat', 'cp.item3': 'Hotel',
@@ -143,6 +157,20 @@ const I18N = {
     'exp.clear': 'Clear weather', 'exp.countries': 'countries',
     'jurnal.sub': 'Real Stories, Real Destinations.',
     'jurnal.you': 'For You', 'jurnal.follow': 'Following', 'jurnal.new': 'Latest',
+    'jr.new': 'Upload', 'jr.title': 'Upload photo / video', 'jr.file': 'Photo or video',
+    'jr.name': 'Your name', 'jr.caption': 'Description', 'jr.upload': 'Upload',
+    'jr.uploading': 'Uploading...', 'jr.posted': 'Post uploaded',
+    'jr.failed': 'Failed. Try again.', 'jr.pickFile': 'Choose a photo or video first.',
+    'jr.guest': 'Guest', 'jr.tooBig': 'File is too big. Maximum 50 MB.',
+    'jr.offline': 'Online storage is not connected yet.',
+    'jr.empty': 'No posts yet. Tap Upload to start.',
+    'jr.comments': 'Comments', 'jr.writeComment': 'Write a comment...', 'jr.send': 'Send',
+    'jr.noComments': 'No comments yet.', 'jr.deleted': 'Post deleted',
+    'jr.delete': 'Delete post', 'jr.confirmDel': 'Delete this post?',
+    'jr.delFail': 'You cannot delete this post.',
+    'jr.share': 'Share', 'jr.linkCopied': 'Link copied',
+    'jr.loading': 'Loading journal...',
+    'gd.adminFood': 'Food from admin', 'gd.adminTradition': 'Traditions from admin',
     'cp.eyebrow': 'Checkpoint', 'cp.title': 'Travel Notes',
     'cp.trip': 'Trip to Thailand', 'cp.date': '12 – 18 May 2025', 'cp.prep': 'Preparation',
     'cp.item1': 'Passport', 'cp.item2': 'Flight Ticket', 'cp.item3': 'Hotel',
@@ -1003,6 +1031,15 @@ const GUIDE_FLAG = { timorleste: '🇹🇱' };
 const guideFlag = k => (COUNTRIES[k] ? COUNTRIES[k].flag : GUIDE_FLAG[k] || '🏳️');
 const guideName = k => (COUNTRIES[k] ? cname(COUNTRIES[k]) : 'Timor-Leste');
 
+/* Isi tambahan dari admin (foto kuliner & tradisi). */
+let gEntries = [];
+async function loadGuideEntries() {
+  if (!sb) return;
+  const { data } = await sb.from('guide_entries').select('*').order('created_at', { ascending: false });
+  gEntries = data || [];
+  renderGuide();
+}
+
 function renderGuideChips() {
   const box = $('#guideChips');
   if (!box) return;
@@ -1048,6 +1085,19 @@ function renderGuide() {
 
   const g = GUIDE[state.guide] || GUIDE.indonesia;
   const country = COUNTRIES[state.guide];
+  const extra = gEntries.filter(e => e.country_key === state.guide);
+  const extraBlock = (section, label) => {
+    const list = extra.filter(e => e.section === section);
+    if (!list.length) return '';
+    return `<section class="gd-group">
+      <header><h4>${label}</h4></header>
+      <div class="gd-admin-list">${list.map(e => `
+        <article class="gd-admin">
+          ${e.photo_url ? `<img src="${esc(e.photo_url)}" alt="${esc(e.title)}" loading="lazy">` : ''}
+          <div><h5>${esc(e.title)}</h5>${e.body ? `<p>${esc(e.body)}</p>` : ''}</div>
+        </article>`).join('')}</div>
+    </section>`;
+  };
   const groups = g.groups.map(gr => {
     const head = `<header><h4>${gr.t}</h4>${gr.s ? `<span>${gr.s}</span>` : ''}</header>`;
     const facts = gr.facts ? `<ul class="gd-facts">${gr.facts.map(([n, f]) => `<li><b>${n}</b><p>${f}</p></li>`).join('')}</ul>` : '';
@@ -1087,6 +1137,8 @@ function renderGuide() {
     </article>
 
     ${groups}
+    ${extraBlock('food', t('gd.adminFood'))}
+    ${extraBlock('tradition', t('gd.adminTradition'))}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
 }
 
@@ -1276,7 +1328,122 @@ function abbreviate(n) {
   return String(n);
 }
 
+/* ---------- sambungan penyimpanan online ---------- */
+const CFG = window.NAVORA_CONFIG || {};
+const CLOUD = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY);
+let sb = null;
+if (CLOUD && window.supabase) sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+
+let clientToken = '';
+try { clientToken = localStorage.getItem('navora:client') || ''; } catch {}
+if (!clientToken) {
+  clientToken = 'c' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+  try { localStorage.setItem('navora:client', clientToken); } catch {}
+}
+
+let jPosts = [];
+let jLikes = [];
+let jComments = [];
+let jBusy = false;
+let cmtPostId = null;
+
+function jAgo(iso) {
+  const d = new Date(iso);
+  const m = Math.round((Date.now() - d.getTime()) / 60000);
+  if (m < 1) return pick('baru saja', 'just now');
+  if (m < 60) return m + pick(' menit lalu', ' min ago');
+  const h = Math.round(m / 60);
+  if (h < 24) return h + pick(' jam lalu', ' h ago');
+  const dd = Math.round(h / 24);
+  if (dd < 7) return dd + pick(' hari lalu', ' d ago');
+  return d.toLocaleDateString(pick('id-ID', 'en-GB'), { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+const jLikeCount = id => jLikes.filter(l => l.post_id === id).length;
+const jCmtCount = id => jComments.filter(c => c.post_id === id).length;
+
 function renderJournal() {
+  if (!CLOUD) return renderDemoJournal();
+  const box = $('#journalFeed');
+  if (!box) return;
+  if (!jPosts.length) {
+    box.innerHTML = `<p class="empty-feed">${jBusy ? t('jr.loading') : t('jr.empty')}</p>`;
+    return;
+  }
+  box.innerHTML = jPosts.map(p => {
+    const liked = jLikes.some(l => l.post_id === p.id && l.client_token === clientToken);
+    const mine = p.owner_token === clientToken;
+    const media = p.kind === 'video'
+      ? `<video src="${esc(p.media_url)}" controls playsinline preload="metadata"></video>`
+      : `<img src="${esc(p.media_url)}" alt="${esc(p.caption || 'Foto jurnal')}" loading="lazy">`;
+    return `
+    <article class="post" data-post-id="${p.id}">
+      <div class="post__head">
+        <span class="post__avatar">${esc((p.name || 'T').trim().charAt(0).toUpperCase())}</span>
+        <div><b>${esc(p.name || t('jr.guest'))}</b><span>${jAgo(p.created_at)}</span></div>
+        ${mine ? `<button class="mini mini--danger post__del" data-jdel="${p.id}" aria-label="${t('jr.delete')}" title="${t('jr.delete')}"><svg><use href="#ic-trash"/></svg></button>` : ''}
+      </div>
+      <div class="post__media">${media}</div>
+      <div class="post__actions">
+        <button class="act ${liked ? 'is-liked' : ''}" data-jlike="${p.id}" aria-label="Suka">
+          <svg><use href="#ic-heart"/></svg><span>${abbreviate(jLikeCount(p.id))}</span>
+        </button>
+        <button class="act" data-jcmt="${p.id}" aria-label="${t('jr.comments')}">
+          <svg><use href="#ic-chat"/></svg><span>${jCmtCount(p.id)}</span>
+        </button>
+        <button class="act" data-jshare="${p.id}" aria-label="${t('jr.share')}"><svg><use href="#ic-share"/></svg></button>
+      </div>
+      ${p.caption ? `<p class="post__cap"><b>${esc(p.name || t('jr.guest'))}</b>${esc(p.caption)}</p>` : ''}
+    </article>`;
+  }).join('');
+}
+
+async function loadJournal() {
+  if (!sb) return;
+  jBusy = true;
+  renderJournal();
+  const { data: posts, error } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(60);
+  if (!error) jPosts = posts || [];
+  const ids = jPosts.map(p => p.id);
+  jLikes = []; jComments = [];
+  if (ids.length) {
+    const [l, c] = await Promise.all([
+      sb.from('likes').select('post_id, client_token').in('post_id', ids),
+      sb.from('comments').select('*').in('post_id', ids).order('created_at'),
+    ]);
+    jLikes = l.data || [];
+    jComments = c.data || [];
+  }
+  jBusy = false;
+  renderJournal();
+}
+
+async function toggleLike(id) {
+  if (!sb) return toast(t('jr.offline'));
+  const { data, error } = await sb.rpc('toggle_like', { p_post_id: id, p_token: clientToken });
+  if (error) return toast(t('jr.failed'));
+  if (data) jLikes.push({ post_id: id, client_token: clientToken });
+  else jLikes = jLikes.filter(l => !(l.post_id === id && l.client_token === clientToken));
+  renderJournal();
+}
+
+function renderComments() {
+  const box = $('#cmtList');
+  if (!box) return;
+  const list = jComments.filter(c => c.post_id === cmtPostId);
+  box.innerHTML = list.length ? list.map(c => `
+    <div class="cmt"><b>${esc(c.name)}</b><p>${esc(c.body)}</p><small>${jAgo(c.created_at)}</small></div>`).join('')
+    : `<p class="empty-feed">${t('jr.noComments')}</p>`;
+}
+
+function openComments(id) {
+  cmtPostId = id;
+  renderComments();
+  openPanel('cmt');
+}
+
+/* ---------- jurnal contoh (sebelum penyimpanan online tersambung) ---------- */
+function renderDemoJournal() {
   let list = POSTS.map((p, i) => ({ p, i }));
   if (state.journalTab === 'ikuti') list = list.filter(x => x.p.follows);
   if (state.journalTab === 'baru') list.sort((a, b) => a.p.order - b.p.order);
@@ -1313,7 +1480,7 @@ $$('#journalTabs button').forEach(b => b.addEventListener('click', () => {
   renderJournal();
 }));
 
-$('#journalFeed').addEventListener('click', e => {
+$('#journalFeed').addEventListener('click', async e => {
   const like = e.target.closest('[data-like]');
   if (like) {
     const i = +like.dataset.post;
@@ -1333,6 +1500,83 @@ $('#journalFeed').addEventListener('click', e => {
     save.classList.toggle('is-liked', postState[i].saved);
     return toast(postState[i].saved ? t('toast.storySaved') : t('toast.unsaved'));
   }
+
+  const jlike = e.target.closest('[data-jlike]');
+  if (jlike) return toggleLike(jlike.dataset.jlike);
+
+  const jcmt = e.target.closest('[data-jcmt]');
+  if (jcmt) return openComments(jcmt.dataset.jcmt);
+
+  const jshare = e.target.closest('[data-jshare]');
+  if (jshare) {
+    const url = location.origin + location.pathname + '#post-' + jshare.dataset.jshare;
+    try {
+      if (navigator.share) { await navigator.share({ title: 'NAVORA Journal', url }); return; }
+      await navigator.clipboard.writeText(url);
+      return toast(t('jr.linkCopied'));
+    } catch { return; }
+  }
+
+  const jdel = e.target.closest('[data-jdel]');
+  if (jdel) {
+    if (!confirm(t('jr.confirmDel'))) return;
+    if (!sb) return toast(t('jr.offline'));
+    const { data, error } = await sb.rpc('delete_post', { p_id: jdel.dataset.jdel, p_token: clientToken });
+    if (error || !data) return toast(t('jr.delFail'));
+    jPosts = jPosts.filter(p => p.id !== jdel.dataset.jdel);
+    renderJournal();
+    return toast(t('jr.deleted'));
+  }
+});
+
+/* ---------- unggah postingan ---------- */
+$('#newPost').addEventListener('click', () => {
+  if (!CLOUD) return toast(t('jr.offline'));
+  $('#postName').value = loadJSON('navora:name', '') || '';
+  $('#postCaption').value = '';
+  $('#postFile').value = '';
+  openPanel('post');
+});
+$('#postCancel').addEventListener('click', () => closePanel('post'));
+$('#postBackdrop').addEventListener('click', () => closePanel('post'));
+
+$('#postSend').addEventListener('click', async () => {
+  const file = $('#postFile').files[0];
+  if (!file) return toast(t('jr.pickFile'));
+  if (file.size > 50 * 1024 * 1024) return toast(t('jr.tooBig'));
+  if (!sb) return toast(t('jr.offline'));
+  const btn = $('#postSend');
+  btn.disabled = true;
+  const name = $('#postName').value.trim() || t('jr.guest');
+  const caption = $('#postCaption').value.trim();
+  saveJSON('navora:name', name);
+  const kind = file.type.startsWith('video') ? 'video' : 'photo';
+  const ext = (file.name.split('.').pop() || (kind === 'video' ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+  toast(t('jr.uploading'));
+  const up = await sb.storage.from('journal').upload(path, file, { cacheControl: '31536000', upsert: false });
+  if (up.error) { btn.disabled = false; return toast(t('jr.failed')); }
+  const url = sb.storage.from('journal').getPublicUrl(path).data.publicUrl;
+  const ins = await sb.from('posts').insert({ name, kind, media_url: url, caption, owner_token: clientToken });
+  btn.disabled = false;
+  if (ins.error) return toast(t('jr.failed'));
+  closePanel('post');
+  toast(t('jr.posted'));
+  loadJournal();
+});
+
+/* ---------- komentar ---------- */
+$('#cmtBackdrop').addEventListener('click', () => closePanel('cmt'));
+$('#cmtSend').addEventListener('click', async () => {
+  const body = $('#cmtInput').value.trim();
+  if (!body || !cmtPostId || !sb) return;
+  const name = loadJSON('navora:name', '') || t('jr.guest');
+  const { data, error } = await sb.from('comments').insert({ post_id: cmtPostId, name, body }).select().single();
+  if (error) return toast(t('jr.failed'));
+  jComments.push(data);
+  $('#cmtInput').value = '';
+  renderComments();
+  renderJournal();
 });
 
 /* ============================================================
@@ -1732,6 +1976,8 @@ document.addEventListener('keydown', e => {
   renderNotes();
   renderWorldClock();
   renderWeather();
+  loadJournal();
+  loadGuideEntries();
   initMap();
   startFeature();
   clockTick();
