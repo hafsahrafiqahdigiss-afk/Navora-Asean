@@ -360,3 +360,72 @@ const CURRENCY_FACTS = [
   'Indonesia, Malaysia, Thailand, dan Singapura sudah menghubungkan QR nasional: QRIS, DuitNow, PromptPay, PayNow.',
   'Karena itu wisatawan bisa membayar dengan aplikasi bank negaranya tanpa menukar uang tunai.',
 ];
+
+/* ============================================================
+   PENERJEMAH OFFLINE — Indonesia, Inggris, dan bahasa ASEAN
+   Kamus frasa & kata untuk perjalanan. Jalan tanpa internet.
+   ============================================================ */
+const TR_LANGS = {
+  id:  { name: 'Indonesia', flag: '🇮🇩', speech: 'id-ID', sep: ' ' },
+  en:  { name: 'Inggris', flag: '🇬🇧', speech: 'en-GB', sep: ' ' },
+  th:  { name: 'Thai', flag: '🇹🇭', speech: 'th-TH', sep: ' ' },
+  vi:  { name: 'Vietnam', flag: '🇻🇳', speech: 'vi-VN', sep: ' ' },
+  ms:  { name: 'Melayu', flag: '🇲🇾', speech: 'ms-MY', sep: ' ' },
+  fil: { name: 'Filipino', flag: '🇵🇭', speech: 'fil-PH', sep: ' ' },
+  km:  { name: 'Khmer', flag: '🇰🇭', speech: 'km-KH', sep: ' ' },
+  lo:  { name: 'Lao', flag: '🇱🇦', speech: 'lo-LA', sep: ' ' },
+  my:  { name: 'Burma', flag: '🇲🇲', speech: 'my-MM', sep: ' ' },
+  pt:  { name: 'Portugis', flag: '🇹🇱', speech: 'pt-PT', sep: ' ' },
+};
+
+const TR_PHRASES = [
+  { id: 'Di mana toilet?', en: 'Where is the restroom?', th: 'ห้องน้ำอยู่ที่ไหน', vi: 'Nhà vệ sinh ở đâu?', ms: 'Di mana tandas?', fil: 'Nasaan ang banyo?', km: 'តើបង្គន់នៅឯណា?', lo: 'ຫ້ອງນ້ຳຢູ່ໃສ?', my: 'အိမ်သာဘယ်မှာလဲ။', pt: 'Onde fica a casa de banho?' },
+  { id: 'Berapa harganya?', en: 'How much is it?', th: 'ราคาเท่าไหร่', vi: 'Cái này bao nhiêu tiền?', ms: 'Berapa harganya?', fil: 'Magkano ito?', km: 'តម្លៃប៉ុន្មាន?', lo: 'ລາຄາເທົ່າໃດ?', my: 'ဘယ်လောက်လဲ။', pt: 'Quanto custa?' },
+  { id: 'Tolong, saya butuh bantuan', en: 'Please, I need help', th: 'ช่วยฉันด้วย', vi: 'Làm ơn giúp tôi', ms: 'Tolong bantu saya', fil: 'Tulong, kailangan ko ng tulong', km: 'សូមជួយខ្ញុំ', lo: 'ກະລຸນາຊ່ວຍຂ້ອຍ', my: 'ကူညီပေးပါ', pt: 'Por favor, preciso de ajuda' },
+  { id: 'Saya mau ke bandara', en: 'I want to go to the airport', th: 'ฉันอยากไปสนามบิน', vi: 'Tôi muốn đi sân bay', ms: 'Saya mahu ke lapangan terbang', fil: 'Gusto kong pumunta sa paliparan', km: 'ខ្ញុំចង់ទៅអាកាសយានដ្ឋាន', lo: 'ຂ້ອຍຢາກໄປສະໜາມບິນ', my: 'လေဆိပ်ကိုသွားချင်ပါတယ်', pt: 'Quero ir para o aeroporto' },
+  { id: 'Terima kasih banyak', en: 'Thank you very much', th: 'ขอบคุณมาก', vi: 'Cảm ơn nhiều', ms: 'Terima kasih banyak', fil: 'Maraming salamat', km: 'អរគុណច្រើន', lo: 'ຂອບໃຈຫຼາຍ', my: 'ကျေးဇူးအများကြီးတင်ပါတယ်', pt: 'Muito obrigado' },
+  { id: 'Halo, selamat datang!', en: 'Hello, welcome!', th: 'สวัสดี ยินดีต้อนรับ', vi: 'Xin chào, chào mừng!', ms: 'Helo, selamat datang!', fil: 'Kumusta, maligayang pagdating!', km: 'សួស្តី សូមស្វាគមន៍!', lo: 'ສະບາຍດີ ຍິນດີຕ້ອນຮັບ!', my: 'မင်္ဂလာပါ ကြိုဆိုပါတယ်။', pt: 'Olá, bem-vindo!' },
+  { id: 'Saya tidak mengerti', en: 'I do not understand', th: 'ฉันไม่เข้าใจ', vi: 'Tôi không hiểu', ms: 'Saya tidak faham', fil: 'Hindi ko naiintindihan', km: 'ខ្ញុំមិនយល់ទេ', lo: 'ຂ້ອຍບໍ່ເຂົ້າໃຈ', my: 'ကျွန်တော်နားမလည်ပါဘူး', pt: 'Não entendo' },
+  { id: 'Sampai jumpa lagi', en: 'See you again', th: 'แล้วเจอกันใหม่', vi: 'Hẹn gặp lại', ms: 'Jumpa lagi', fil: 'Hanggang sa muli', km: 'ជួបគ្នាពេលក្រោយ', lo: 'ພົບກັນໃໝ່', my: 'နောက်မှတွေ့မယ်', pt: 'Até breve' },
+  { id: 'Selamat pagi', en: 'Good morning', th: 'อรุณสวัสดิ์', vi: 'Chào buổi sáng', ms: 'Selamat pagi', fil: 'Magandang umaga', km: 'អរុណសួស្តី', lo: 'ສະບາຍດີຕອນເຊົ້າ', my: 'မင်္ဂလာနံနက်ခင်းပါ', pt: 'Bom dia' },
+  { id: 'Selamat malam', en: 'Good night', th: 'ราตรีสวัสดิ์', vi: 'Chúc ngủ ngon', ms: 'Selamat malam', fil: 'Magandang gabi', km: 'រាត្រីសួស្តី', lo: 'ຝັນດີ', my: 'ကောင်းသောညပါ', pt: 'Boa noite' },
+  { id: 'Apa kabar?', en: 'How are you?', th: 'สบายดีไหม', vi: 'Bạn có khỏe không?', ms: 'Apa khabar?', fil: 'Kumusta ka?', km: 'សុខសប្បាយទេ?', lo: 'ສະບາຍດີບໍ່?', my: 'နေကောင်းလား။', pt: 'Como vai você?' },
+  { id: 'Sama-sama', en: "You're welcome", th: 'ด้วยความยินดี', vi: 'Không có gì', ms: 'Sama-sama', fil: 'Walang anuman', km: 'មិនបាច់អីទេ', lo: 'ບໍ່ເປັນຫຍັງ', my: 'ရပါတယ်', pt: 'De nada' },
+];
+
+const TR_WORDS = [
+  { id: 'ya', en: 'yes', th: 'ใช่', vi: 'Vâng', ms: 'Ya', fil: 'Oo', km: 'បាទ', lo: 'ແມ່ນ', my: 'ဟုတ်ကဲ့', pt: 'Sim' },
+  { id: 'tidak', en: 'no', th: 'ไม่ใช่', vi: 'Không', ms: 'Tidak', fil: 'Hindi', km: 'ទេ', lo: 'ບໍ່', my: 'မဟုတ်ဘူး', pt: 'Não' },
+  { id: 'air', en: 'water', th: 'น้ำ', vi: 'Nước', ms: 'Air', fil: 'Tubig', km: 'ទឹក', lo: 'ນ້ຳ', my: 'ရေ', pt: 'Água' },
+  { id: 'enak', en: 'delicious', th: 'อร่อย', vi: 'Ngon', ms: 'Sedap', fil: 'Masarap', km: 'ឆ្ងាញ់', lo: 'ແຊບ', my: 'အရသာရှိတယ်', pt: 'Delicioso' },
+  { id: 'murah', en: 'cheap', th: 'ถูก', vi: 'Rẻ', ms: 'Murah', fil: 'Mura', km: 'ថោក', lo: 'ຖືກ', my: 'ဈေးနည်း', pt: 'Barato' },
+  { id: 'mahal', en: 'expensive', th: 'แพง', vi: 'Đắt', ms: 'Mahal', fil: 'Mahal', km: 'ថ្លៃ', lo: 'ແພງ', my: 'ဈေးကြီး', pt: 'Caro' },
+  { id: 'makan', en: 'eat', th: 'กิน', vi: 'Ăn', ms: 'Makan', fil: 'Kumain', km: 'ញ៉ាំ', lo: 'ກິນ', my: 'စား', pt: 'Comer' },
+  { id: 'minum', en: 'drink', th: 'ดื่ม', vi: 'Uống', ms: 'Minum', fil: 'Uminom', km: 'ផឹក', lo: 'ດື່ມ', my: 'သောက်', pt: 'Beber' },
+  { id: 'hotel', en: 'hotel', th: 'โรงแรม', vi: 'Khách sạn', ms: 'Hotel', fil: 'Hotel', km: 'សណ្ឋាគារ', lo: 'ໂຮງແຮມ', my: 'ဟိုတယ်', pt: 'Hotel' },
+  { id: 'bandara', en: 'airport', th: 'สนามบิน', vi: 'Sân bay', ms: 'Lapangan terbang', fil: 'Paliparan', km: 'អាកាសយានដ្ឋាន', lo: 'ສະໜາມບິນ', my: 'လေဆိပ်', pt: 'Aeroporto' },
+  { id: 'pantai', en: 'beach', th: 'หาดทราย', vi: 'Bãi biển', ms: 'Pantai', fil: 'Dalampasigan', km: 'ឆ្នេរ', lo: 'ຫາດຊາຍ', my: 'ကမ်းခြေ', pt: 'Praia' },
+  { id: 'pasar', en: 'market', th: 'ตลาด', vi: 'Chợ', ms: 'Pasar', fil: 'Palengke', km: 'ផ្សារ', lo: 'ຕະຫຼາດ', my: 'ဈေး', pt: 'Mercado' },
+  { id: 'uang', en: 'money', th: 'เงิน', vi: 'Tiền', ms: 'Wang', fil: 'Pera', km: 'លុយ', lo: 'ເງິນ', my: 'ပိုက်ဆံ', pt: 'Dinheiro' },
+  { id: 'makanan', en: 'food', th: 'อาหาร', vi: 'Đồ ăn', ms: 'Makanan', fil: 'Pagkain', km: 'អាហារ', lo: 'ອາຫານ', my: 'အစားအသောက်', pt: 'Comida' },
+  { id: 'teman', en: 'friend', th: 'เพื่อน', vi: 'Bạn', ms: 'Kawan', fil: 'Kaibigan', km: 'មិត្ត', lo: 'ເພື່ອນ', my: 'သူငယ်ချင်း', pt: 'Amigo' },
+  { id: 'indah', en: 'beautiful', th: 'สวย', vi: 'Đẹp', ms: 'Cantik', fil: 'Maganda', km: 'ស្អាត', lo: 'ງາມ', my: 'လှတယ်', pt: 'Bonito' },
+  { id: 'maaf', en: 'sorry', th: 'ขอโทษ', vi: 'Xin lỗi', ms: 'Maaf', fil: 'Pasensya na', km: 'សូមទោស', lo: 'ຂໍໂທດ', my: 'တောင်းပန်ပါတယ်', pt: 'Desculpe' },
+  { id: 'toilet', en: 'toilet', th: 'ห้องน้ำ', vi: 'Nhà vệ sinh', ms: 'Tandas', fil: 'Banyo', km: 'បង្គន់', lo: 'ຫ້ອງນ້ຳ', my: 'အိမ်သာ', pt: 'Casa de banho' },
+  { id: 'bantuan', en: 'help', th: 'ความช่วยเหลือ', vi: 'Giúp đỡ', ms: 'Bantuan', fil: 'Tulong', km: 'ជំនួយ', lo: 'ຊ່ວຍເຫຼືອ', my: 'အကူအညီ', pt: 'Ajuda' },
+  { id: 'tolong', en: 'please', th: 'กรุณา', vi: 'Làm ơn', ms: 'Tolong', fil: 'Pakiusap', km: 'សូម', lo: 'ກະລຸນາ', my: 'ကျေးဇူးပြု', pt: 'Por favor' },
+  { id: 'pagi', en: 'morning', th: 'เช้า', vi: 'Buổi sáng', ms: 'Pagi', fil: 'Umaga', km: 'ព្រឹក', lo: 'ຕອນເຊົ້າ', my: 'မနက်', pt: 'Manhã' },
+  { id: 'malam', en: 'night', th: 'กลางคืน', vi: 'Buổi tối', ms: 'Malam', fil: 'Gabi', km: 'យប់', lo: 'ຕອນແລງ', my: 'ည', pt: 'Noite' },
+  { id: 'saya', en: 'i', th: 'ฉัน', vi: 'Tôi', ms: 'Saya', fil: 'Ako', km: 'ខ្ញុំ', lo: 'ຂ້ອຍ', my: 'ကျွန်တော်', pt: 'Eu' },
+  { id: 'mau', en: 'want', th: 'อยาก', vi: 'Muốn', ms: 'Mahu', fil: 'Gusto', km: 'ចង់', lo: 'ຢາກ', my: 'ချင်', pt: 'Quero' },
+  { id: 'pergi', en: 'go', th: 'ไป', vi: 'Đi', ms: 'Pergi', fil: 'Pumunta', km: 'ទៅ', lo: 'ໄປ', my: 'သွား', pt: 'Ir' },
+  { id: 'berapa', en: 'how much', th: 'เท่าไหร่', vi: 'Bao nhiêu', ms: 'Berapa', fil: 'Magkano', km: 'ប៉ុន្មាន', lo: 'ເທົ່າໃດ', my: 'ဘယ်လောက်', pt: 'Quanto' },
+  { id: 'di mana', en: 'where', th: 'ที่ไหน', vi: 'Ở đâu', ms: 'Di mana', fil: 'Saan', km: 'ឯណា', lo: 'ໃສ', my: 'ဘယ်မှာ', pt: 'Onde' },
+  { id: 'ini', en: 'this', th: 'นี่', vi: 'Này', ms: 'Ini', fil: 'Ito', km: 'នេះ', lo: 'ນີ້', my: 'ဒါ', pt: 'Isto' },
+  { id: 'ke', en: 'to', th: 'ไปยัง', vi: 'Đến', ms: 'Ke', fil: 'Sa', km: 'ទៅ', lo: 'ໄປ', my: 'သို့', pt: 'Para' },
+  { id: 'banyak', en: 'very', th: 'มาก', vi: 'Nhiều', ms: 'Sangat', fil: 'Maraming', km: 'ច្រើន', lo: 'ຫຼາຍ', my: 'အများကြီး', pt: 'Muito' },
+  { id: 'terima kasih', en: 'thank you', th: 'ขอบคุณ', vi: 'Cảm ơn', ms: 'Terima kasih', fil: 'Salamat', km: 'អរគុណ', lo: 'ຂອບໃຈ', my: 'ကျေးဇူးတင်ပါတယ်', pt: 'Obrigado' },
+  { id: 'selamat datang', en: 'welcome', th: 'ยินดีต้อนรับ', vi: 'Chào mừng', ms: 'Selamat datang', fil: 'Maligayang pagdating', km: 'សូមស្វាគមន៍', lo: 'ຍິນດີຕ້ອນຮັບ', my: 'ကြိုဆိုပါတယ်', pt: 'Bem-vindo' },
+  { id: 'halo', en: 'hello', th: 'สวัสดี', vi: 'Xin chào', ms: 'Helo', fil: 'Kumusta', km: 'សួស្តី', lo: 'ສະບາຍດີ', my: 'မင်္ဂလာပါ', pt: 'Olá' },
+  { id: 'selamat', en: 'good', th: 'ดี', vi: 'Tốt', ms: 'Selamat', fil: 'Mabuti', km: 'ល្អ', lo: 'ດີ', my: 'ကောင်း', pt: 'Bom' },
+];

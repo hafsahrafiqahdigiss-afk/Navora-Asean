@@ -359,6 +359,7 @@
         <h3 class="detail-h"><span data-i18n="detail.about">Tentang</span> <span id="aboutName">Thailand</span></h3>
         <p class="detail-p" id="aboutText">Thailand adalah negara di Asia Tenggara yang terkenal dengan budaya yang kaya, wisata alam yang indah, dan kulinernya yang lezat.</p>
         <button class="link" id="moreAbout"><span data-i18n-html="detail.more">Selengkapnya <span>→</span></span></button>
+        <div class="detail-culture" id="detailCulture" hidden></div>
 
         <button class="weather-card" id="weatherCard">
           <div class="weather-card__brand"><svg><use href="#ic-star"/></svg> NAVORA</div>
@@ -445,8 +446,12 @@
       <div class="lang-row">
         <button class="lang-pill is-active" data-lang="id"><span class="flag-sm">🇮🇩</span> <span data-i18n="tr.langId">Indonesia</span></button>
         <button class="swap" id="swapLang" aria-label="Tukar bahasa"><svg><use href="#ic-arrows"/></svg></button>
-        <button class="lang-pill" data-lang="en"><span class="flag-sm">🇺🇸</span> <span data-i18n="tr.langEn">Inggris</span></button>
+        <button class="lang-pill" data-lang="en"><span class="flag-sm">🇬🇧</span> <span data-i18n="tr.langEn">Inggris</span></button>
       </div>
+      <label class="trans-target">
+        <span data-i18n="tr.to">Terjemahkan ke</span>
+        <select id="transTarget" aria-label="Bahasa tujuan"></select>
+      </label>
 
       <div class="trans-card">
         <textarea id="transInput" rows="3" spellcheck="false">Halo, selamat datang di NAVORA!</textarea>
