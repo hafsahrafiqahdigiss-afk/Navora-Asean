@@ -108,6 +108,7 @@ const I18N = {
     'wz.regionPhoto': 'Foto wilayah', 'wz.countryPhoto': 'Foto negara',
     'flights.title': 'Cek Keberangkatan Pesawat', 'flights.open': 'Cek Jadwal Keberangkatan Pesawat',
     'flights.notSet': 'Link jadwal penerbangan belum diatur oleh Admin. Coba lagi nanti.',
+    'flights.defaultNote': 'Link bawaan: papan keberangkatan Bandara Soekarno-Hatta (CGK) di FlightRadar24. Admin bisa mengganti atau menghapusnya di bawah ini.',
     'flights.setTitle': 'Atur Link Penerbangan (Admin)', 'flights.url': 'URL situs/aplikasi cek penerbangan', 'flights.label': 'Nama singkat (opsional)',
     'flights.save': 'Simpan Link', 'flights.clear': 'Hapus Link', 'flights.saved': 'Link disimpan', 'flights.cleared': 'Link dihapus',
     'flights.errUrl': 'URL harus diawali http:// atau https://',
@@ -310,6 +311,7 @@ const I18N = {
     'wz.regionPhoto': 'Region photo', 'wz.countryPhoto': 'Country photo',
     'flights.title': 'Check Flight Departures', 'flights.open': 'Check Departure Schedule',
     'flights.notSet': 'The flight schedule link has not been set by the Admin yet. Please try again later.',
+    'flights.defaultNote': 'Default link: Soekarno-Hatta Airport (CGK) departure board on FlightRadar24. The Admin can change or remove it below.',
     'flights.setTitle': 'Set Flight Link (Admin)', 'flights.url': 'Flight check website/app URL', 'flights.label': 'Short name (optional)',
     'flights.save': 'Save Link', 'flights.clear': 'Clear Link', 'flights.saved': 'Link saved', 'flights.cleared': 'Link cleared',
     'flights.errUrl': 'URL must start with http:// or https://',
@@ -3741,6 +3743,12 @@ async function friendsSyncShareToggle() {
 const PHOTOS_KEY = 'navora:photos';
 const SAVED_PLACES_KEY = 'navora:saved-places';
 const FLY_KEY = 'navora:flight-link';
+const FLY_DEFAULT = { url: 'https://www.flightradar24.com/data/airports/cgk/departures', label: 'FlightRadar24 — Keberangkatan CGK' };
+function flyConfig() {
+  const cfg = loadJSON(FLY_KEY, null);
+  if (cfg && cfg.url && /^https?:\/\//i.test(cfg.url)) return { cfg, custom: true };
+  return { cfg: cfg ? { url: FLY_DEFAULT.url, label: cfg.label || FLY_DEFAULT.label } : FLY_DEFAULT, custom: false };
+}
 let savedPlaces = loadJSON(SAVED_PLACES_KEY, {});
 if (!savedPlaces || typeof savedPlaces !== 'object' || Array.isArray(savedPlaces)) savedPlaces = {};
 
@@ -3842,13 +3850,18 @@ function scrollToWisata(id) {
 function renderFlightCard() {
   const box = $('#flightCard');
   if (!box) return;
-  const cfg = loadJSON(FLY_KEY, null);
+  const { cfg, custom } = flyConfig();
   const has = !!(cfg && cfg.url && /^https?:\/\//i.test(cfg.url));
   const admin = isLocalAdmin();
-  box.querySelector('[data-flights-link]').hidden = !has;
-  box.querySelector('[data-flights-link]').href = has ? cfg.url : '#';
-  if (has && cfg.label) box.querySelector('[data-flights-label]').textContent = cfg.label;
-  box.querySelector('[data-flights-empty]').hidden = has;
+  const linkEl = box.querySelector('[data-flights-link]');
+  linkEl.hidden = !has;
+  linkEl.href = has ? cfg.url : '#';
+  const lblEl = box.querySelector('[data-flights-label]');
+  if (lblEl) lblEl.textContent = (has && cfg.label) ? cfg.label : '';
+  const emptyEl = box.querySelector('[data-flights-empty]');
+  if (emptyEl) emptyEl.hidden = has;
+  const noteEl = box.querySelector('[data-flights-default-note]');
+  if (noteEl) noteEl.hidden = !(has && !custom);
   const form = box.querySelector('[data-flights-form]');
   if (form) form.hidden = !admin;
   box.querySelector('[data-flights-url]').value = has ? cfg.url : '';
