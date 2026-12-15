@@ -77,6 +77,9 @@ const I18N = {
     'jr.comments': 'Komentar', 'jr.writeComment': 'Tulis komentar...', 'jr.send': 'Kirim',
     'jr.noComments': 'Belum ada komentar.', 'jr.deleted': 'Postingan dihapus',
     'jr.reply': 'Balas', 'jr.replying': 'Membalas', 'jr.replyCancel': 'Batal membalas',
+    'jr.like': 'Suka', 'jr.unlike': 'Batal suka', 'jr.edit': 'Edit', 'jr.save': 'Simpan',
+    'jr.cancel': 'Batal', 'jr.confirmDelCmt': 'Hapus komentar ini?', 'jr.edited': 'diedit',
+    'jr.replies': 'Lihat {n} balasan', 'jr.hideReplies': 'Sembunyikan balasan',
     'common.toTop': 'Kembali ke atas',
     'jr.delete': 'Hapus postingan', 'jr.confirmDel': 'Hapus postingan ini?',
     'jr.delFail': 'Kamu tidak bisa menghapus postingan ini.',
@@ -309,6 +312,9 @@ const I18N = {
     'jr.comments': 'Comments', 'jr.writeComment': 'Write a comment...', 'jr.send': 'Send',
     'jr.noComments': 'No comments yet.', 'jr.deleted': 'Post deleted',
     'jr.reply': 'Reply', 'jr.replying': 'Replying to', 'jr.replyCancel': 'Cancel reply',
+    'jr.like': 'Like', 'jr.unlike': 'Unlike', 'jr.edit': 'Edit', 'jr.save': 'Save',
+    'jr.cancel': 'Cancel', 'jr.confirmDelCmt': 'Delete this comment?', 'jr.edited': 'edited',
+    'jr.replies': 'View {n} replies', 'jr.hideReplies': 'Hide replies',
     'common.toTop': 'Back to top',
     'jr.delete': 'Delete post', 'jr.confirmDel': 'Delete this post?',
     'jr.delFail': 'You cannot delete this post.',
@@ -1053,13 +1059,13 @@ function showTab(id) {
 
 /* ---------- tombol kembali ke atas ---------- */
 function activeTabView() {
-  return document.querySelector('.view[data-tab].is-active');
+  return document.querySelector('.view.is-active');
 }
 function updateToTop() {
   const btn = $('#toTop');
   if (!btn) return;
   const v = activeTabView();
-  btn.classList.toggle('is-on', !!v && !state.push && v.scrollTop > 240);
+  btn.classList.toggle('is-on', !!v && v.scrollTop > 240);
 }
 
 function openPush(id, after) {
@@ -1298,7 +1304,7 @@ const logoutTopBtn = $('#logoutBtnTop');
 if (logoutTopBtn) logoutTopBtn.addEventListener('click', () => exitApp(true));
 
 $$('.tab').forEach(tb => tb.addEventListener('click', () => showTab(tb.dataset.view)));
-$$('.view[data-tab]').forEach(v => v.addEventListener('scroll', updateToTop, { passive: true }));
+$$('.view').forEach(v => v.addEventListener('scroll', updateToTop, { passive: true }));
 const toTopBtn = $('#toTop');
 if (toTopBtn) toTopBtn.addEventListener('click', () => {
   const v = activeTabView();
@@ -2647,6 +2653,9 @@ let jBusy = false;
 let cmtPostId = null;
 let cmtReplyTo = null;
 let jRepliesOk = null;
+let cmtOpen = new Set();
+let cmtEditId = null;
+let cmtEditDraft = '';
 
 function jAgo(iso) {
   const d = new Date(iso);
@@ -2661,7 +2670,6 @@ function jAgo(iso) {
 }
 
 const jLikeCount = id => jLikes.filter(l => l.post_id === id).length;
-const jCmtCount = id => jComments.filter(c => c.post_id === id).length;
 
 function renderJournal() {
   if (!CLOUD) return renderDemoJournal();
@@ -2900,50 +2908,139 @@ function renderReplyTarget() {
   if (cancel) cancel.setAttribute('aria-label', t('jr.replyCancel'));
 }
 
-/* Balasan disimpan di kolom parent_id bila kolom itu ada. Bila belum ada,
-   id komentar yang dibalas ditulis di awal body dengan penanda [[re:<id>]]. */
+/* Tabel comments di Supabase hanya mengizinkan pilih dan tulis baris baru.
+   Jadi balasan, edit, hapus, dan suka disimpan sebagai baris baru di tabel
+   yang sama dengan penanda di awal body:
+   [[re:<id>]] balasan, [[edit:<id>]] ubah teks, [[del:<id>]] hapus,
+   [[like:<id>:<token>]] / [[unlike:<id>:<token>]] suka. */
 const CMT_REPLY_RE = /^\[\[re:([0-9a-f-]{36})\]\]\s*/i;
-function cmtParentId(c) {
-  if (c.parent_id) return c.parent_id;
-  const m = String(c.body || '').match(CMT_REPLY_RE);
-  return m ? m[1].toLowerCase() : null;
+const CMT_EDIT_RE = /^\[\[edit:([0-9a-f-]{36})\]\]\s*/i;
+const CMT_DEL_RE = /^\[\[del:([0-9a-f-]{36})\]\]\s*/i;
+const CMT_LIKE_RE = /^\[\[(like|unlike):([0-9a-f-]{36}):([a-z0-9_-]+)\]\]\s*/i;
+
+function cmtParse(row) {
+  const body = String(row.body || '');
+  let m;
+  if ((m = body.match(CMT_LIKE_RE))) return { kind: m[1].toLowerCase(), target: m[2].toLowerCase(), token: m[3] };
+  if ((m = body.match(CMT_DEL_RE))) return { kind: 'del', target: m[1].toLowerCase() };
+  if ((m = body.match(CMT_EDIT_RE))) return { kind: 'edit', target: m[1].toLowerCase(), text: body.slice(m[0].length) };
+  if (row.parent_id) return { kind: 'reply', target: String(row.parent_id).toLowerCase(), text: body };
+  if ((m = body.match(CMT_REPLY_RE))) return { kind: 'reply', target: m[1].toLowerCase(), text: body.slice(m[0].length) };
+  return { kind: 'comment', text: body };
 }
-function cmtBody(c) { return String(c.body || '').replace(CMT_REPLY_RE, ''); }
-function cmtRootId(c, list) {
-  let cur = c, guard = 0;
-  while (guard++ < 20) {
-    const pid = cmtParentId(cur);
-    if (!pid) return cur.id;
-    const p = list.find(x => x.id === pid);
-    if (!p) return cur.id;
-    cur = p;
-  }
-  return cur.id;
+
+function cmtModel(postId) {
+  const rows = jComments.filter(c => c.post_id === postId);
+  const base = new Map(), edits = {}, deleted = new Set(), likes = {};
+  rows.forEach(row => {
+    const p = cmtParse(row);
+    if (p.kind === 'comment' || p.kind === 'reply') {
+      base.set(row.id, { ...row, _parent: p.kind === 'reply' ? p.target : null, _text: p.text, _edited: false });
+    } else if (p.kind === 'edit') {
+      edits[p.target] = p.text;
+    } else if (p.kind === 'del') {
+      deleted.add(p.target);
+    } else if (p.kind === 'like' || p.kind === 'unlike') {
+      const m = likes[p.target] || (likes[p.target] = {});
+      m[p.token] = p.kind === 'like';
+    }
+  });
+  base.forEach((c, id) => {
+    if (edits[id] !== undefined) { c._text = edits[id]; c._edited = true; }
+  });
+  const parentOf = c => (c._parent && base.has(c._parent) ? c._parent : null);
+  const rootOf = c => {
+    let cur = c, g = 0;
+    while (g++ < 30) { const pid = parentOf(cur); if (!pid) return cur.id; cur = base.get(pid); }
+    return cur.id;
+  };
+  const all = [...base.values()];
+  const isHidden = c => {
+    if (deleted.has(c.id)) return true;
+    let cur = c, g = 0;
+    while (g++ < 30) {
+      const pid = parentOf(cur);
+      if (!pid) return false;
+      if (deleted.has(pid)) return true;
+      cur = base.get(pid);
+    }
+    return false;
+  };
+  const visible = all.filter(c => !isHidden(c));
+  const likeInfo = c => {
+    const m = (c && likes[c.id]) || {};
+    return { count: Object.values(m).filter(Boolean).length, mine: !!m[clientToken] };
+  };
+  const roots = visible.filter(c => rootOf(c) === c.id);
+  const kidsOf = root => visible.filter(c => c.id !== root.id && rootOf(c) === root.id);
+  return { base, visible, roots, kidsOf, likeInfo };
+}
+
+function cmtThread(postId) {
+  const m = cmtModel(postId);
+  const threads = m.roots.map(r => {
+    const kids = m.kidsOf(r);
+    return { root: r, kids, score: kids.length + m.likeInfo(r).count, at: new Date(r.created_at || 0).getTime() };
+  });
+  // Komentar dengan balasan dan suka terbanyak tampil paling atas.
+  threads.sort((a, b) => b.score - a.score || b.at - a.at);
+  return { ...m, threads };
+}
+
+function jCmtCount(id) {
+  return cmtModel(id).visible.length;
+}
+
+function cmtOwns(c) {
+  return String((c && c.name) || '').trim() === accountDisplayName();
 }
 
 function renderComments() {
   const box = $('#cmtList');
   if (!box) return;
-  const list = jComments.filter(c => c.post_id === cmtPostId);
-  const roots = list.filter(c => cmtRootId(c, list) === c.id);
-  const replyBtn = c => `<button class="cmt__reply" type="button" data-creply="${esc(c.id)}" data-cname="${esc(c.name || t('jr.guest'))}">${t('jr.reply')}</button>`;
-  const row = (c, isReply) => `
-    <div class="cmt${isReply ? ' cmt--reply' : ''}">
+  if (!cmtPostId) { box.innerHTML = ''; renderReplyTarget(); return; }
+  const model = cmtThread(cmtPostId);
+  const row = (c, isReply) => {
+    const li = model.likeInfo(c);
+    const own = cmtOwns(c);
+    const editing = cmtEditId === c.id;
+    const bodyHtml = editing
+      ? `<div class="cmt__edit"><input class="cmt__edit-input" id="cmtEditInput" type="text" maxlength="200" value="${esc(cmtEditDraft)}" autocomplete="off"><div class="cmt__edit-acts"><button class="cmt__act" type="button" data-ccancel>${t('jr.cancel')}</button><button class="cmt__act cmt__act--save" type="button" data-csave="${esc(c.id)}">${t('jr.save')}</button></div></div>`
+      : `<p>${esc(c._text)}${c._edited ? ` <small class="cmt__edited">(${t('jr.edited')})</small>` : ''}</p>`;
+    return `
+    <div class="cmt${isReply ? ' cmt--reply' : ''}" data-cid="${esc(c.id)}">
       <b>${esc(c.name || t('jr.guest'))}</b>
-      <p>${esc(cmtBody(c))}</p>
-      <div class="cmt__foot"><small>${jAgo(c.created_at)}</small>${replyBtn(c)}</div>
+      ${bodyHtml}
+      <div class="cmt__foot">
+        <small>${jAgo(c.created_at)}</small>
+        <span class="cmt__acts">
+          <button class="cmt__act ${li.mine ? 'is-liked' : ''}" type="button" data-clike="${esc(c.id)}" aria-label="${t(li.mine ? 'jr.unlike' : 'jr.like')}"><svg><use href="#ic-heart"/></svg>${li.count ? li.count : ''}</button>
+          <button class="cmt__act" type="button" data-creply="${esc(c.id)}" data-cname="${esc(c.name || t('jr.guest'))}">${t('jr.reply')}</button>
+          ${own ? `<button class="cmt__act" type="button" data-cedit="${esc(c.id)}">${t('jr.edit')}</button><button class="cmt__act cmt__act--del" type="button" data-cdel="${esc(c.id)}" aria-label="${t('jr.confirmDelCmt')}">${t('cp.delete')}</button>` : ''}
+        </span>
+      </div>
     </div>`;
-  const kidsOf = root => list.filter(r => r.id !== root.id && cmtRootId(r, list) === root.id);
-  box.innerHTML = roots.length ? roots.map(c =>
-    row(c, false) + kidsOf(c).map(r => row(r, true)).join('')
-  ).join('')
-    : `<p class="empty-feed">${t('jr.noComments')}</p>`;
+  };
+  box.innerHTML = model.threads.length ? model.threads.map(({ root, kids }) => {
+    const open = cmtOpen.has(root.id);
+    const toggle = kids.length
+      ? `<button class="cmt__toggle" type="button" data-ctoggle="${esc(root.id)}">${open ? t('jr.hideReplies') : fill(t('jr.replies'), { n: kids.length })}</button>`
+      : '';
+    return `<div class="cmt-thread">${row(root, false)}${toggle}${open ? `<div class="cmt-kids">${kids.map(k => row(k, true)).join('')}</div>` : ''}</div>`;
+  }).join('') : `<p class="empty-feed">${t('jr.noComments')}</p>`;
   renderReplyTarget();
+  if (cmtEditId) {
+    const inp = $('#cmtEditInput');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }
 }
 
 async function openComments(id) {
   cmtPostId = id;
   cmtReplyTo = null;
+  cmtEditId = null;
+  cmtEditDraft = '';
+  cmtOpen = new Set();
   renderComments();
   openPanel('cmt');
   if (jRepliesOk === null && sb) {
@@ -3071,15 +3168,87 @@ $('#postSend').addEventListener('click', async () => {
 
 /* ---------- komentar ---------- */
 $('#cmtBackdrop').addEventListener('click', () => closePanel('cmt'));
+async function sendCommentEvent(body) {
+  if (!sb || !cmtPostId) return false;
+  const { data, error } = await sb.from('comments')
+    .insert({ post_id: cmtPostId, name: accountDisplayName(), body })
+    .select().single();
+  if (error) { toast(t('jr.failed')); return false; }
+  jComments.push(data);
+  return true;
+}
+
+async function saveCommentEdit(id) {
+  const c = jComments.find(x => x.id === id);
+  if (!c || !cmtOwns(c)) return;
+  const inp = $('#cmtEditInput');
+  const text = (inp ? inp.value : cmtEditDraft).trim();
+  if (!text) return toast(t('cp.emptyItem'));
+  if (await sendCommentEvent(`[[edit:${id}]] ${text}`)) {
+    cmtEditId = null; cmtEditDraft = '';
+    renderComments();
+    renderJournal();
+  }
+}
+
+async function deleteComment(id) {
+  const c = jComments.find(x => x.id === id);
+  if (!c || !cmtOwns(c)) return;
+  if (!confirm(t('jr.confirmDelCmt'))) return;
+  if (await sendCommentEvent(`[[del:${id}]]`)) {
+    if (cmtEditId === id) { cmtEditId = null; cmtEditDraft = ''; }
+    renderComments();
+    renderJournal();
+  }
+}
+
+async function toggleCommentLike(id) {
+  const model = cmtModel(cmtPostId);
+  const info = model.likeInfo(model.base.get(id) || { id });
+  const body = `[[${info.mine ? 'unlike' : 'like'}:${id}:${clientToken}]]`;
+  if (await sendCommentEvent(body)) renderComments();
+}
+
 const cmtListEl = $('#cmtList');
-if (cmtListEl) cmtListEl.addEventListener('click', e => {
-  const b = e.target.closest('[data-creply]');
-  if (!b) return;
-  cmtReplyTo = { id: b.dataset.creply, name: b.dataset.cname || t('jr.guest') };
-  renderReplyTarget();
-  const input = $('#cmtInput');
-  if (input) input.focus();
-});
+if (cmtListEl) {
+  cmtListEl.addEventListener('input', e => {
+    if (e.target && e.target.id === 'cmtEditInput') cmtEditDraft = e.target.value;
+  });
+  cmtListEl.addEventListener('click', async e => {
+    const reply = e.target.closest('[data-creply]');
+    if (reply) {
+      cmtReplyTo = { id: reply.dataset.creply, name: reply.dataset.cname || t('jr.guest') };
+      renderReplyTarget();
+      const input = $('#cmtInput');
+      if (input) input.focus();
+      return;
+    }
+    const toggle = e.target.closest('[data-ctoggle]');
+    if (toggle) {
+      const id = toggle.dataset.ctoggle;
+      if (cmtOpen.has(id)) cmtOpen.delete(id); else cmtOpen.add(id);
+      renderComments();
+      return;
+    }
+    const like = e.target.closest('[data-clike]');
+    if (like) return toggleCommentLike(like.dataset.clike);
+    const edit = e.target.closest('[data-cedit]');
+    if (edit) {
+      const c = jComments.find(x => x.id === edit.dataset.cedit);
+      if (!c || !cmtOwns(c)) return;
+      cmtEditId = c.id;
+      cmtEditDraft = cmtParse(c).text || '';
+      renderComments();
+      return;
+    }
+    const cancel = e.target.closest('[data-ccancel]');
+    if (cancel) { cmtEditId = null; cmtEditDraft = ''; renderComments(); return; }
+    const save = e.target.closest('[data-csave]');
+    if (save) return saveCommentEdit(save.dataset.csave);
+    const del = e.target.closest('[data-cdel]');
+    if (del) return deleteComment(del.dataset.cdel);
+  });
+}
 const cmtReplyCancelBtn = $('#cmtReplyCancel');
 if (cmtReplyCancelBtn) cmtReplyCancelBtn.addEventListener('click', () => {
   cmtReplyTo = null;
@@ -3099,6 +3268,7 @@ $('#cmtSend').addEventListener('click', async () => {
   jComments.push(data);
   $('#cmtInput').value = '';
   cmtReplyTo = null;
+  cmtEditId = null; cmtEditDraft = '';
   renderComments();
   renderJournal();
 });
@@ -3107,12 +3277,13 @@ $('#cmtSend').addEventListener('click', async () => {
    CHECKPOINT & TRAVEL NOTES
    ============================================================ */
 const DEFAULT_ITEMS = [
-  { key: 'cp.item1', done: true }, { key: 'cp.item2', done: true }, { key: 'cp.item3', done: true },
-  { key: 'cp.item4', done: false }, { key: 'cp.item5', done: false }, { key: 'cp.item6', done: false },
+  { key: 'cp.item3', done: false }, { key: 'cp.item5', done: false }, { key: 'cp.item6', done: false },
 ];
 
 const trip = loadJSON('navora:trip', null) || { title: null, date: null, flag: '🇹🇭', items: DEFAULT_ITEMS.map(x => ({ ...x })) };
-if (!Array.isArray(trip.items)) trip.items = DEFAULT_ITEMS.map(x => ({ ...x }));
+if (!Array.isArray(trip.items) || (trip.items.length === 6 && trip.items.every(it => it && /^cp\.item[1-6]$/.test(it.key || '')))) {
+  trip.items = DEFAULT_ITEMS.map(x => ({ ...x }));
+}
 if (!trip.flag) trip.flag = '🇹🇭';
 if (!trip.country || !COUNTRIES[trip.country]) {
   trip.country = Object.keys(COUNTRIES).find(k => COUNTRIES[k].flag === trip.flag) || 'thailand';
@@ -3126,10 +3297,8 @@ if (!Array.isArray(notes)) {
   ];
 }
 
-const tripTitleText = () => trip.title || (COUNTRIES[trip.country]
-  ? fill(t('cp.tripTo'), { c: cname(COUNTRIES[trip.country]) })
-  : t('cp.trip'));
-const tripDateText = () => trip.date || t('cp.date');
+const tripTitleText = () => trip.title || '';
+const tripDateText = () => trip.date || '';
 const itemText = it => it.text || (it.key ? t(it.key) : '');
 const noteText = (n, f) => n[f] || (n[f + 'Key'] ? t(n[f + 'Key']) : '');
 
@@ -3146,8 +3315,13 @@ function updateChecklist() {
 function renderChecklist() {
   const box = $('#checklist');
   if (!box) return;
-  $('#tripTitle').textContent = tripTitleText();
-  $('#tripDate').textContent = tripDateText();
+  const titleEl = $('#tripTitle'), dateEl = $('#tripDate');
+  titleEl.textContent = tripTitleText();
+  titleEl.classList.toggle('is-empty', !tripTitleText());
+  titleEl.dataset.ph = t('cp.tripTitleLabel');
+  dateEl.textContent = tripDateText();
+  dateEl.classList.toggle('is-empty', !tripDateText());
+  dateEl.dataset.ph = t('cp.tripDateLabel');
   $('#tripFlag').textContent = trip.flag;
   box.innerHTML = trip.items.map((it, i) => `
     <li class="${it.done ? 'is-done' : ''}" data-i="${i}">
@@ -3277,9 +3451,8 @@ $('#editSave').addEventListener('click', () => {
       toast(t('cp.saved'));
     }
   } else if (mode === 'trip') {
-    if (!a) return toast(t('cp.emptyItem'));
-    trip.title = a;
-    trip.date = b || tripDateText();
+    trip.title = a || null;
+    trip.date = b || null;
     saveJSON('navora:trip', trip);
     renderChecklist();
     toast(t('cp.tripSaved'));
