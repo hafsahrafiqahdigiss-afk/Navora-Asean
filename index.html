@@ -558,6 +558,52 @@
       </div>
     </div>
   </div>
+
+  <!-- ---------- PANEL ADMIN (tersembunyi) ---------- -->
+  <div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-label="NAVORA Admin">
+    <div class="adm__top">
+      <div class="adm__brand">NAVORA <span>Admin</span></div>
+      <div class="adm__top-right">
+        <span class="adm__who" id="aWho"></span>
+        <button class="adm__x" id="aLogout" hidden>Keluar</button>
+        <button class="adm__x" id="aClose" aria-label="Tutup"><svg><use href="#ic-close"/></svg></button>
+      </div>
+    </div>
+    <div class="adm__body">
+      <form class="adm-card" id="aLogin">
+        <h3>Masuk</h3>
+        <p class="adm-sub">Khusus pengelola NAVORA.</p>
+        <label class="field"><small>Email</small><input id="aEmail" type="email" autocomplete="username" placeholder="email@contoh.com"></label>
+        <label class="field"><small>Kata sandi</small><input id="aPass" type="password" autocomplete="current-password" placeholder="••••••"></label>
+        <button class="btn btn--teal" type="submit" id="aLoginBtn">Masuk</button>
+        <p class="adm-msg" id="aMsg"></p>
+      </form>
+
+      <section id="aPanel" hidden>
+        <div class="segmented" id="aTabs">
+          <button class="is-active" data-atab="isi">Isi ASEAN</button>
+          <button data-atab="jurnal">Jurnal</button>
+        </div>
+        <div id="aTabIsi">
+          <form class="adm-card" id="aForm">
+            <h3>Tambah kuliner / tradisi</h3>
+            <label class="field"><small>Negara</small><select id="aCountry"></select></label>
+            <label class="field"><small>Bagian</small><select id="aSection"><option value="food">Makanan khas</option><option value="tradition">Tradisi</option></select></label>
+            <label class="field"><small>Judul</small><input id="aTitle" maxlength="80" required placeholder="Contoh: Pad Thai"></label>
+            <label class="field"><small>Keterangan</small><textarea id="aBody" rows="3" maxlength="500" placeholder="Cerita singkat tentang kuliner atau tradisi ini."></textarea></label>
+            <label class="field"><small>Foto</small><input id="aPhoto" type="file" accept="image/*"></label>
+            <button class="btn btn--teal" type="submit" id="aSave">Simpan</button>
+            <p class="adm-msg" id="aFormMsg"></p>
+          </form>
+          <div class="adm-list" id="aEntries"></div>
+        </div>
+        <div id="aTabJurnal" hidden>
+          <p class="adm-sub adm-sub--pad">Hapus postingan jurnal milik siapa pun.</p>
+          <div class="adm-list" id="aPostList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

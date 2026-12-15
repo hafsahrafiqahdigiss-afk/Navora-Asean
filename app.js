@@ -1961,6 +1961,234 @@ document.addEventListener('keydown', e => {
 });
 
 /* ============================================================
+   AKSES ADMIN TERSEMBUNYI
+   Dipicu dengan mengetuk bintang logo di layar awal 7 kali cepat.
+   ============================================================ */
+const ADM_COUNTRIES = [
+  ['thailand', 'Thailand'], ['indonesia', 'Indonesia'], ['vietnam', 'Vietnam'],
+  ['malaysia', 'Malaysia'], ['singapura', 'Singapura'], ['filipina', 'Filipina'],
+  ['kamboja', 'Kamboja'], ['laos', 'Laos'], ['myanmar', 'Myanmar'],
+  ['brunei', 'Brunei'], ['timorleste', 'Timor-Leste'],
+];
+const admCountryName = k => (ADM_COUNTRIES.find(c => c[0] === k) || [k, k])[1];
+let admBound = false;
+
+function admSetMsg(sel, text, ok) {
+  const el = $(sel);
+  if (!el) return;
+  el.textContent = text || '';
+  el.classList.toggle('is-ok', !!ok);
+}
+const admMsg = (text, ok) => admSetMsg('#aMsg', text, ok);
+const admFormMsg = (text, ok) => admSetMsg('#aFormMsg', text, ok);
+
+function admShowLogin(text) {
+  $('#aLogin').hidden = false;
+  $('#aPanel').hidden = true;
+  $('#aLogout').hidden = true;
+  $('#aWho').textContent = '';
+  admMsg(text || '');
+}
+
+function admBind() {
+  if (admBound) return;
+  admBound = true;
+  $('#aCountry').innerHTML = ADM_COUNTRIES.map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+
+  $('#aLogin').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!sb) return admMsg('Penyimpanan online belum diatur.');
+    const email = $('#aEmail').value.trim();
+    const password = $('#aPass').value;
+    if (!email || !password) return admMsg('Isi email dan kata sandi.');
+    admMsg('Memeriksa...');
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) return admMsg('Gagal masuk: ' + error.message);
+    admMsg('');
+    $('#aPass').value = '';
+    admOpenPanel();
+  });
+
+  $('#aLogout').addEventListener('click', async () => {
+    if (sb) await sb.auth.signOut();
+    admShowLogin('Kamu sudah keluar.');
+  });
+
+  $('#aClose').addEventListener('click', admClose);
+
+  $$('#aTabs button').forEach(b => b.addEventListener('click', () => {
+    $$('#aTabs button').forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    $('#aTabIsi').hidden = b.dataset.atab !== 'isi';
+    $('#aTabJurnal').hidden = b.dataset.atab !== 'jurnal';
+    if (b.dataset.atab === 'jurnal') admLoadPosts();
+  }));
+
+  $('#aForm').addEventListener('submit', admSaveEntry);
+  $('#aEntries').addEventListener('click', admDeleteEntry);
+  $('#aPostList').addEventListener('click', admDeletePost);
+}
+
+async function admOpenPanel() {
+  if (!sb) return admShowLogin();
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) return admShowLogin();
+  const { data: prof, error } = await sb.from('profiles').select('is_admin').eq('id', user.id).maybeSingle();
+  if (error || !prof || !prof.is_admin) {
+    await sb.auth.signOut();
+    return admShowLogin('Akun ini bukan admin.');
+  }
+  $('#aLogin').hidden = true;
+  $('#aPanel').hidden = false;
+  $('#aLogout').hidden = false;
+  $('#aWho').textContent = user.email || '';
+  $$('#aTabs button').forEach((x, i) => x.classList.toggle('is-active', i === 0));
+  $('#aTabIsi').hidden = false;
+  $('#aTabJurnal').hidden = true;
+  admLoadEntries();
+}
+
+async function admLoadEntries() {
+  const box = $('#aEntries');
+  if (!box || !sb) return;
+  const { data, error } = await sb.from('guide_entries').select('*').order('created_at', { ascending: false });
+  if (error) { box.innerHTML = `<p class="adm-empty">Gagal memuat: ${esc(error.message)}</p>`; return; }
+  if (!data.length) { box.innerHTML = '<p class="adm-empty">Belum ada isi tambahan.</p>'; return; }
+  box.innerHTML = data.map(en => {
+    const sec = en.section === 'food' ? 'Makanan khas' : 'Tradisi';
+    return `<article class="adm-item">
+      ${en.photo_url ? `<img src="${esc(en.photo_url)}" alt="">` : ''}
+      <div class="adm-item__txt">
+        <b>${esc(en.title)}</b>
+        <small>${esc(admCountryName(en.country_key))} · ${sec}</small>
+        ${en.body ? `<p>${esc(en.body)}</p>` : ''}
+      </div>
+      <button class="adm-del" data-adel="${en.id}">Hapus</button>
+    </article>`;
+  }).join('');
+}
+
+async function admSaveEntry(e) {
+  e.preventDefault();
+  if (!sb) return admFormMsg('Penyimpanan online belum diatur.');
+  const title = $('#aTitle').value.trim();
+  if (!title) return admFormMsg('Judul tidak boleh kosong.');
+  const btn = $('#aSave');
+  btn.disabled = true;
+  admFormMsg('Menyimpan...');
+  let photoUrl = null;
+  const file = $('#aPhoto').files[0];
+  if (file) {
+    if (file.size > 10 * 1024 * 1024) { btn.disabled = false; return admFormMsg('Foto terlalu besar. Maksimal 10 MB.'); }
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
+    const up = await sb.storage.from('guide').upload(path, file, { cacheControl: '31536000', upsert: false });
+    if (up.error) { btn.disabled = false; return admFormMsg('Gagal unggah foto: ' + up.error.message); }
+    photoUrl = sb.storage.from('guide').getPublicUrl(path).data.publicUrl;
+  }
+  const ins = await sb.from('guide_entries').insert({
+    country_key: $('#aCountry').value,
+    section: $('#aSection').value,
+    title,
+    body: $('#aBody').value.trim(),
+    photo_url: photoUrl,
+  });
+  btn.disabled = false;
+  if (ins.error) return admFormMsg('Gagal menyimpan: ' + ins.error.message);
+  admFormMsg('Tersimpan.', true);
+  $('#aTitle').value = '';
+  $('#aBody').value = '';
+  $('#aPhoto').value = '';
+  admLoadEntries();
+  loadGuideEntries();
+}
+
+async function admDeleteEntry(e) {
+  const b = e.target.closest('[data-adel]');
+  if (!b || !sb) return;
+  if (!confirm('Hapus isi ini?')) return;
+  const { error } = await sb.from('guide_entries').delete().eq('id', b.dataset.adel);
+  if (error) return admFormMsg('Gagal menghapus: ' + error.message);
+  admLoadEntries();
+  loadGuideEntries();
+}
+
+async function admLoadPosts() {
+  const box = $('#aPostList');
+  if (!box || !sb) return;
+  box.innerHTML = '<p class="adm-empty">Memuat...</p>';
+  const { data, error } = await sb.from('posts').select('*').order('created_at', { ascending: false }).limit(100);
+  if (error) { box.innerHTML = `<p class="adm-empty">Gagal memuat: ${esc(error.message)}</p>`; return; }
+  if (!data.length) { box.innerHTML = '<p class="adm-empty">Belum ada postingan jurnal.</p>'; return; }
+  const ids = data.map(p => p.id);
+  const [lk, cm] = await Promise.all([
+    sb.from('likes').select('post_id').in('post_id', ids),
+    sb.from('comments').select('post_id').in('post_id', ids),
+  ]);
+  const likes = lk.data || [];
+  const cmts = cm.data || [];
+  box.innerHTML = data.map(p => {
+    const media = p.kind === 'video'
+      ? `<video src="${esc(p.media_url)}" muted playsinline preload="metadata"></video>`
+      : `<img src="${esc(p.media_url)}" alt="">`;
+    const lc = likes.filter(x => x.post_id === p.id).length;
+    const cc = cmts.filter(x => x.post_id === p.id).length;
+    return `<article class="adm-item">
+      ${media}
+      <div class="adm-item__txt">
+        <b>${esc(p.name || 'Tamu')}</b>
+        <small>${new Date(p.created_at).toLocaleString('id-ID')} · ${p.kind === 'video' ? 'Video' : 'Foto'} · ♥ ${lc} · 💬 ${cc}</small>
+        ${p.caption ? `<p>${esc(p.caption)}</p>` : ''}
+      </div>
+      <button class="adm-del" data-adelpost="${p.id}">Hapus</button>
+    </article>`;
+  }).join('');
+}
+
+async function admDeletePost(e) {
+  const b = e.target.closest('[data-adelpost]');
+  if (!b || !sb) return;
+  if (!confirm('Hapus postingan ini?')) return;
+  const { error } = await sb.from('posts').delete().eq('id', b.dataset.adelpost);
+  if (error) return alert('Gagal menghapus: ' + error.message);
+  admLoadPosts();
+  loadJournal();
+}
+
+async function openAdmin() {
+  admBind();
+  const adm = $('#adm');
+  adm.hidden = false;
+  requestAnimationFrame(() => adm.classList.add('is-open'));
+  if (!sb) return admShowLogin('Penyimpanan online belum diatur.');
+  const { data } = await sb.auth.getSession();
+  if (data.session) admOpenPanel(); else admShowLogin();
+}
+
+function admClose() {
+  const adm = $('#adm');
+  if (!adm || adm.hidden) return;
+  adm.classList.remove('is-open');
+  setTimeout(() => { adm.hidden = true; }, 220);
+  loadGuideEntries();
+  loadJournal();
+}
+
+(function initSecretGate() {
+  const star = $('.splash__logo');
+  if (!star) return;
+  let taps = [];
+  const tap = () => {
+    const now = Date.now();
+    taps = taps.filter(t => now - t <= 900);
+    taps.push(now);
+    if (taps.length >= 7) { taps = []; openAdmin(); }
+  };
+  star.addEventListener('pointerdown', tap);
+  star.addEventListener('keydown', e => { if (e.key === 'Enter') tap(); });
+})();
+
+/* ============================================================
    INIT
    ============================================================ */
 (function init() {
