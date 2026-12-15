@@ -1420,3 +1420,28 @@ img{display:block}
 .sc-link{color:var(--teal-2);font-weight:700;font-size:11.5px;text-decoration:none;white-space:nowrap}
 .sc-link:hover{text-decoration:underline}
 @media(min-width:760px){.sc-card{display:grid;grid-template-columns:300px 1fr}.sc-card__img{height:100%;min-height:260px}}
+
+/* sync2: World Bank, UNESCO, Nager.Date, terjemahan sinkron */
+.sc-extras{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(20,40,38,.12)}
+.app.dark .sc-extras{border-color:rgba(255,255,255,.1)}
+.sc-data{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.sc-data__label{flex:0 0 100%;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--teal-2);margin-bottom:2px}
+.sc-pill{display:inline-block;padding:4px 9px;border-radius:999px;background:rgba(47,139,131,.09);color:var(--muted);font-size:10.8px;line-height:1.5}
+.sc-pill b{color:var(--ink);font-weight:700}
+.app.dark .sc-pill{background:rgba(47,139,131,.15);color:#b9c8c5}
+.app.dark .sc-pill b{color:#f4efe7}
+.sc-fold{margin:0 0 8px;border:1px solid rgba(20,40,38,.09);border-radius:12px;padding:0 10px;background:rgba(20,40,38,.02)}
+.app.dark .sc-fold{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.02)}
+.sc-fold summary{cursor:pointer;padding:9px 0;font-size:11.5px;color:var(--ink);display:flex;justify-content:space-between;gap:10px;align-items:center;list-style:none}
+.sc-fold summary::-webkit-details-marker{display:none}
+.sc-fold summary::after{content:'+';font-size:14px;color:var(--teal-2);font-weight:700}
+.sc-fold[open] summary::after{content:'−'}
+.sc-fold summary span{color:var(--muted);font-size:10.5px;font-weight:600;margin-left:auto}
+.sc-unesco,.sc-holidays{margin:0 0 10px;padding:0 0 0 16px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.sc-unesco li,.sc-holidays li{margin-bottom:2px}
+.sc-unesco a{color:var(--teal-2);text-decoration:none}
+.sc-unesco a:hover{text-decoration:underline}
+.sc-holidays b{color:var(--ink);font-weight:600;margin-right:4px}
+.app.dark .sc-fold summary,.app.dark .sc-holidays b{color:#f4efe7}
+.sc-hol-note{font-size:10.5px;line-height:1.5;margin-top:2px}
+.sc-sync-at{margin:6px 0 0;font-size:10px;color:var(--muted)}

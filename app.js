@@ -172,11 +172,16 @@ const I18N = {
     'w.hourly': 'Per Jam', 'w.daily': 'Harian', 'w.weekly': 'Mingguan',
     'w.alert': 'Peringatan Bencana Alam', 'w.alertSub': 'Tidak ada peringatan aktif',
     'w.source': 'Sumber: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Diperbarui', 'w.sunrise': 'Matahari terbit', 'w.sunset': 'Matahari terbenam',
-    'sync.title': 'Budaya Langsung', 'sync.hint': 'Ringkasan budaya, bahasa resmi, dan foto diambil dari Wikipedia, Wikidata, dan Wikimedia Commons.',
+    'sync.title': 'Budaya Langsung', 'sync.hint': 'Ringkasan budaya, warisan UNESCO, data negara (World Bank), dan hari libur nasional (Nager.Date).',
     'sync.langs': 'Bahasa resmi', 'sync.currency': 'Mata uang', 'sync.read': 'Baca di Wikipedia',
-    'sync.source': 'Sumber: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Data budaya belum tersedia. Jalankan sinkronisasi dulu.',
+    'sync.source': 'Sumber: Wikipedia · UNESCO · World Bank · Nager.Date', 'sync.empty': 'Data budaya belum tersedia. Jalankan sinkronisasi dulu.',
     'sync.updated': 'Sinkron', 'sync.photo': 'Foto: Wikimedia Commons',
+    'sync.unesco': 'Warisan UNESCO', 'sync.worldbank': 'Data negara (World Bank)',
+    'sync.pop': 'Penduduk', 'sync.gdp': 'PDB', 'sync.gdppc': 'PDB per kapita', 'sync.life': 'Harapan hidup', 'sync.net': 'Pengguna internet',
+    'sync.holidays': 'Hari libur nasional', 'sync.nagerNote': 'Nager.Date tersedia untuk Indonesia, Vietnam, Singapura, Filipina, dan Kamboja.',
+    'sync.unsupported': 'Data hari libur Nager.Date belum tersedia untuk negara ini.', 'sync.lastSync': 'Sinkron terakhir',
     'tr.online': 'Terjemahan online: Azure AI Translator', 'tr.offlineMode': 'Kamus offline (terjemahan online belum aktif).', 'tr.translating': 'Menerjemahkan…',
+    'tr.cache': 'Terjemahan dari data sinkron (Azure/MyMemory).', 'tr.mymemory': 'Terjemahan online: MyMemory.',
     'hotels.syncNote': 'Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.',
     'wx.clear': 'Cerah', 'wx.cloudy': 'Berawan', 'wx.lightRain': 'Hujan ringan', 'wx.rain': 'Hujan',
     'wx.partly': 'Berawan sebagian', 'wx.drizzle': 'Gerimis', 'wx.storm': 'Hujan badai', 'wx.fog': 'Berkabut',
@@ -421,11 +426,16 @@ const I18N = {
     'w.hourly': 'Hourly', 'w.daily': 'Daily', 'w.weekly': 'Weekly',
     'w.alert': 'Disaster Warning', 'w.alertSub': 'No active warnings',
     'w.source': 'Source: Open-Meteo · Sunrise-Sunset.org', 'w.updated': 'Updated', 'w.sunrise': 'Sunrise', 'w.sunset': 'Sunset',
-    'sync.title': 'Live Culture', 'sync.hint': 'Culture highlights, official languages and photos come from Wikipedia, Wikidata and Wikimedia Commons.',
+    'sync.title': 'Live Culture', 'sync.hint': 'Culture summaries, UNESCO heritage, country data (World Bank), and public holidays (Nager.Date).',
     'sync.langs': 'Official languages', 'sync.currency': 'Currency', 'sync.read': 'Read on Wikipedia',
-    'sync.source': 'Source: Wikipedia · Wikidata · Wikimedia Commons', 'sync.empty': 'Culture data is not ready yet. Run the sync first.',
+    'sync.source': 'Source: Wikipedia · UNESCO · World Bank · Nager.Date', 'sync.empty': 'Culture data is not ready yet. Run the sync first.',
     'sync.updated': 'Synced', 'sync.photo': 'Photo: Wikimedia Commons',
+    'sync.unesco': 'UNESCO Heritage', 'sync.worldbank': 'Country data (World Bank)',
+    'sync.pop': 'Population', 'sync.gdp': 'GDP', 'sync.gdppc': 'GDP per capita', 'sync.life': 'Life expectancy', 'sync.net': 'Internet users',
+    'sync.holidays': 'Public holidays', 'sync.nagerNote': 'Nager.Date covers Indonesia, Vietnam, Singapore, the Philippines, and Cambodia.',
+    'sync.unsupported': 'Nager.Date holiday data is not available for this country yet.', 'sync.lastSync': 'Last sync',
     'tr.online': 'Online translation: Azure AI Translator', 'tr.offlineMode': 'Offline dictionary (online translation is not active yet).', 'tr.translating': 'Translating…',
+    'tr.cache': 'Translation from synced data (Azure/MyMemory).', 'tr.mymemory': 'Online translation: MyMemory.',
     'hotels.syncNote': 'Extra hotels come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Admin changes still take priority.',
     'wx.clear': 'Sunny', 'wx.cloudy': 'Cloudy', 'wx.lightRain': 'Light rain', 'wx.rain': 'Rain',
     'wx.partly': 'Partly cloudy', 'wx.drizzle': 'Drizzle', 'wx.storm': 'Thunderstorm', 'wx.fog': 'Foggy',
@@ -653,8 +663,13 @@ const IANA_TZ = {
   kamboja: 'Asia/Phnom_Penh', laos: 'Asia/Vientiane', myanmar: 'Asia/Yangon',
   brunei: 'Asia/Brunei', timorleste: 'Asia/Dili',
 };
+function syncedZone(key) {
+  const s = window.NAVORA_SYNC && window.NAVORA_SYNC.timezones && window.NAVORA_SYNC.timezones[key];
+  return s || null;
+}
 function ianaOffset(key, date = new Date()) {
-  const tz = IANA_TZ[key];
+  const sz = syncedZone(key);
+  const tz = (sz && sz.iana) || IANA_TZ[key];
   if (!tz) return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
   try {
     const parts = new Intl.DateTimeFormat('en-US', {
@@ -666,7 +681,11 @@ function ianaOffset(key, date = new Date()) {
     const asUTC = Date.UTC(+o.year, +o.month - 1, +o.day, (+o.hour) % 24, +o.minute, +o.second);
     const diff = asUTC - Math.floor(date.getTime() / 1000) * 1000;
     return Math.round(diff / 900000) / 4;
-  } catch { return COUNTRIES[key] ? COUNTRIES[key].tz : 7; }
+  } catch {
+    const sz = syncedZone(key);
+    if (sz && Number.isFinite(sz.offsetHours)) return sz.offsetHours;
+    return COUNTRIES[key] ? COUNTRIES[key].tz : 7;
+  }
 }
 function fmtInZone(value, key, opts) {
   const d = value instanceof Date ? value : new Date(value);
@@ -989,8 +1008,30 @@ function updateWorldClock() {
 function weatherKey() { return COUNTRIES[state.weather] ? state.weather : 'thailand'; }
 
 /* Jam matahari terbit & terbenam dari Sunrise-Sunset.org (gratis, tanpa kunci). */
+function syncWeatherOf(key) {
+  const w = window.NAVORA_SYNC && window.NAVORA_SYNC.weather;
+  return (w && w[key]) ? w[key] : null;
+}
+function syncSunOf(key) {
+  const s = syncWeatherOf(key);
+  return (s && s.sunrise && s.sunset) ? { sunrise: s.sunrise, sunset: s.sunset, at: Date.parse(s.at || '') || 0 } : null;
+}
+/* Isi cuaca awal dari hasil sync (sync-data.js) supaya tetap tampil sebelum Open-Meteo menjawab. */
+function seedSyncWeather() {
+  Object.keys(WX_POINTS).forEach(k => {
+    const s = syncWeatherOf(k);
+    if (!s || LIVE[k] || !Number.isFinite(s.temp) || !COUNTRIES[k]) return;
+    LIVE[k] = {
+      offset: Number.isFinite(s.offset) ? s.offset : COUNTRIES[k].tz,
+      temp: s.temp, feels: s.feels, hum: s.hum, wind: s.wind, code: s.code,
+      rain: Number.isFinite(s.rain) ? s.rain : 0,
+      rainToday: Number.isFinite(s.rainToday) ? s.rainToday : 0,
+      hourly: [], daily: [],
+    };
+  });
+}
 function renderSunTimes(key) {
-  const s = SUN[key];
+  const s = SUN[key] || syncSunOf(key);
   const a = $('#wxSunrise'), b = $('#wxSunset');
   if (!s) { if (a) a.textContent = '--:--'; if (b) b.textContent = '--:--'; return; }
   if (a) a.textContent = fmtInZone(s.sunrise, key);
@@ -3348,11 +3389,31 @@ async function translateAzure(text, from, to) {
   const d = await res.json();
   return (d && d[0] && d[0].translations && d[0].translations[0] && d[0].translations[0].text) || '';
 }
+/* Terjemahan hasil sinkronisasi (Azure/MyMemory) + MyMemory langsung tanpa kunci. */
+function syncTranslation(text, from, to) {
+  const tr = window.NAVORA_SYNC && window.NAVORA_SYNC.translations;
+  const cache = tr && tr.cache;
+  if (!cache) return null;
+  const key = from + '|' + to + '|' + String(text || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const row = cache[key];
+  return (row && row.text) ? row : null;
+}
+async function translateMyMemory(text, from, to) {
+  const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(String(text || '')) +
+    '&langpair=' + encodeURIComponent(from + '|' + to);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const d = await res.json();
+  const out = d && d.responseData && d.responseData.translatedText;
+  if (!out || Number(d.responseStatus) !== 200 || /MYMEMORY WARNING/i.test(String(out))) throw new Error('no translation');
+  return String(out);
+}
 let trSeq = 0;
 async function runTranslate() {
   const outEl = $('#transOutput');
   const srcEl = $('#transSource');
   const text = $('#transInput').value;
+  const normText = String(text || '').trim();
   const seq = ++trSeq;
   const res = translate(text, state.transLang, state.transTo);
   if (res.text) {
@@ -3361,19 +3422,39 @@ async function runTranslate() {
     if (srcEl) srcEl.textContent = t('tr.offline');
     return res;
   }
-  if (azureConfigured() && String(text || '').trim()) {
+  if (normText) {
+    const cached = syncTranslation(normText, state.transLang, state.transTo);
+    if (cached) {
+      outEl.textContent = cached.text;
+      outEl.classList.remove('is-muted');
+      if (srcEl) srcEl.textContent = cached.source === 'Azure AI Translator' ? t('tr.online') : t('tr.cache');
+      return { text: cached.text, ok: true, online: true };
+    }
     outEl.textContent = t('tr.translating');
     outEl.classList.add('is-muted');
+    if (azureConfigured()) {
+      try {
+        const out = await translateAzure(normText, state.transLang, state.transTo);
+        if (seq !== trSeq) return { text: out, ok: !!out };
+        if (out) {
+          outEl.textContent = out;
+          outEl.classList.remove('is-muted');
+          if (srcEl) srcEl.textContent = t('tr.online');
+          return { text: out, ok: true, online: true };
+        }
+      } catch (e) { /* lanjut ke MyMemory */ }
+      if (seq !== trSeq) return { text: '', ok: false };
+    }
     try {
-      const out = await translateAzure(text, state.transLang, state.transTo);
+      const out = await translateMyMemory(normText, state.transLang, state.transTo);
       if (seq !== trSeq) return { text: out, ok: !!out };
       if (out) {
         outEl.textContent = out;
         outEl.classList.remove('is-muted');
-        if (srcEl) srcEl.textContent = t('tr.online');
+        if (srcEl) srcEl.textContent = t('tr.mymemory');
         return { text: out, ok: true, online: true };
       }
-    } catch (e) { /* jatuh ke kamus offline */ }
+    } catch (e) { /* jatuh ke pesan tidak ditemukan */ }
     if (seq !== trSeq) return { text: '', ok: false };
   }
   outEl.textContent = t('tr.notFound');
@@ -4841,7 +4922,56 @@ function renderASEANWeather() {
       '</button>';
   }).join('');
 }
-/* Budaya dari Wikipedia + Wikidata + Wikimedia Commons (hasil sync_navora.py). */
+/* Budaya dari Wikipedia + Wikidata + Wikimedia Commons, plus UNESCO, World Bank, Nager.Date. */
+function syncNum(n, digits = 0) {
+  try { return new Intl.NumberFormat(state.lang === 'en' ? 'en-US' : 'id-ID', { maximumFractionDigits: digits }).format(n); }
+  catch { return String(n); }
+}
+function syncCompact(n) {
+  if (!Number.isFinite(n)) return '-';
+  if (n >= 1e12) return syncNum(n / 1e12, 2) + pick(' T', 'T');
+  if (n >= 1e9) return syncNum(n / 1e9, 1) + pick(' M', 'B');
+  if (n >= 1e6) return syncNum(n / 1e6, 1) + pick(' jt', 'M');
+  if (n >= 1e3) return syncNum(n / 1e3, 0) + pick(' rb', 'K');
+  return syncNum(n);
+}
+function syncExtrasHtml(key) {
+  const S = window.NAVORA_SYNC || {};
+  const wb = (S.worldbank && S.worldbank[key]) || null;
+  const un = (S.unesco && S.unesco[key]) || [];
+  const hol = (S.holidays && S.holidays[key]) || null;
+  let html = '';
+  if (wb) {
+    const parts = [];
+    if (wb.population) parts.push(esc(t('sync.pop')) + ': <b>' + esc(syncCompact(wb.population.value)) + '</b>');
+    if (wb.gdp) parts.push(esc(t('sync.gdp')) + ': <b>US$' + esc(syncCompact(wb.gdp.value)) + '</b>');
+    if (wb.gdpPerCapita) parts.push(esc(t('sync.gdppc')) + ': <b>US$' + esc(syncNum(wb.gdpPerCapita.value, 0)) + '</b>');
+    if (wb.lifeExpectancy) parts.push(esc(t('sync.life')) + ': <b>' + esc(syncNum(wb.lifeExpectancy.value, 1)) + ' ' + pick('th', 'yrs') + '</b>');
+    if (wb.internetUsers) parts.push(esc(t('sync.net')) + ': <b>' + esc(syncNum(wb.internetUsers.value, 1)) + '%</b>');
+    if (parts.length) html += '<div class="sc-data"><span class="sc-data__label">' + esc(t('sync.worldbank')) + '</span>' +
+      parts.map(p => '<span class="sc-pill">' + p + '</span>').join('') + '</div>';
+  }
+  if (un.length) {
+    const items = un.map(x => '<li><a href="' + esc(x.url || '#') + '" target="_blank" rel="noopener noreferrer">' + esc(x.name) + '</a>' +
+      (x.year ? ' <small>(' + esc(String(x.year)) + ')</small>' : '') + '</li>').join('');
+    html += '<details class="sc-fold"><summary><b>' + esc(t('sync.unesco')) + '</b> <span>' + un.length + '</span></summary><ul class="sc-unesco">' + items + '</ul></details>';
+  }
+  if (hol && Array.isArray(hol.items)) {
+    const today = new Date().toISOString().slice(0, 10);
+    const upcoming = hol.items.filter(h => h.date >= today).slice(0, 4);
+    const list = (upcoming.length ? upcoming : hol.items.slice(0, 3));
+    html += '<details class="sc-fold"><summary><b>' + esc(t('sync.holidays')) + '</b> <span>' + hol.year + ' · ' + hol.count + '</span></summary><ul class="sc-holidays">' +
+      list.map(h => '<li><b>' + esc(h.date) + '</b> ' + esc(h.name) + '</li>').join('') + '</ul></details>';
+  } else if (S.holidays && Object.keys(S.holidays).length) {
+    html += '<p class="sc-row sc-hol-note">' + esc(t('sync.nagerNote')) + '</p>';
+  }
+  const up = (S.updated && (S.updated.worldbank || S.updated.culture)) || '';
+  if (up) {
+    const dt = new Date(up);
+    html += '<p class="sc-sync-at">' + esc(t('sync.lastSync')) + ': ' + esc(isNaN(dt.getTime()) ? up : dt.toLocaleString(state.lang === 'en' ? 'en-GB' : 'id-ID', { dateStyle: 'medium', timeStyle: 'short' })) + '</p>';
+  }
+  return html ? '<div class="sc-extras">' + html + '</div>' : '';
+}
 let syncCultureKey = '';
 function renderSyncCulture() {
   const box = $('#cultureSync');
@@ -4875,6 +5005,7 @@ function renderSyncCulture() {
     (c.extract ? '<p class="sc-extract">' + esc(c.extract) + '</p>' : '') +
     (langs ? '<p class="sc-row"><b>' + esc(t('sync.langs')) + ':</b> ' + langs + '</p>' : '') +
     (currencies ? '<p class="sc-row"><b>' + esc(t('sync.currency')) + ':</b> ' + currencies + '</p>' : '') +
+    syncExtrasHtml(syncCultureKey) +
     (gallery ? '<div class="sc-gallery">' + gallery + '</div>' : '') +
     '<div class="sc-foot"><span>' + esc(t('sync.source')) + '</span>' +
     (c.wiki ? '<a class="sc-link" href="' + esc(c.wiki) + '" target="_blank" rel="noopener noreferrer">' + esc(t('sync.read')) + ' →</a>' : '') +
@@ -4927,6 +5058,7 @@ if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
   ensureAdminAccounts();
   const savedUser = currentUser();
   if (savedUser) enterApp(savedUser); else showAuthMode('signin');
+  seedSyncWeather();
   renderWorldClock();
   renderWeather();
   renderFlightCard();
