@@ -6,15 +6,16 @@ permissions:
   contents: write
 jobs:
   boot:
-    if: ${{ !contains(github.event.head_commit.message, 'wide2-big') }}
+    if: ${{ !contains(github.event.head_commit.message, 'wide2-applied') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch main apply workflow
+      - name: Apply wide2 files
         run: |
-          curl -fsSL "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-wide2/.github%2Fworkflows%2Fnav-wide2.yml.gz" | gunzip -c > .github/workflows/nav-wide2.yml
+          python3 apply2.py
           git config user.name "navora-bot"
           git config user.email "bot@example.com"
-          git add .github/workflows/nav-wide2.yml
-          git commit -m "chore: tambah workflow wide2 (wide2-big)"
+          git rm -f apply2.py .github/workflows/nav-boot.yml
+          git add index.html app.js styles.css
+          git commit -m "feat: layout lebar, jam & cuaca lokal, hapus filter kota, simpan destinasi + catatan (wide2-applied)"
           git push
