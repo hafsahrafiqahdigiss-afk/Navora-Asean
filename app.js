@@ -1239,6 +1239,33 @@ const CULTURE_SECTIONS = [
   ['gift', 'gd.adminGift'], ['language', 'gd.adminLang'],
 ];
 
+/* Ikon SVG per negara: main (judul), culture, food, gift. Teks tidak berubah. */
+const ICONS_RAW = {
+thailand:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1E40AF" stroke-width="2"/><path d="M32 13L35 19H29L32 13Z" fill="#F59E0B"/><path d="M22 22C26 20 38 20 42 22L39 27H25L22 22Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/><path d="M18 29C23 27 41 27 46 29L43 35H21L18 29Z" fill="#F59E0B" stroke="#B45309" stroke-width="1.2"/><rect x="20" y="35" width="24" height="7" rx="1.5" fill="#FEF3C7" stroke="#B45309" stroke-width="1.2"/><path d="M13 44H51" stroke="#1E40AF" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M7 16H21L19 22H9L7 16Z" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/><circle cx="14" cy="12" r="4" fill="#F59E0B"/><path d="M14 5V8" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9.5 11 12 10 14 11.5C16 13 18.5 12 19 14" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>',gift:'<rect x="5" y="10" width="18" height="13" rx="2" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#3B82F6"/><path d="M14 8V23" stroke="#1D4ED8" stroke-width="2"/>'},
+indonesia:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M26 20H38L36 25H28L26 20Z" fill="#B45309"/><path d="M21 26H43L41 31H23L21 26Z" fill="#D97706"/><path d="M15 32H49L47 38H17L15 32Z" fill="#92400E"/><path d="M12 44H52" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="11" stroke="#7C3AED" stroke-width="2" fill="#F5F3FF"/><circle cx="14" cy="14" r="4" fill="#A78BFA"/><path d="M14 3V7M14 21V25M3 14H7M21 14H25" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F59E0B"/><path d="M9 10C9 8.5 10.5 7.5 10.5 6M14 10C14 8.5 15.5 7.5 15.5 6M19 10C19 8.5 20.5 7.5 20.5 6" stroke="#DC2626" stroke-width="1.8" stroke-linecap="round"/>',gift:'<rect x="5" y="11" width="18" height="12" rx="2" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#10B981"/><path d="M14 8V23" stroke="#059669" stroke-width="2"/>'},
+vietnam:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M32 16L15 33H49L32 16Z" fill="#FDE68A" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/><path d="M32 16V33" stroke="#D97706" stroke-width="1.5"/><path d="M16 42L24 36L31 42L39 35L48 42" stroke="#0D9488" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 45H50" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4V7" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><rect x="7" y="7" width="14" height="14" rx="5" fill="#FEF3C7" stroke="#DC2626" stroke-width="2"/><path d="M14 7V21M7 14H21" stroke="#F59E0B" stroke-width="1.5"/><path d="M14 21V24" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M8.5 14C9.5 11.5 12 11 14 12.5C16 14 18.5 12.5 19.5 14" stroke="#FEF9C3" stroke-width="2" stroke-linecap="round"/><circle cx="16.5" cy="11" r="1.5" fill="#16A34A"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#78350F"/>'},
+malaysia:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><rect x="21" y="18" width="7" height="28" rx="1" fill="#3B82F6"/><rect x="36" y="18" width="7" height="28" rx="1" fill="#3B82F6"/><path d="M24.5 12L26.5 18H22.5L24.5 12Z" fill="#1D4ED8"/><path d="M39.5 12L41.5 18H37.5L39.5 12Z" fill="#1D4ED8"/><rect x="28" y="29" width="8" height="3" fill="#FACC15"/><path d="M14 46H50" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4C18 8 22 10 24 14C20 15 17 17 14 24C11 17 8 15 4 14C6 10 10 8 14 4Z" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" stroke-linejoin="round"/><circle cx="14" cy="14" r="2.5" fill="#F59E0B"/>',food:'<path d="M5 15H23C23 19.4183 19.4183 23 15 23H13C8.58172 23 5 19.4183 5 15Z" fill="#16A34A"/><path d="M9 15C9 11.5 11.2 9 14 9C16.8 9 19 11.5 19 15H9Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><circle cx="16.5" cy="13" r="2" fill="#DC2626"/>',gift:'<rect x="6" y="10" width="16" height="13" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M10 10V8C10 6.34315 11.3431 5 13 5H15C16.6569 5 18 6.34315 18 8V10" stroke="#D97706" stroke-width="2"/><circle cx="14" cy="16" r="2" fill="#B45309"/>'},
+singapura:{main:'<circle cx="32" cy="32" r="30" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/><rect x="16" y="24" width="6" height="18" rx="1" fill="#FB7185"/><rect x="24" y="18" width="7" height="24" rx="1" fill="#E11D48"/><path d="M34 22C40 22 45 25 48 28H34V22Z" fill="#F43F5E"/><rect x="34" y="28" width="12" height="14" rx="1" fill="#FDA4AF"/><path d="M13 44H51" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>',culture:'<path d="M14 4V7" stroke="#E11D48" stroke-width="2" stroke-linecap="round"/><ellipse cx="14" cy="15" rx="8" ry="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><path d="M14 8V22M8 15H20" stroke="#FB7185" stroke-width="1.5"/><path d="M11 22L10 25M17 22L18 25" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F97316"/><path d="M8 14C8 10.6863 10.6863 8 14 8C17.3137 8 20 10.6863 20 14" stroke="#E11D48" stroke-width="2"/><circle cx="14" cy="11" r="2" fill="#FACC15"/>',gift:'<rect x="6" y="9" width="16" height="14" rx="3" fill="#FFF1F2" stroke="#E11D48" stroke-width="2"/><path d="M9 14H19" stroke="#FB7185" stroke-width="2" stroke-linecap="round"/><circle cx="14" cy="18.5" r="1.5" fill="#E11D48"/>'},
+filipina:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><circle cx="32" cy="27" r="7" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><path d="M32 14V18M32 36V40M19 27H23M41 27H45M23 18L26 21M38 33L41 36M41 18L38 21M26 33L23 36" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/><path d="M14 44C19 41 25 45 32 42C39 39 45 44 50 42" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 8L15.8 12.2L20 14L15.8 15.8L14 20L12.2 15.8L8 14L12.2 12.2L14 8Z" fill="#EF4444"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9.5 11.5 12 10.5 14 12C16 13.5 18.5 12 19 14" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>',gift:'<ellipse cx="14" cy="14.5" rx="7" ry="8.5" fill="#FDE047" stroke="#EAB308" stroke-width="2"/><path d="M14 6C15.5 4 17.5 4 18.5 5.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/>'},
+kamboja:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M32 14L35 23H29L32 14Z" fill="#B45309"/><rect x="27" y="23" width="10" height="19" fill="#D97706"/><path d="M21 20L23.5 26H18.5L21 20Z" fill="#B45309"/><rect x="17" y="26" width="10" height="16" fill="#F59E0B"/><path d="M43 20L45.5 26H40.5L43 20Z" fill="#B45309"/><rect x="37" y="26" width="10" height="16" fill="#F59E0B"/><path d="M13 44H51" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="11" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 7L17 12L14 16L11 12L14 7Z" fill="#F59E0B"/><path d="M8 18C10.5 16 17.5 16 20 18" stroke="#B45309" stroke-width="2" stroke-linecap="round"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M8.5 14C8.5 11.2 11 9 14 9C17 9 19.5 11.2 19.5 14" fill="#FDE68A"/><circle cx="14" cy="11.5" r="1.5" fill="#16A34A"/>',gift:'<rect x="5" y="6" width="18" height="16" rx="2" fill="#FFF1F2" stroke="#DC2626" stroke-width="2"/><path d="M11 6V22M17 6V22M5 11H23M5 17H23" stroke="#FB7185" stroke-width="1.5"/>'},
+laos:{main:'<circle cx="32" cy="32" r="30" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/><path d="M32 13L36 22H28L32 13Z" fill="#F59E0B"/><rect x="25" y="22" width="14" height="5" rx="2" fill="#FBBF24"/><rect x="21" y="27" width="22" height="6" rx="2" fill="#D97706"/><rect x="17" y="33" width="30" height="8" rx="2" fill="#B45309"/><path d="M13 44H51" stroke="#1D4ED8" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="4" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/><path d="M14 8L19 14L14 20L9 14L14 8Z" fill="#F59E0B"/><circle cx="14" cy="14" r="2" fill="#FFFFFF"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FDE68A"/><circle cx="12" cy="12" r="1.5" fill="#16A34A"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#B45309"/>'},
+myanmar:{main:'<circle cx="32" cy="32" r="30" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M32 12L35 20H29L32 12Z" fill="#F59E0B"/><path d="M25 20H39L41 28H23L25 20Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.2"/><path d="M20 28H44L46 37H18L20 28Z" fill="#FBBF24" stroke="#B45309" stroke-width="1.2"/><rect x="16" y="37" width="32" height="5" rx="1" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.2"/><path d="M13 44H51" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>',culture:'<circle cx="14" cy="14" r="10" fill="#FEF9C3" stroke="#EAB308" stroke-width="2"/><path d="M14 8L15.8 12.2L20 14L15.8 15.8L14 20L12.2 15.8L8 14L12.2 12.2L14 8Z" fill="#F59E0B"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#16A34A"/><path d="M9 14C9.8 11.5 12 11 14 12.5C16 14 18.2 12.5 19 14" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="#F59E0B"/>',gift:'<rect x="6" y="8" width="16" height="14" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="2"/><path d="M14 11L17.5 15L14 19L10.5 15L14 11Z" fill="#34D399" stroke="#059669" stroke-width="1.2"/>'},
+brunei:{main:'<circle cx="32" cy="32" r="30" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M32 13V18" stroke="#CA8A04" stroke-width="2" stroke-linecap="round"/><path d="M20 34C20 25 25.4 19 32 19C38.6 19 44 25 44 34H20Z" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/><rect x="17" y="34" width="30" height="9" rx="1.5" fill="#FEF08A" stroke="#CA8A04" stroke-width="1.5"/><path d="M13 45H51" stroke="#CA8A04" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="4" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/><path d="M14 8L18 14L14 20L10 14L14 8Z" fill="#FACC15" stroke="#A16207" stroke-width="1.2"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#F59E0B"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FEF3C7"/><circle cx="15.5" cy="12" r="1.5" fill="#D97706"/>',gift:'<rect x="5" y="10" width="18" height="13" rx="2" fill="#FEFCE8" stroke="#CA8A04" stroke-width="2"/><path d="M4 8H24V11H4V8Z" fill="#FACC15"/><path d="M14 8V23" stroke="#A16207" stroke-width="2"/>'},
+timorleste:{main:'<circle cx="32" cy="32" r="30" fill="#FEF2F2" stroke="#DC2626" stroke-width="2"/><path d="M24 18L25.8 22.2L30.3 22.6L26.9 25.6L27.9 30L24 27.6L20.1 30L21.1 25.6L17.7 22.6L22.2 22.2L24 18Z" fill="#FACC15"/><path d="M14 43L27 31L37 39L45 32L51 43H14Z" fill="#DC2626"/><path d="M14 45H50" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>',culture:'<rect x="5" y="5" width="18" height="18" rx="3" fill="#FFF1F2" stroke="#DC2626" stroke-width="2"/><path d="M5 11H23M5 17H23" stroke="#F59E0B" stroke-width="2"/><path d="M14 7L17 11L14 15L11 11L14 7Z" fill="#DC2626"/>',food:'<path d="M5 14H23C23 18.9706 18.9706 23 14 23C9.02944 23 5 18.9706 5 14Z" fill="#EA580C"/><path d="M9 14C9 11.2 11.2 9 14 9C16.8 9 19 11.2 19 14" fill="#FDE68A"/><circle cx="14" cy="11.5" r="1.5" fill="#DC2626"/>',gift:'<path d="M7 11H21L19.5 22H8.5L7 11Z" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/><path d="M10 11V8C10 6.3 11.8 5 14 5C16.2 5 18 6.3 18 8V11" stroke="#92400E" stroke-width="2"/><circle cx="14" cy="16.5" r="2" fill="#78350F"/>'}
+};
+function cvi(key, kind){
+  const c = ICONS_RAW[key]; if(!c || !c[kind]) return '';
+  const vb = kind === 'main' ? '0 0 64 64' : '0 0 28 28';
+  const cls = kind === 'main' ? 'cvi cvi--main' : 'cvi';
+  return '<svg class="'+cls+'" viewBox="'+vb+'" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">'+c[kind]+'</svg>';
+}
+function cviForSection(key, section){
+  if(section === 'food') return cvi(key, 'food');
+  if(section === 'tradition') return cvi(key, 'culture');
+  if(section === 'gift') return cvi(key, 'gift');
+  return '';
+}
+
 /* Isi tambahan dari admin (foto & audio). Dipakai di Ensiklopedia dan detail negara. */
 function adminEntriesHtml(countryKey) {
   const extra = gEntries.filter(e => e.country_key === countryKey);
@@ -1270,8 +1297,9 @@ function adminEntriesHtml(countryKey) {
         <div><h5>${esc(e.title)}</h5>${body}</div>
       </article>`;
     }).join('');
+    const secIcon = cviForSection(countryKey, section);
     return `<section class="gd-group">
-      <header><h4>${t(labelKey)}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
+      <header>${secIcon ? `<span class="gd-group__ic">${secIcon}</span>` : ''}<h4>${t(labelKey)}</h4>${isLang ? `<span>${langLabel}</span>` : ''}</header>
       ${tip}
       <div class="gd-admin-list">${cards}</div>
     </section>`;
@@ -1334,21 +1362,24 @@ function infoGridHtml(g) {
   return parts.length ? `<div class="info-grid">${parts.join('')}</div>` : '';
 }
 
-function rowCatsHtml(r) {
+function rowCatsHtml(r, key) {
   const defs = [
-    ['gd.food', 'food', r[1]],
-    ['gd.culture', 'culture', r[2]],
-    ['gd.localLang', 'lang', r[3]],
-    ['gd.gift', 'gift', r[4]],
+    ['gd.food', 'food', r[1], 'food'],
+    ['gd.culture', 'culture', r[2], 'culture'],
+    ['gd.localLang', 'lang', r[3], null],
+    ['gd.gift', 'gift', r[4], 'gift'],
   ];
-  return defs.filter(([, , v]) => v && String(v).trim()).map(([lk, cls, v]) => `
+  return defs.filter(([, , v]) => v && String(v).trim()).map(([lk, cls, v, kind]) => {
+    const ic = kind ? cvi(key, kind) : '';
+    return `
     <div class="rg-cat rg-cat--${cls}">
-      <span class="rg-cat__label"><i></i>${t(lk)}</span>
+      <span class="rg-cat__label">${ic ? `<span class="rg-cat__ic">${ic}</span>` : '<i></i>'}${t(lk)}</span>
       <div class="rg-chips">${splitItems(v).map(x => `<span class="rg-chip">${esc(x)}</span>`).join('')}</div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 }
 
-function regionGroupsHtml(g) {
+function regionGroupsHtml(g, key) {
   return g.groups.map(gr => {
     const isRows = Array.isArray(gr.rows) && gr.rows.length;
     const items = isRows ? gr.rows : (gr.facts || []);
@@ -1357,7 +1388,7 @@ function regionGroupsHtml(g) {
     const body = isRows
       ? `<div class="rg-rows">${gr.rows.map(r => `<article class="rg-row" data-rg-item data-rg-search="${esc(r.join(' ').toLowerCase())}">
           <header><span class="rg-row__ic">${iconSvg('pin')}</span><h5>${esc(r[0])}</h5></header>
-          <div class="rg-cats">${rowCatsHtml(r)}</div>
+          <div class="rg-cats">${rowCatsHtml(r, key)}</div>
         </article>`).join('')}</div>`
       : `<div class="rg-facts">${(gr.facts || []).map(([n, f]) => `<article class="rg-fact" data-rg-item data-rg-search="${esc((n + ' ' + f).toLowerCase())}">
           <span class="rg-fact__ic">${iconSvg('pin')}</span>
@@ -1376,7 +1407,7 @@ function regionGroupsHtml(g) {
   }).join('');
 }
 
-function regionsHtml(g) {
+function regionsHtml(g, key) {
   return `<div data-rg-box>
     <div class="rg-tools">
       <div class="rg-tabs" role="tablist">
@@ -1389,7 +1420,7 @@ function regionsHtml(g) {
         <button type="button" class="rg-toggleall" data-rg-toggleall>${t('rg.openAll')}</button>
       </div>
     </div>
-    <div class="rg-list">${regionGroupsHtml(g)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
+    <div class="rg-list">${regionGroupsHtml(g, key)}<p class="rg-empty" hidden>${t('rg.noResult')}</p></div>
   </div>`;
 }
 
@@ -1507,6 +1538,7 @@ function renderGuide() {
   body.innerHTML = `
     <div class="gd-head">
       <span class="flag-xl">${guideFlag(state.guide)}</span>
+      <span class="gd-head__icon">${cvi(state.guide, 'main')}</span>
       <div>
         <h3>${guideName(state.guide)}</h3>
         <p>${country ? country.native : 'República Democrática de Timor-Leste'}</p>
@@ -1517,7 +1549,7 @@ function renderGuide() {
     ${infoGridHtml(g)}
 
     <h3 class="gd-sec-title">${t('gd.regions')}</h3>
-    ${regionsHtml(g)}
+    ${regionsHtml(g, state.guide)}
     ${extraHtml}
     <p class="gd-source">${t('gd.dataNote')}</p>`;
 
@@ -1533,7 +1565,7 @@ function renderDetailGuide(key) {
   f.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('detail.facts')}</span></h3>${factCardsHtml(g)}`;
   f.hidden = !g.fact && !g.cityFact;
   info.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.lang')} &amp; ${t('gd.currency')}</span></h3>${infoGridHtml(g)}`;
-  reg.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.regions')}</span></h3>${regionsHtml(g)}`;
+  reg.innerHTML = `<h3 class="detail-h detail-h--sec"><span>${t('gd.regions')}</span></h3>${regionsHtml(g, key)}`;
   const box = reg.querySelector('[data-rg-box]');
   if (box) bindRegionTools(box);
 }
@@ -1750,6 +1782,8 @@ function fillDetail(key) {
   $('#detailName').textContent = cname(c);
   $('#detailNative').textContent = c.native;
   $('#detailFlag').textContent = c.flag;
+  const dib = $('#detailIconBadge');
+  if (dib) { dib.innerHTML = cvi(key, 'main'); dib.hidden = !cvi(key, 'main'); }
   $('#statCity').textContent = c.city;
   $('#statPop').textContent = formatPop(c);
   $('#statArea').textContent = formatArea(c);

@@ -1076,3 +1076,16 @@ img{display:block}
 .app.dark .mini-btn{background:#22332f;color:#cfe6e0;border-color:rgba(255,255,255,.1)}
 .app.dark .mini-btn--del{color:#f0a08c}
 .app.dark .btn--soft2{background:#1d2c29;color:#8fd3ca;border-color:rgba(255,255,255,.1)}
+
+/* ===== ikon negara (SVG inline, tanpa gambar luar) ===== */
+.cvi{display:block;flex:none}
+.cvi--main{width:clamp(52px,14vw,64px);height:auto}
+.detail-icon-badge{display:inline-flex;flex:none}
+.detail-icon-badge[hidden]{display:none}
+.gd-head__icon{display:inline-flex;flex:none}
+.rg-cat__ic{display:inline-flex;flex:none}
+.rg-cat__ic .cvi{width:24px;height:24px}
+.gd-group__ic{display:inline-flex;flex:none;align-items:center}
+.gd-group__ic .cvi{width:28px;height:28px}
+.gd-group>header:has(.cvi){align-items:center}
+@media (min-width:768px){ .cvi--main{width:64px} .rg-cat__ic .cvi{width:28px;height:28px} }
