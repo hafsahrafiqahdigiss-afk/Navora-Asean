@@ -1361,3 +1361,11 @@ img{display:block}
 .adm-foto-preview .photo-frame--country .photo-frame__img{height:240px;max-height:46vh}
 @media(min-width:640px){.adm-cols{grid-template-columns:1fr 1fr}}
 @media(min-width:760px){.adm-hotel-list{grid-template-columns:1fr 1fr}}
+
+/* asean3 polish: tombol link luar + tabel keberangkatan pas di layar HP */
+.flight-open{flex-direction:column;gap:2px;text-align:center;line-height:1.35;padding:10px 12px}
+.flight-open [data-flights-label]{font-weight:700}
+.exp-panel .flight-card{padding:12px}
+.exp-panel .dep-table{min-width:0;font-size:12px}
+.exp-panel .dep-table th,.exp-panel .dep-table td{padding:9px 7px}
+.exp-panel .dep-table td:nth-child(4){white-space:nowrap}
