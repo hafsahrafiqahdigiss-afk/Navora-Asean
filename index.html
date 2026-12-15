@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=asean1">
+<link rel="stylesheet" href="styles.css?v=asean2">
 </head>
 <body>
 
@@ -201,8 +201,8 @@
           <button type="button" data-exs-chip="kuliner" data-i18n="exs.chipKuliner">Kuliner</button>
           <button type="button" data-exs-chip="bahasa" data-i18n="exs.chipBahasa">Bahasa daerah</button>
           <button type="button" data-exs-chip="oleh-oleh" data-i18n="exs.chipOleh">Oleh-oleh khas</button>
-          <button type="button" data-exs-chip="kuala lumpur">Kuala Lumpur</button>
-          <button type="button" data-exs-chip="bali">Bali</button>
+          <button type="button" data-exs-chip="fakta menarik" data-i18n="exs.chipFakta">Fakta menarik</button>
+          <button type="button" data-exs-chip="mata uang" data-i18n="exs.chipCur">Mata uang</button>
         </div>
         <p class="exs-hint" data-i18n="exs.hint">Satu pencarian untuk semua negara: budaya, wisata, kuliner, bahasa, dan oleh-oleh.</p>
       </div>
@@ -258,6 +258,7 @@
           <input type="search" class="dep-search" data-dep-search placeholder="Cari nomor penerbangan, mis. GA-402" autocomplete="off" aria-label="Cari nomor penerbangan">
         </div>
         <p class="flight-empty" data-dep-updated></p>
+        <p class="flight-empty" data-dep-source></p>
         <div class="dep-table-wrap"><table class="dep-table"><thead><tr><th data-i18n="flights.colTime">Waktu</th><th data-i18n="flights.colFlight">Penerbangan</th><th data-i18n="flights.colDest">Ke</th><th data-i18n="flights.colStatus">Status</th></tr></thead><tbody data-dep-body></tbody></table></div>
         <p class="flight-empty" data-dep-empty hidden></p>
         <form class="flight-admin" data-flights-form hidden>
@@ -293,6 +294,22 @@
           <div class="flight-admin__acts">
             <button class="btn btn--teal" type="submit" data-i18n="hotels.adminSave">Simpan Link Hotel</button>
             <button class="btn btn--soft2" type="button" data-hotels-admin-clear data-i18n="hotels.adminClear">Hapus Link Hotel</button>
+          </div>
+        </form>
+        <div class="hotel-admin-tools" data-hotels-admin-tools hidden>
+          <button class="btn btn--soft2" type="button" data-hotel-add data-i18n="hotels.addBtn">Tambah Hotel</button>
+        </div>
+        <form class="flight-admin" data-hotel-edit-form hidden>
+          <h4 class="flight-admin__title" data-hotel-edit-title>Info Hotel (Admin)</h4>
+          <label class="field"><small data-i18n="hotels.fName">Nama hotel</small><input type="text" data-hotel-f-name maxlength="80" autocomplete="off"></label>
+          <label class="field"><small data-i18n="hotels.fCity">Kota / wilayah</small><input type="text" data-hotel-f-city maxlength="80" autocomplete="off"></label>
+          <label class="field"><small data-i18n="hotels.fCountry">Negara</small><select data-hotel-f-country aria-label="Negara hotel"></select></label>
+          <label class="field"><small data-i18n="hotels.fTier">Kelas hotel</small><select data-hotel-f-tier aria-label="Kelas hotel"></select></label>
+          <label class="field"><small data-i18n="hotels.fDesc">Deskripsi singkat</small><textarea data-hotel-f-desc rows="2" maxlength="300"></textarea></label>
+          <label class="field"><small data-i18n="hotels.fAmen">Fasilitas</small><input type="text" data-hotel-f-amen maxlength="160" autocomplete="off"></label>
+          <div class="flight-admin__acts">
+            <button class="btn btn--teal" type="submit" data-i18n="hotels.saveInfo">Simpan Info Hotel</button>
+            <button class="btn btn--soft2" type="button" data-hotel-edit-cancel data-i18n="hotels.cancel">Batal</button>
           </div>
         </form>
       </div>
@@ -811,7 +828,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="data.js?v=filipina3-vietnam1"></script>
-<script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean1"></script>
-<script src="app.js?v=asean1-jtag1"></script>
+<script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean2"></script>
+<script src="app.js?v=asean2"></script>
 </body>
 </html>

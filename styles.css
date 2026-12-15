@@ -1290,3 +1290,12 @@ img{display:block}
 .app.dark .film-tier--hemat{background:#1d3323;color:#9fd6ae}
 
 .jtrav-tagline{font-size:.82rem;opacity:.75;margin:.4rem 0 .5rem;text-align:center}
+
+/* Hotel admin info tools + departure source note */
+.hotel-admin-tools{margin-top:12px}
+.hotel-admin-tools .btn{width:100%}
+.hotel-admin-acts{display:flex;gap:8px;margin-top:8px}
+.hotel-admin-acts .photo-btn{flex:1}
+.flight-admin__title{font-size:13px;font-weight:700;color:var(--teal-deep);margin:0 0 4px}
+.field textarea{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.field select{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
