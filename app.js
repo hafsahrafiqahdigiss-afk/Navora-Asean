@@ -34,17 +34,6 @@ const I18N = {
     'cp.saved': 'Catatan disimpan', 'cp.deleted': 'Catatan dihapus',
     'cp.itemAdded': 'Item ditambahkan', 'cp.itemDeleted': 'Item dihapus',
     'cp.tripSaved': 'Detail trip disimpan', 'cp.edit': 'Ubah', 'cp.delete': 'Hapus',
-    'set.maps': 'Google Maps API', 'gm.active': 'Aktif', 'gm.off': 'Belum aktif',
-    'gm.title': 'Google Maps API',
-    'gm.desc': 'Tempel kunci API milik Anda. Peta NAVORA memakai Google Maps setelah kunci aktif.',
-    'gm.step1': 'Buka Google Cloud Console, lalu buat project.',
-    'gm.step2': 'Aktifkan “Maps JavaScript API”.',
-    'gm.step3': 'Buat API key di menu Credentials.',
-    'gm.step4': 'Tempel kunci di bawah dan simpan.',
-    'gm.key': 'Kunci API', 'gm.clear': 'Hapus kunci',
-    'gm.note': 'Kunci disimpan hanya di perangkat ini.',
-    'toast.gmSaved': 'Kunci Google Maps disimpan', 'toast.gmCleared': 'Kunci Google Maps dihapus',
-    'toast.gmFail': 'Peta Google gagal dimuat. Peta standar dipakai.',
     'quick.translator': 'Penerjemah Offline', 'quick.translatorSub': 'Indonesia ⇄ Inggris',
     'quick.weather': 'Cuaca', 'quick.weatherSub': 'Bangkok 32°C, Cerah',
     'exp.dest': 'Destinasi Pilihan', 'exp.cities': 'Kota Populer',
@@ -144,17 +133,6 @@ const I18N = {
     'cp.saved': 'Note saved', 'cp.deleted': 'Note deleted',
     'cp.itemAdded': 'Item added', 'cp.itemDeleted': 'Item deleted',
     'cp.tripSaved': 'Trip details saved', 'cp.edit': 'Edit', 'cp.delete': 'Delete',
-    'set.maps': 'Google Maps API', 'gm.active': 'Active', 'gm.off': 'Not active',
-    'gm.title': 'Google Maps API',
-    'gm.desc': 'Paste your own API key. NAVORA uses Google Maps when the key is active.',
-    'gm.step1': 'Open Google Cloud Console and create a project.',
-    'gm.step2': 'Enable “Maps JavaScript API”.',
-    'gm.step3': 'Create an API key under Credentials.',
-    'gm.step4': 'Paste the key below and save.',
-    'gm.key': 'API key', 'gm.clear': 'Remove key',
-    'gm.note': 'The key is saved on this device only.',
-    'toast.gmSaved': 'Google Maps key saved', 'toast.gmCleared': 'Google Maps key removed',
-    'toast.gmFail': 'Google map failed to load. The standard map is used.',
     'quick.translator': 'Offline Translator', 'quick.translatorSub': 'Indonesian ⇄ English',
     'quick.weather': 'Weather', 'quick.weatherSub': 'Bangkok 32°C, Sunny',
     'exp.dest': 'Featured Places', 'exp.cities': 'Popular Cities',
@@ -751,7 +729,6 @@ function applyLang(lang, save = true) {
   renderNotes();
   renderWeather();
   refreshCountry();
-  updateGmValue();
   if (searchInput.value.trim()) renderSuggest(searchInput.value);
 
   if (save) { try { localStorage.setItem('navora:lang', lang); } catch {} }
@@ -801,28 +778,25 @@ $('#themeBtn').addEventListener('click', () => {
    PETA
    ============================================================ */
 let map = null;
-let gmap = null;
 const markers = {};
-const gmarkers = {};
-
-function gmKey() {
-  let stored = '';
-  try { stored = localStorage.getItem('navora:gmkey') || ''; } catch {}
-  return stored || (window.NAVORA_CONFIG && window.NAVORA_CONFIG.googleMapsApiKey) || '';
-}
-
-function updateGmValue() {
-  const el = $('#gmValue');
-  if (el) el.textContent = gmKey() ? t('gm.active') : t('gm.off');
-  const input = $('#gmKeyInput');
-  if (input && document.activeElement !== input) input.value = gmKey();
-}
+const TILES = {
+  std: {
+    url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19,
+  },
+  topo: {
+    url: 'https://tile.opentopomap.org/{z}/{x}/{y}.png',
+    attribution: '&copy; OpenStreetMap contributors, SRTM | &copy; OpenTopoMap (CC-BY-SA)',
+    maxZoom: 17,
+  },
+};
+let tileLayer = null;
 
 function destroyMap() {
   if (map) { map.remove(); map = null; }
-  gmap = null;
+  tileLayer = null;
   Object.keys(markers).forEach(k => delete markers[k]);
-  Object.keys(gmarkers).forEach(k => delete gmarkers[k]);
   const el = $('#map');
   if (el) el.innerHTML = '';
 }
@@ -839,57 +813,6 @@ function flagIcon(key, active) {
 
 function initMap() {
   destroyMap();
-  const key = gmKey();
-  if (key) return loadGoogleMaps(key);
-  buildLeaflet();
-}
-
-function buildGoogle() {
-  const el = $('#map');
-  if (!el || !(window.google && google.maps)) return buildLeaflet();
-  destroyMap();
-  gmap = new google.maps.Map(el, {
-    center: { lat: 6, lng: 108 }, zoom: 4,
-    disableDefaultUI: true, gestureHandling: 'cooperative', clickableIcons: false,
-    keyboardShortcuts: false, mapTypeControl: false,
-  });
-  MAP_POINTS.forEach(p => {
-    const c = COUNTRIES[p.key];
-    const m = new google.maps.Marker({
-      position: { lat: p.lat, lng: p.lng }, map: gmap, title: cname(c),
-      label: { text: c.flag, fontSize: '20px' },
-    });
-    m.addListener('click', () => selectCountry(p.key));
-    gmarkers[p.key] = m;
-  });
-  setTimeout(() => { if (gmap) google.maps.event.trigger(gmap, 'resize'); }, 250);
-}
-
-function loadGoogleMaps(key) {
-  const el = $('#map');
-  if (el) el.innerHTML = '<div class="map-loading">Loading Google Maps…</div>';
-  if (window.google && window.google.maps) return buildGoogle();
-
-  const cb = '__navoraGmReady';
-  let done = false;
-  const fail = () => {
-    if (done) return;
-    done = true;
-    window[cb] = null;
-    if (!gmap) { toast(t('toast.gmFail')); buildLeaflet(); }
-  };
-  window[cb] = () => { done = true; buildGoogle(); };
-
-  const s = document.createElement('script');
-  s.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) + '&loading=async&callback=' + cb;
-  s.async = true;
-  s.onerror = fail;
-  document.head.appendChild(s);
-  setTimeout(fail, 10000);
-}
-
-function buildLeaflet() {
-  destroyMap();
   if (typeof L === 'undefined') {
     $('#map').innerHTML = '<div style="height:100%;display:grid;place-items:center;color:#236e68;font-size:12px;text-align:center;padding:20px;line-height:1.6">Peta tidak dapat dimuat.<br>Periksa koneksi internet.</div>';
     return;
@@ -899,11 +822,10 @@ function buildLeaflet() {
     zoomControl: false, attributionControl: true,
     scrollWheelZoom: false, tap: true,
   });
-  const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; OpenStreetMap contributors',
+  tileLayer = L.tileLayer(TILES.std.url, {
+    maxZoom: TILES.std.maxZoom,
+    attribution: TILES.std.attribution,
   }).addTo(map);
-  tiles.on('tileerror', () => {});
 
   MAP_POINTS.forEach(p => {
     const c = COUNTRIES[p.key];
@@ -935,10 +857,6 @@ function selectCountry(key) {
   $('#mapCard img').src = c.img;
   $('#mapCard img').alt = cname(c);
   clockTick();
-  if (gmap && gmarkers[key]) {
-    const p = MAP_POINTS.find(x => x.key === key);
-    if (p) { gmap.panTo({ lat: p.lat, lng: p.lng }); gmap.setZoom(5); }
-  }
   if (markers[key]) {
     markers[key].openTooltip();
     setTimeout(() => markers[key] && markers[key].closeTooltip(), 2200);
@@ -948,31 +866,20 @@ function selectCountry(key) {
 $('#mapCard').addEventListener('click', () => openDetail(state.map));
 $('#mapCard').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDetail(state.map); } });
 
-$('#zoomIn').addEventListener('click', () => {
-  if (gmap) gmap.setZoom(gmap.getZoom() + 1);
-  else if (map) map.zoomIn();
-});
-$('#zoomOut').addEventListener('click', () => {
-  if (gmap) gmap.setZoom(gmap.getZoom() - 1);
-  else if (map) map.zoomOut();
-});
+$('#zoomIn').addEventListener('click', () => { if (map) map.zoomIn(); });
+$('#zoomOut').addEventListener('click', () => { if (map) map.zoomOut(); });
 $('#locateBtn').addEventListener('click', () => {
   const p = MAP_POINTS.find(x => x.key === state.map) || MAP_POINTS[0];
-  if (gmap) { gmap.panTo({ lat: p.lat, lng: p.lng }); gmap.setZoom(6); }
-  else if (map) map.flyTo([p.lat, p.lng], 5, { duration: .8 });
-  else return;
+  if (!map) return;
+  map.flyTo([p.lat, p.lng], 5, { duration: .8 });
   toast(fill(t('toast.locate'), { x: cname(COUNTRIES[state.map]) }));
 });
 $('#layersBtn').addEventListener('click', () => {
-  if (!map && !gmap) return;
+  if (!map) return;
   state.layerIndex = (state.layerIndex + 1) % 2;
-  if (gmap) {
-    gmap.setMapTypeId(state.layerIndex ? 'terrain' : 'roadmap');
-  } else {
-    $$('.leaflet-tile').forEach(tile => {
-      tile.style.filter = state.layerIndex ? 'saturate(.55) contrast(1.05)' : '';
-    });
-  }
+  const spec = state.layerIndex ? TILES.topo : TILES.std;
+  tileLayer = L.tileLayer(spec.url, { maxZoom: spec.maxZoom, attribution: spec.attribution }).addTo(map);
+  tileLayer.on('load', () => { if (map) map.eachLayer(l => { if (l instanceof L.TileLayer && l !== tileLayer) map.removeLayer(l); }); });
   toast(state.layerIndex ? t('toast.simpleMap') : t('toast.stdMap'));
 });
 
@@ -1641,30 +1548,6 @@ $('#darkRow').addEventListener('click', () => {
   toast(on ? t('toast.darkOn') : t('toast.darkOff'));
 });
 
-/* ---------- Google Maps ---------- */
-$('#mapsBtn').addEventListener('click', () => {
-  updateGmValue();
-  openPanel('gm');
-});
-$('#gmBackdrop').addEventListener('click', () => closePanel('gm'));
-$('#gmSave').addEventListener('click', () => {
-  const val = $('#gmKeyInput').value.trim();
-  if (!val) return toast(t('gm.note'));
-  try { localStorage.setItem('navora:gmkey', val); } catch {}
-  updateGmValue();
-  closePanel('gm');
-  toast(t('toast.gmSaved'));
-  initMap();
-});
-$('#gmClear').addEventListener('click', () => {
-  try { localStorage.removeItem('navora:gmkey'); } catch {}
-  $('#gmKeyInput').value = '';
-  updateGmValue();
-  closePanel('gm');
-  toast(t('toast.gmCleared'));
-  initMap();
-});
-
 $('#langBtn').addEventListener('click', openSheet);
 $('#langBackdrop').addEventListener('click', closeSheet);
 $$('[data-close-sheet]').forEach(b => b.addEventListener('click', closeSheet));
@@ -1790,7 +1673,6 @@ $$('[data-back]').forEach(b => b.addEventListener('click', () => closePush()));
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if ($('#editSheet') && !$('#editSheet').hidden) { editCtx = null; closePanel('edit'); return; }
-  if ($('#gmSheet') && !$('#gmSheet').hidden) { closePanel('gm'); return; }
   if (!$('#langSheet').hidden) { closeSheet(); return; }
   if (!$('#suggest').hidden) { $('#suggest').hidden = true; return; }
   closePush();
@@ -1812,7 +1694,6 @@ document.addEventListener('keydown', e => {
   renderNotes();
   renderWorldClock();
   renderWeather();
-  updateGmValue();
   initMap();
   startFeature();
   clockTick();

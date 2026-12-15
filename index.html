@@ -304,7 +304,6 @@
         <button class="setting" id="langBtn"><svg class="setting__ic setting__ic--teal"><use href="#ic-lang"/></svg><span data-i18n="set.lang">Bahasa</span><em class="setting__value"><span class="flag-sm" id="langFlag">🇮🇩</span> <span id="langValue">Indonesia</span></em><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" id="darkRow"><svg class="setting__ic setting__ic--teal"><use href="#ic-moon"/></svg><span data-i18n="set.appearance">Tampilan</span><em class="setting__value" data-i18n="set.dark">Mode Gelap</em><span class="switch" id="darkSwitch" role="switch" aria-checked="false"><i></i></span></button>
         <button class="setting" data-soon-key="set.notif"><svg class="setting__ic setting__ic--teal"><use href="#ic-bell"/></svg><span data-i18n="set.notif">Notifikasi</span><svg class="chev"><use href="#ic-right"/></svg></button>
-        <button class="setting" id="mapsBtn"><svg class="setting__ic setting__ic--teal"><use href="#ic-pin"/></svg><span data-i18n="set.maps">Google Maps API</span><em class="setting__value" id="gmValue">Belum aktif</em><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.data"><svg class="setting__ic setting__ic--teal"><use href="#ic-download"/></svg><span data-i18n="set.data">Data &amp; Penyimpanan</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.help"><svg class="setting__ic setting__ic--teal"><use href="#ic-help"/></svg><span data-i18n="set.help">Bantuan &amp; Dukungan</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.about"><svg class="setting__ic setting__ic--teal"><use href="#ic-info"/></svg><span data-i18n="set.about">Tentang NAVORA</span><svg class="chev"><use href="#ic-right"/></svg></button>
@@ -507,29 +506,6 @@
       <div class="sheet-actions">
         <button class="btn btn--soft" id="editCancel" data-i18n="common.cancel">Batal</button>
         <button class="btn btn--teal" id="editSave" data-i18n="common.save">Simpan</button>
-      </div>
-    </div>
-
-    <!-- ---------- PANEL GOOGLE MAPS ---------- -->
-    <div class="sheet-backdrop" id="gmBackdrop" hidden></div>
-    <div class="sheet" id="gmSheet" hidden role="dialog" aria-modal="true" aria-labelledby="gmTitle">
-      <div class="sheet__handle"></div>
-      <h3 id="gmTitle" data-i18n="gm.title">Google Maps API</h3>
-      <p class="sheet__sub" data-i18n="gm.desc">Tempel kunci API milik Anda. Peta NAVORA memakai Google Maps setelah kunci aktif.</p>
-      <ol class="gm-steps">
-        <li data-i18n="gm.step1">Buka Google Cloud Console, lalu buat project.</li>
-        <li data-i18n="gm.step2">Aktifkan “Maps JavaScript API”.</li>
-        <li data-i18n="gm.step3">Buat API key di menu Credentials.</li>
-        <li data-i18n="gm.step4">Tempel kunci di bawah dan simpan.</li>
-      </ol>
-      <label class="field">
-        <small data-i18n="gm.key">Kunci API</small>
-        <input id="gmKeyInput" type="password" autocomplete="off" placeholder="AIza...">
-      </label>
-      <p class="gm-note" id="gmNote" data-i18n="gm.note">Kunci disimpan hanya di perangkat ini.</p>
-      <div class="sheet-actions">
-        <button class="btn btn--soft" id="gmClear" data-i18n="gm.clear">Hapus kunci</button>
-        <button class="btn btn--teal" id="gmSave" data-i18n="common.save">Simpan</button>
       </div>
     </div>
   </div>

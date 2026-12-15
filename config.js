@@ -1,18 +1,10 @@
 /* NAVORA — konfigurasi opsional.
  *
- * Peta memakai OpenStreetMap secara bawaan.
- * Untuk memakai Google Maps, isi kunci API di bawah ini,
- * atau tempel kunci lewat menu Profil → Google Maps API.
+ * Peta memakai Leaflet + OpenStreetMap.
+ * Keduanya gratis dan tidak memerlukan kunci API.
+ * Ubin peta diambil dari tile.openstreetmap.org (standar)
+ * dan tile.opentopomap.org (tombol lapisan peta).
  *
- * Cara mendapat kunci:
- * 1. Buka https://console.cloud.google.com/ dan buat project.
- * 2. Aktifkan "Maps JavaScript API".
- * 3. Buat API key di menu Credentials.
- * 4. Batasi kunci ke domain aplikasi Anda.
- *
- * Catatan: Google Maps Platform memerlukan akun Google dan
- * penagihan (ada kuota gratis bulanan).
+ * Tidak ada kunci yang perlu diisi di sini.
  */
-window.NAVORA_CONFIG = {
-  googleMapsApiKey: '',
-};
+window.NAVORA_CONFIG = {};
