@@ -1,0 +1,32 @@
+name: nav-deploy-fitur6
+on:
+  push:
+    paths:
+      - ".github/workflows/nav-deploy-fitur6.yml"
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and apply fitur6 update, then remove this workflow
+        run: |
+          python3 - << 'PY'
+          import gzip, urllib.request, pathlib
+          files = {
+            "app.js": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-fitur6-1797424284/929c4a04/app.js.gz",
+            "index.html": "https://hzuyoaxyyzyawmolookw.supabase.co/storage/v1/object/public/journal/nv-fitur6-1797424284/b2463362/index.html.gz",
+          }
+          for name, url in files.items():
+              data = gzip.decompress(urllib.request.urlopen(url, timeout=60).read())
+              p = pathlib.Path(name)
+              p.write_bytes(data)
+              print(name, len(data))
+          PY
+          rm -f .github/workflows/nav-deploy-fitur6.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app.js index.html .github/workflows/nav-deploy-fitur6.yml
+          git commit -m "feat: tombol Cek Hotel dengan kontak WhatsApp, email, atau situs web pilihan admin"
+          git push
