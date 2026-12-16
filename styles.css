@@ -554,7 +554,7 @@ img{display:block}
 
 /* ---------- tombol kembali ke atas ---------- */
 .to-top{
-  position:absolute;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:25;
+  position:absolute;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:60;
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
   background:var(--teal);color:#fff;box-shadow:0 12px 26px rgba(10,45,42,.28);
   opacity:0;transform:translateY(12px) scale(.92);pointer-events:none;

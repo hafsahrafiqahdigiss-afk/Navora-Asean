@@ -1102,7 +1102,7 @@ function updateToTop() {
   const btn = $('#toTop');
   if (!btn) return;
   const v = activeTabView();
-  btn.classList.toggle('is-on', !!v && v.scrollTop > 240);
+  btn.classList.toggle('is-on', !!v && v.scrollTop > 120);
 }
 
 function openPush(id, after) {
@@ -1863,6 +1863,11 @@ async function loadWisataPlaces() {
   wPlaces = data || [];
   // Gabungkan ke window.WISATA agar tampil di detail, foto admin, dan panel wisata.
   if (!window.WISATA) window.WISATA = {};
+  // Buang data database yang sudah dihapus admin lain.
+  const freshIds = new Set(wPlaces.map(w => String(w.id)));
+  Object.keys(window.WISATA).forEach(k => {
+    window.WISATA[k] = window.WISATA[k].filter(x => !x._db || freshIds.has(String(x.id)));
+  });
   wPlaces.forEach(w => {
     const key = w.country_key;
     if (!window.WISATA[key]) window.WISATA[key] = [];
@@ -4762,40 +4767,146 @@ function hotelLinkConfig() {
 /* Info hotel: hanya admin yang boleh mengubah atau menambah.
    Perubahan admin disimpan di localStorage, data bawaan tidak diubah. */
 const HOTELS_CUSTOM_KEY = 'navora:hotels-custom';
+/* Tiap perubahan hotel disimpan sebagai baris sendiri di Supabase.
+   Dua admin bisa menambah/merubah hotel bersamaan tanpa saling menimpa. */
+const HOTEL_KV_LEGACY = 'hotels-custom';
+const HOTEL_KV_ADD = 'hotel-add:';
+const HOTEL_KV_EDIT = 'hotel-edit:';
+const HOTEL_KV_DEL = 'hotel-del:';
+const HOTEL_PENDING_KEY = 'navora:hotels-pending';
 let hotelEditId = null;
 let _hotelStoreCache = null;
+let _hotelServer = null;
+let _hotelFlushJob = null;
 function hotelStoreCacheInit() { if (_hotelStoreCache === null) _hotelStoreCache = loadJSON(HOTELS_CUSTOM_KEY, null); }
+function normalizeHotelStore(s) {
+  const o = (s && typeof s === 'object') ? s : {};
+  return {
+    edits: (o.edits && typeof o.edits === 'object') ? o.edits : {},
+    added: Array.isArray(o.added) ? o.added : [],
+    removed: Array.isArray(o.removed) ? o.removed : []
+  };
+}
 function hotelStore() {
   hotelStoreCacheInit();
   const s = (_hotelStoreCache && typeof _hotelStoreCache === 'object') ? _hotelStoreCache : (loadJSON(HOTELS_CUSTOM_KEY, null) || {});
-  return {
-    edits: (s.edits && typeof s.edits === 'object') ? s.edits : {},
-    added: Array.isArray(s.added) ? s.added : [],
-    removed: Array.isArray(s.removed) ? s.removed : []
-  };
+  return normalizeHotelStore(s);
+}
+function hotelStoreCopy(st) { return JSON.parse(JSON.stringify(normalizeHotelStore(st))); }
+function hotelFinalize(st) {
+  st.added = st.added.filter(x => x && x.id && st.removed.indexOf(x.id) === -1);
+  Object.keys(st.edits).forEach(id => { if (st.removed.indexOf(id) > -1) delete st.edits[id]; });
+  return st;
+}
+function hotelApplyKv(st, row) {
+  const key = String(row && row.key || '');
+  const v = row && row.value;
+  if (key.indexOf(HOTEL_KV_ADD) === 0) {
+    const id = key.slice(HOTEL_KV_ADD.length);
+    if (!v || !id) return;
+    st.added = st.added.filter(x => x.id !== id);
+    st.added.push(Object.assign({}, v, { id: id }));
+  } else if (key.indexOf(HOTEL_KV_EDIT) === 0) {
+    const id = key.slice(HOTEL_KV_EDIT.length);
+    if (v && id) st.edits[id] = v;
+  } else if (key.indexOf(HOTEL_KV_DEL) === 0) {
+    const id = key.slice(HOTEL_KV_DEL.length);
+    if (id && st.removed.indexOf(id) === -1) st.removed.push(id);
+  }
+}
+/* Gabung data server ke data lokal. Penambahan lokal yang belum terkirim tetap ada. */
+function hotelMerge(base, patch) {
+  const out = hotelStoreCopy(base);
+  Object.keys(patch.edits).forEach(id => { out.edits[id] = patch.edits[id]; });
+  patch.added.forEach(item => {
+    if (out.removed.indexOf(item.id) > -1) return;
+    const i = out.added.findIndex(x => x.id === item.id);
+    if (i >= 0) out.added[i] = item; else out.added.push(item);
+  });
+  patch.removed.forEach(id => { if (out.removed.indexOf(id) === -1) out.removed.push(id); });
+  return hotelFinalize(out);
+}
+function hotelRowsFor(st) {
+  const rows = [];
+  st.added.forEach(h => { if (h && h.id) rows.push({ key: HOTEL_KV_ADD + h.id, value: h }); });
+  Object.keys(st.edits).forEach(id => { rows.push({ key: HOTEL_KV_EDIT + id, value: st.edits[id] }); });
+  st.removed.forEach(id => { rows.push({ key: HOTEL_KV_DEL + id, value: { removed: true } }); });
+  return rows;
+}
+function hotelSig(v) { try { return JSON.stringify(v); } catch (e) { return ''; } }
+function hotelPendingRead() {
+  try { const a = loadJSON(HOTEL_PENDING_KEY, null); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+function hotelPendingWrite(list) {
+  try { if (list.length) saveJSON(HOTEL_PENDING_KEY, list); else localStorage.removeItem(HOTEL_PENDING_KEY); } catch (e) {}
+}
+async function hotelSendOps(ops) {
+  if (!sb || !ops.length) return true;
+  const ups = ops.filter(o => o.op === 'upsert').map(o => ({ key: o.key, value: o.value, updated_at: new Date().toISOString() }));
+  const del = ops.filter(o => o.op === 'delete').map(o => o.key);
+  try {
+    if (ups.length) { const { error } = await sb.from('navora_kv').upsert(ups); if (error) throw new Error(error.message); }
+    if (del.length) { const { error } = await sb.from('navora_kv').delete().in('key', del); if (error) throw new Error(error.message); }
+    return true;
+  } catch (e) {
+    hotelPendingWrite(hotelPendingRead().concat(ops));
+    console.error('Gagal simpan info hotel global:', e && e.message ? e.message : e);
+    if (typeof toast === 'function') toast('Gagal simpan ke server. Perubahan tetap tersimpan di perangkat ini.');
+    return false;
+  }
+}
+function hotelFlushPending() {
+  if (!sb || _hotelFlushJob) return;
+  const pending = hotelPendingRead();
+  if (!pending.length) return;
+  hotelPendingWrite([]);
+  _hotelFlushJob = hotelSendOps(pending).then(ok => { _hotelFlushJob = null; if (ok) hotelFlushPending(); });
+}
+function hotelPush(st) {
+  if (!sb) return;
+  const prev = _hotelServer ? hotelStoreCopy(_hotelServer) : { edits: {}, added: [], removed: [] };
+  const curMap = {};
+  hotelRowsFor(st).forEach(r => { curMap[r.key] = r.value; });
+  const prevMap = {};
+  hotelRowsFor(prev).forEach(r => { prevMap[r.key] = r.value; });
+  const ops = [];
+  Object.keys(curMap).forEach(k => { if (hotelSig(curMap[k]) !== hotelSig(prevMap[k])) ops.push({ op: 'upsert', key: k, value: curMap[k] }); });
+  Object.keys(prevMap).forEach(k => { if (!(k in curMap)) ops.push({ op: 'delete', key: k }); });
+  _hotelServer = hotelStoreCopy(st);
+  if (ops.length) hotelSendOps(ops);
 }
 function saveHotelStore(st) {
-  _hotelStoreCache = st;
-  try { saveJSON(HOTELS_CUSTOM_KEY, st); } catch {}
-  if (sb) {
-    sb.from('navora_kv').upsert({ key: 'hotels-custom', value: st, updated_at: new Date().toISOString() })
-      .then(r => { if (r && r.error) { console.error('Gagal simpan hotel global:', r.error.message); if (typeof toast === 'function') toast('Gagal simpan ke server: ' + r.error.message); } })
-      .catch(e => { console.error('Gagal simpan hotel global:', e); if (typeof toast === 'function') toast('Gagal simpan ke server.'); });
-  } else {
-    console.warn('Supabase belum siap; perubahan hanya lokal.');
-  }
+  const next = hotelFinalize(hotelStoreCopy(st));
+  _hotelStoreCache = next;
+  try { saveJSON(HOTELS_CUSTOM_KEY, next); } catch {}
+  if (sb) hotelPush(next);
+  else console.warn('Supabase belum siap; perubahan hanya lokal.');
 }
 async function loadHotelStore() {
   if (!sb) return;
+  hotelFlushPending();
   try {
-    const { data } = await sb.from('navora_kv').select('value').eq('key', 'hotels-custom').maybeSingle();
-    if (data && data.value && typeof data.value === 'object') {
-      _hotelStoreCache = data.value;
-      try { saveJSON(HOTELS_CUSTOM_KEY, data.value); } catch {}
-      if (typeof renderHotels === 'function') renderHotels();
-      if (typeof admRenderHotelList === 'function') admRenderHotelList();
+    const [kv, legacy] = await Promise.all([
+      sb.from('navora_kv').select('key,value').like('key', 'hotel-%'),
+      sb.from('navora_kv').select('value').eq('key', HOTEL_KV_LEGACY).maybeSingle()
+    ]);
+    const server = { edits: {}, added: [], removed: [] };
+    if (legacy && legacy.data && legacy.data.value && typeof legacy.data.value === 'object') {
+      const old = normalizeHotelStore(legacy.data.value);
+      Object.keys(old.edits).forEach(id => { server.edits[id] = old.edits[id]; });
+      server.added = old.added.slice();
+      server.removed = old.removed.slice();
     }
-  } catch {}
+    if (kv && Array.isArray(kv.data)) kv.data.forEach(row => hotelApplyKv(server, row));
+    hotelFinalize(server);
+    _hotelServer = hotelStoreCopy(server);
+    _hotelStoreCache = hotelMerge(hotelStore(), server);
+    try { saveJSON(HOTELS_CUSTOM_KEY, _hotelStoreCache); } catch {}
+    if (typeof renderHotels === 'function') renderHotels();
+    if (typeof admRenderHotelList === 'function') admRenderHotelList();
+    if (admFoto && admFoto.kind === 'hotel' && typeof admRenderPhotos === 'function') admRenderPhotos();
+    hotelPush(_hotelStoreCache);
+  } catch (e) { console.error('Gagal muat info hotel global:', e); }
 }
 async function loadPhotos() {
   if (!sb) return;
@@ -5200,8 +5311,10 @@ if (_aHotelList) _aHotelList.addEventListener('click', e => {
   if (del) {
     const id = del.dataset.ahDel;
     const st = hotelStore();
-    if (st.added.some(x => x.id === id)) st.added = st.added.filter(x => x.id !== id);
-    else if (!st.removed.includes(id)) st.removed.push(id);
+    st.added = st.added.filter(x => x.id !== id);
+    /* Tandai terhapus (tombstone) agar perangkat admin lain ikut menghapus,
+       bukan menambah ulang dari cache lokal. */
+    if (!st.removed.includes(id)) st.removed.push(id);
     delete st.edits[id];
     saveHotelStore(st);
     if (admHotelEditId === id) { admHotelEditId = null; const f = $('#aHotelForm'); if (f) f.hidden = true; }
@@ -5467,24 +5580,15 @@ const ASEAN_CURRENCIES = [
   { code: 'LAK', id: 'Kip Laos', en: 'Lao Kip', country: 'Laos', countryEn: 'Laos', flag: '🇱🇦', symbol: '₭' },
   { code: 'MMK', id: 'Kyat Myanmar', en: 'Myanmar Kyat', country: 'Myanmar', countryEn: 'Myanmar', flag: '🇲🇲', symbol: 'K' },
 ];
-const EXTRA_CURRENCIES = [
-  { code: 'USD', id: 'Dolar Amerika', en: 'US Dollar', country: 'Amerika Serikat', countryEn: 'United States', flag: '🇺🇸', symbol: '$' },
-  { code: 'EUR', id: 'Euro', en: 'Euro', country: 'Uni Eropa', countryEn: 'European Union', flag: '🇪🇺', symbol: '€' },
-  { code: 'CNY', id: 'Yuan Tiongkok', en: 'Chinese Yuan', country: 'Tiongkok', countryEn: 'China', flag: '🇨🇳', symbol: '¥' },
-  { code: 'JPY', id: 'Yen Jepang', en: 'Japanese Yen', country: 'Jepang', countryEn: 'Japan', flag: '🇯🇵', symbol: '¥' },
-  { code: 'GBP', id: 'Pound Inggris', en: 'British Pound', country: 'Inggris', countryEn: 'United Kingdom', flag: '🇬🇧', symbol: '£' },
-  { code: 'AUD', id: 'Dolar Australia', en: 'Australian Dollar', country: 'Australia', countryEn: 'Australia', flag: '🇦🇺', symbol: 'A$' },
-  { code: 'KRW', id: 'Won Korea', en: 'South Korean Won', country: 'Korea Selatan', countryEn: 'South Korea', flag: '🇰🇷', symbol: '₩' },
-  { code: 'INR', id: 'Rupee India', en: 'Indian Rupee', country: 'India', countryEn: 'India', flag: '🇮🇳', symbol: '₹' },
-];
 const CUR_TTL = 30 * 60 * 1000;
 const CUR_KEY = 'navora:rates:';
-const curState = { from: 'IDR', to: 'USD', amount: 100000, base: 'IDR', q: '', loading: false, error: '', ready: false, rates: {} };
+/* Hanya 10 mata uang negara ASEAN. Mata uang lain tidak dipakai. */
+const curState = { from: 'IDR', to: 'SGD', amount: 100000, base: 'IDR', q: '', loading: false, error: '', ready: false, rates: {} };
 const curPending = {};
 let curBound = false;
 
-const allCurrencies = () => ASEAN_CURRENCIES.concat(EXTRA_CURRENCIES);
-const curByCode = code => allCurrencies().find(c => c.code === code) || null;
+const allCurrencies = () => ASEAN_CURRENCIES;
+const curByCode = code => ASEAN_CURRENCIES.find(c => c.code === code) || null;
 const curName = c => state.lang === 'en' ? c.en : c.id;
 const curCountry = c => state.lang === 'en' ? c.countryEn : c.country;
 function curLoc() { return state.lang === 'en' ? 'en-US' : 'id-ID'; }
@@ -5751,6 +5855,24 @@ if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
   const b = e.target.closest('[data-wx-open]');
   if (b) openWeather(b.dataset.wxOpen);
 });
+
+/* Segarkan data global dari server saat aplikasi kembali aktif di layar.
+   Dengan ini info dari admin lain langsung terlihat tanpa muat ulang halaman. */
+let _globalRefreshAt = 0;
+function refreshGlobalData() {
+  if (!sb || document.hidden) return;
+  const now = Date.now();
+  if (now - _globalRefreshAt < 30000) return;
+  _globalRefreshAt = now;
+  if (typeof hotelFlushPending === 'function') hotelFlushPending();
+  if (typeof loadGuideEntries === 'function') loadGuideEntries();
+  if (typeof loadWisataPlaces === 'function') loadWisataPlaces();
+  if (typeof loadHotelStore === 'function') loadHotelStore();
+  if (typeof admLoadPosts === 'function' && $('#adm') && !$('#adm').hidden) admLoadPosts();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshGlobalData(); });
+window.addEventListener('online', () => { refreshGlobalData(); if (typeof hotelFlushPending === 'function') hotelFlushPending(); });
+window.addEventListener('focus', refreshGlobalData);
 
 /* ============================================================
    INIT
