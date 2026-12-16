@@ -49,7 +49,7 @@ const I18N = {
     'cur.attr': 'Rates By Exchange Rate API', 'cur.emptyInput': 'Masukkan nominal dulu.',
     'cur.one': '1 {a} = {b} {c}', 'cur.inverse': '1 {c} = {b} {a}', 'cur.baseNote': 'Mata uang acuan',
     'flights.panelHint': 'Pilih bandara ASEAN untuk melihat info keberangkatan hari ini di dalam NAVORA. Tidak ada tautan ke situs luar. Data nyata diambil dari API yang sudah ada (AeroDataBox bila kuncinya aktif, atau planedata.io); bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.',
-    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Chat Hotel untuk chat langsung dengan admin hotel di dalam NAVORA. Tidak perlu membuka Traveloka atau situs pesan luar lain.',
+    'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Cek Hotel untuk menghubungi hotel lewat WhatsApp, email, atau situs web resminya.',
     'wx.aseanTitle': 'Cuaca ASEAN Hari Ini', 'wx.aseanSub': 'Data nyata', 'wx.aseanHint': 'Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.',
     'feature.pill': 'Populer minggu ini', 'feature.title': 'Phuket, Thailand',
     'feature.desc': 'Pantai putih, air biru, dan pulau-pulau kecil.',
@@ -159,8 +159,10 @@ const I18N = {
     'hotels.allCountries': 'Semua negara', 'hotels.searchPh': 'Cari hotel atau kota...',
     'hotels.count': 'hotel', 'hotels.noResults': 'Tidak ada hotel yang cocok. Coba kata lain.',
     'hotels.tier.mewah': 'Mewah', 'hotels.tier.sedang': 'Sedang', 'hotels.tier.hemat': 'Hemat',
-    'hotels.amenities': 'Fasilitas', 'hotels.location': 'Lokasi', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Chat hotel belum tersedia. Coba lagi nanti.',
-    'hotels.note': 'Tekan Chat Hotel untuk chat langsung dengan admin hotel/penginapan ini di dalam NAVORA. Tidak membuka Traveloka atau situs luar lain.',
+    'hotels.amenities': 'Fasilitas', 'hotels.location': 'Lokasi', 'hotels.book': 'Cek Hotel', 'hotels.notSet': 'Kontak hotel belum tersedia. Coba lagi nanti.',
+    'hotels.note': 'Tekan Cek Hotel untuk menghubungi hotel/penginapan ini lewat WhatsApp, email, atau situs web resmi yang dipilih admin. Bila kontak belum diatur, chat berlangsung di dalam NAVORA.',
+    'hotels.contact.wa': 'WhatsApp', 'hotels.contact.email': 'Email', 'hotels.contact.web': 'Situs web',
+    'hotels.errContact': 'Kontak belum benar. Periksa nomor WhatsApp, email, atau alamat situs web.',
     'hotels.adminUrl': 'URL link pesan hotel (berlaku untuk semua hotel)', 'hotels.adminLabel': 'Nama singkat (opsional)',
     'hotels.adminSave': 'Simpan Link Hotel', 'hotels.adminClear': 'Hapus Link Hotel', 'hotels.saved': 'Link hotel disimpan', 'hotels.cleared': 'Link hotel dihapus',
     'hotels.addBtn': 'Tambah Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Hapus',
@@ -405,8 +407,10 @@ const I18N = {
     'hotels.allCountries': 'All countries', 'hotels.searchPh': 'Search hotel or city...',
     'hotels.count': 'hotels', 'hotels.noResults': 'No matching hotel. Try other words.',
     'hotels.tier.mewah': 'Luxury', 'hotels.tier.sedang': 'Mid-range', 'hotels.tier.hemat': 'Budget',
-    'hotels.amenities': 'Amenities', 'hotels.location': 'Location', 'hotels.book': 'Chat Hotel', 'hotels.notSet': 'Hotel chat is not available yet. Please try again later.',
-    'hotels.note': 'Tap Chat Hotel to message this hotel admin directly inside NAVORA. Traveloka and other outside sites are not opened.',
+    'hotels.amenities': 'Amenities', 'hotels.location': 'Location', 'hotels.book': 'Check Hotel', 'hotels.notSet': 'Hotel contact is not available yet. Please try again later.',
+    'hotels.note': 'Tap Check Hotel to contact this hotel through WhatsApp, email, or its official website as set by the admin. If no contact is set, chat stays inside NAVORA.',
+    'hotels.contact.wa': 'WhatsApp', 'hotels.contact.email': 'Email', 'hotels.contact.web': 'Website',
+    'hotels.errContact': 'The contact is not valid. Check the WhatsApp number, email, or website address.',
     'hotels.adminUrl': 'Hotel booking link URL (applies to all hotels)', 'hotels.adminLabel': 'Short name (optional)',
     'hotels.adminSave': 'Save Hotel Link', 'hotels.adminClear': 'Clear Hotel Link', 'hotels.saved': 'Hotel link saved', 'hotels.cleared': 'Hotel link cleared',
     'hotels.addBtn': 'Add Hotel (Admin)', 'hotels.editBtn': 'Edit Info', 'hotels.delBtn': 'Delete',
@@ -5076,16 +5080,66 @@ function sendHotelChat() {
     if (hotelChatCurrent && hotelChatCurrent.id === h.id) renderHotelChat();
   }, 1400);
 }
+/* Kontak resmi hotel untuk tombol Cek Hotel: hanya satu jenis per hotel
+   (WhatsApp, email, atau situs web) dan dipilih admin. */
+function hotelContactOf(h) {
+  if (!h) return null;
+  const type = ['wa', 'email', 'web'].includes(h.contactType) ? h.contactType : '';
+  const raw = String(h.contact || '').trim();
+  if (type && raw) return { type, value: raw };
+  const wa = String(h.wa || '').replace(/[^0-9]/g, '');
+  if (wa) return { type: 'wa', value: wa };
+  return null;
+}
+function hotelWaDigits(s) {
+  let d = String(s || '').replace(/[^0-9]/g, '');
+  if (d.indexOf('0') === 0) d = '62' + d.slice(1);
+  return d;
+}
+function hotelWebUrl(s) {
+  let u = String(s || '').trim();
+  if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  return u;
+}
+function hotelContactValid(type, value) {
+  const v = String(value || '').trim();
+  if (!v) return true;
+  if (type === 'wa') { const d = hotelWaDigits(v); return d.length >= 8 && d.length <= 15; }
+  if (type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  if (type === 'web') {
+    const u = hotelWebUrl(v);
+    try { const p = new URL(u); return /^https?:$/.test(p.protocol) && /\.[a-z]{2,}/i.test(p.hostname); } catch (e) { return false; }
+  }
+  return false;
+}
+function openHotelContact(h) {
+  const c = hotelContactOf(h);
+  if (!c) return false;
+  const name = h ? h.name : '';
+  if (c.type === 'wa') {
+    const wa = hotelWaDigits(c.value);
+    const msg = encodeURIComponent('Halo ' + name + ', saya ingin bertanya tentang kamar, harga, dan ketersediaan.');
+    window.open('https://wa.me/' + wa + '?text=' + msg, '_blank', 'noopener');
+    return true;
+  }
+  if (c.type === 'email') {
+    const subject = encodeURIComponent('Tanya kamar dan harga — ' + name);
+    const body = encodeURIComponent('Halo ' + name + ',\n\nsaya ingin bertanya tentang kamar, harga, dan ketersediaan.\n\nTerima kasih.');
+    window.location.href = 'mailto:' + c.value + '?subject=' + subject + '&body=' + body;
+    return true;
+  }
+  if (c.type === 'web') {
+    window.open(hotelWebUrl(c.value), '_blank', 'noopener');
+    return true;
+  }
+  return false;
+}
 document.addEventListener('click', e => {
   const chatBtn = e.target.closest('[data-hotel-chat]');
   if (chatBtn) {
     const h = allHotels().find(x => x.id === chatBtn.dataset.hotelChat);
-    const wa = h && String(h.wa || '').replace(/[^0-9]/g, '');
-    if (wa) {
-      const msg = encodeURIComponent('Halo admin ' + (h ? h.name : '') + ', saya ingin bertanya tentang kamar, harga, dan ketersediaan.');
-      window.open('https://wa.me/' + wa + '?text=' + msg, '_blank');
-      return;
-    }
+    if (openHotelContact(h)) return;
     openHotelChat(chatBtn.dataset.hotelChat);
     return;
   }
@@ -5220,10 +5274,26 @@ function admOpenHotelForm(h) {
   $('#aHotelDesc').value = h ? (h.desc || '') : '';
   const addrInp = $('#aHotelAddr'); if (addrInp) addrInp.value = h ? (hotelAddr(h) || '') : '';
   $('#aHotelAmen').value = h ? (h.amen || '') : '';
-  $('#aHotelWa').value = h ? (h.wa || '') : '';
+  const ctSel = $('#aHotelContactType'), ctInp = $('#aHotelContact');
+  if (ctSel && ctInp) {
+    const c = h ? hotelContactOf(h) : null;
+    ctSel.value = c ? c.type : 'wa';
+    ctInp.value = c ? c.value : '';
+    admHotelContactSync();
+  }
   try { form.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch {}
   const inp = $('#aHotelName'); if (inp) inp.focus();
 }
+function admHotelContactSync() {
+  const ctSel = $('#aHotelContactType'), lbl = $('#aHotelContactLabel'), inp = $('#aHotelContact');
+  if (!ctSel || !lbl || !inp) return;
+  const type = ctSel.value;
+  if (type === 'email') { lbl.textContent = 'Email hotel (contoh: reservasi@hotel.com)'; inp.placeholder = 'reservasi@hotel.com'; inp.maxLength = 120; }
+  else if (type === 'web') { lbl.textContent = 'Situs web resmi hotel (contoh: https://hotel.com)'; inp.placeholder = 'https://hotel.com'; inp.maxLength = 200; }
+  else { lbl.textContent = 'Nomor WhatsApp (angka, contoh 628123456789)'; inp.placeholder = '628...'; inp.maxLength = 24; }
+}
+const _aHotelContactType = $('#aHotelContactType');
+if (_aHotelContactType) _aHotelContactType.addEventListener('change', admHotelContactSync);
 function admRenderFlightLink() {
   const u = $('#aFlightUrl'), l = $('#aFlightLabel');
   if (u) u.value = '';
@@ -5330,6 +5400,12 @@ if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
   if (!isLocalAdmin()) return;
   const name = $('#aHotelName').value.trim();
   if (!name) { toast(t('hotels.errName')); return; }
+  const ctSel = $('#aHotelContactType'), ctInp = $('#aHotelContact');
+  const contactType = ctSel && ['wa', 'email', 'web'].includes(ctSel.value) ? ctSel.value : 'wa';
+  let contact = ctInp ? ctInp.value.trim() : '';
+  if (!hotelContactValid(contactType, contact)) { toast(t('hotels.errContact')); return; }
+  if (contact && contactType === 'wa') contact = hotelWaDigits(contact);
+  if (contact && contactType === 'web') contact = hotelWebUrl(contact);
   const data = {
     name: name,
     city: $('#aHotelCity').value.trim(),
@@ -5338,7 +5414,9 @@ if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
     desc: $('#aHotelDesc').value.trim(),
     addr: $('#aHotelAddr') ? $('#aHotelAddr').value.trim() : '',
     amen: $('#aHotelAmen').value.trim(),
-    wa: $('#aHotelWa').value.trim()
+    contactType: contact ? contactType : '',
+    contact: contact,
+    wa: contact && contactType === 'wa' ? contact : ''
   };
   const st = hotelStore();
   if (admHotelEditId) {

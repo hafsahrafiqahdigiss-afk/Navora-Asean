@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=fitur5">
+<link rel="stylesheet" href="styles.css?v=fitur6">
 </head>
 <body>
 
@@ -309,7 +309,7 @@
 
       <!-- ===== Panel 3: Hotel ===== -->
       <div class="exp-panel" data-epanel="hotel" hidden>
-        <p class="exp-panel__hint" data-i18n="hotels.panelHint">Cari hotel di semua negara dan kota ASEAN, lalu tekan Chat Hotel untuk chat langsung dengan admin hotel di dalam NAVORA.</p>
+        <p class="exp-panel__hint" data-i18n="hotels.panelHint">Cari hotel di semua negara dan kota ASEAN, lalu tekan Cek Hotel untuk menghubungi hotel lewat WhatsApp, email, atau situs web resminya.</p>
         <div class="flight-card" id="hotelCard">
           <div class="flight-card__head">
             <span class="quick__ic"><svg><use href="#ic-pin"/></svg></span>
@@ -326,7 +326,7 @@
           <p class="flight-empty" id="hotelSyncNote" data-i18n="hotels.syncNote">Hotel tambahan diambil dari OpenStreetMap (© kontributor OpenStreetMap, ODbL). Perubahan admin tetap diutamakan.</p>
           <div class="hotel-grid" data-hotel-grid></div>
           <p class="flight-empty" data-hotel-empty hidden></p>
-          <p class="flight-empty" data-i18n="hotels.note">Tekan Chat Hotel untuk chat langsung dengan admin hotel/penginapan ini di dalam NAVORA. Tidak membuka Traveloka atau situs luar lain.</p>
+          <p class="flight-empty" data-i18n="hotels.note">Tekan Cek Hotel untuk menghubungi hotel/penginapan ini lewat WhatsApp, email, atau situs web resmi yang dipilih admin. Bila kontak belum diatur, chat berlangsung di dalam NAVORA.</p>
         </div>
       </div>
 
@@ -868,7 +868,7 @@
         <div class="adm-pane" id="aTabHotel">
           <div class="adm-card">
             <h3>Chat Hotel Masuk</h3>
-            <p class="adm-sub">Tamu tidak lagi membuka Traveloka. Mereka chat langsung dengan admin hotel dari tombol Chat Hotel di kartu hotel. Ketuk "Buka chat" untuk membalas.</p>
+            <p class="adm-sub">Tamu menekan tombol Cek Hotel di kartu hotel. Bila kontak hotel belum diatur, tamu chat langsung dengan admin hotel di sini. Ketuk "Buka chat" untuk membalas.</p>
             <div class="adm-hotel-list" id="aHotelChatList"></div>
           </div>
 
@@ -892,7 +892,11 @@
               <label class="field"><small>Lokasi / alamat lengkap (jalan, kelurahan, kecamatan, kota, kode pos)</small><input type="text" id="aHotelAddr" maxlength="220" autocomplete="off" placeholder="Contoh: Jl. Sudirman No. 1, Menteng, Jakarta Pusat, 10310"></label>
               <label class="field"><small>Deskripsi singkat</small><textarea id="aHotelDesc" rows="2" maxlength="300"></textarea></label>
               <label class="field"><small>Fasilitas</small><input type="text" id="aHotelAmen" maxlength="160" autocomplete="off"></label>
-              <label class="field"><small>WhatsApp admin hotel (angka, contoh 628123456789)</small><input type="text" id="aHotelWa" maxlength="24" autocomplete="off" placeholder="628..."></label>
+              <div class="adm-cols">
+                <div class="field"><small>Tombol Cek Hotel membuka</small><select id="aHotelContactType"><option value="wa">WhatsApp</option><option value="email">Email</option><option value="web">Situs web resmi</option></select></div>
+                <label class="field"><small id="aHotelContactLabel">Nomor WhatsApp (contoh 628123456789)</small><input type="text" id="aHotelContact" maxlength="200" autocomplete="off" placeholder="628..."></label>
+              </div>
+              <p class="adm-sub">Satu hotel hanya punya satu kontak: WhatsApp, email, atau situs web resmi. Kosongkan bila tamu cukup chat di dalam NAVORA.</p>
               <div class="adm-row">
                 <button class="btn btn--teal" type="submit">Simpan Info Hotel</button>
                 <button class="btn btn--soft2" type="button" id="aHotelCancel">Batal</button>
@@ -985,6 +989,6 @@
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean3"></script>
 <script src="sync-data.js?v=sync3"></script>
-<script src="culture-photos.js?v=budaya2"></script><script src="app.js?v=fitur5"></script>
+<script src="culture-photos.js?v=budaya2"></script><script src="app.js?v=fitur6"></script>
 </body>
 </html>
