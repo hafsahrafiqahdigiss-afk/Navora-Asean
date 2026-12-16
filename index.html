@@ -8,9 +8,10 @@
 <title>NAVORA — Travel with Confidence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="styles.css?v=global2">
+<link rel="stylesheet" href="styles.css?v=fitur3">
 </head>
 <body>
 
@@ -33,9 +34,6 @@
     </symbol>
     <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-4 3.9-6 7.5-6s6.7 2 7.5 6"/>
-    </symbol>
-    <symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/>
     </symbol>
     <symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
     <symbol id="ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -136,9 +134,6 @@
           <button class="icon-btn" id="themeBtn" aria-label="Mode gelap" aria-pressed="false">
             <svg><use href="#ic-moon"/></svg>
           </button>
-          <button class="icon-btn" id="bellBtn" aria-label="Notifikasi">
-            <svg><use href="#ic-bell"/></svg><i class="dot"></i>
-          </button>
         </div>
       </header>
 
@@ -195,6 +190,7 @@
         <button type="button" data-etab="pesawat" data-i18n="exp.tabFlights">Pesawat</button>
         <button type="button" data-etab="hotel" data-i18n="exp.tabHotels">Hotel</button>
         <button type="button" data-etab="cuaca" data-i18n="exp.tabWeather">Cuaca</button>
+        <button type="button" data-etab="kurs" data-i18n="exp.tabCurrency">Kurs</button>
       </div>
 
       <!-- ===== Panel 1: Budaya & Wisata ===== -->
@@ -348,6 +344,57 @@
         </div>
         <div class="worldclock" id="worldClock"></div>
       </div>
+
+      <!-- ===== Panel 5: Konversi Mata Uang & Kurs ASEAN ===== -->
+      <div class="exp-panel" data-epanel="kurs" hidden>
+        <p class="exp-panel__hint" data-i18n="cur.hint">Konversi mata uang ASEAN dengan kurs terbaru. Data disimpan sementara 30 menit agar hemat kuota.</p>
+
+        <div class="cur-card">
+          <div class="cur-head">
+            <div><b data-i18n="cur.title">Konversi Mata Uang</b><small id="curUpdated"></small></div>
+            <button type="button" class="text-btn" id="curRefresh" data-i18n="cur.refresh">Refresh Kurs</button>
+          </div>
+
+          <label class="field"><small data-i18n="cur.amount">Nominal</small>
+            <input id="curAmount" type="text" inputmode="decimal" autocomplete="off" value="100.000" aria-label="Nominal">
+          </label>
+
+          <div class="cur-row">
+            <label class="field"><small data-i18n="cur.from">Dari</small><select id="curFrom" aria-label="Mata uang asal"></select></label>
+            <button type="button" class="cur-swap" id="curSwap" aria-label="Tukar mata uang"><svg><use href="#ic-arrows"/></svg></button>
+            <label class="field"><small data-i18n="cur.to">Ke</small><select id="curTo" aria-label="Mata uang tujuan"></select></label>
+          </div>
+
+          <div class="cur-presets" id="curPresets">
+            <button type="button" data-cur-amount="1">1</button>
+            <button type="button" data-cur-amount="10">10</button>
+            <button type="button" data-cur-amount="100">100</button>
+            <button type="button" data-cur-amount="1000">1.000</button>
+            <button type="button" data-cur-amount="10000">10.000</button>
+            <button type="button" data-cur-amount="100000">100.000</button>
+          </div>
+
+          <div class="cur-result">
+            <strong id="curResult">—</strong>
+            <span id="curRate"></span>
+            <small id="curReverse"></small>
+          </div>
+          <p class="cur-status" id="curStatus"></p>
+          <p class="cur-attr" data-i18n="cur.attr">Rates By Exchange Rate API</p>
+        </div>
+
+        <div class="section-head">
+          <h3 data-i18n="cur.board">Pantauan Mata Uang ASEAN</h3>
+          <span class="muted">10</span>
+        </div>
+        <p class="exp-panel__hint" data-i18n="cur.boardSub">Kurs semua mata uang ASEAN terhadap satu mata uang acuan. Ketuk salah satu untuk langsung memakainya di kalkulator.</p>
+        <div class="cur-board-head">
+          <select id="curBoardBase" aria-label="Mata uang acuan"></select>
+          <input id="curBoardSearch" type="search" data-i18n-ph="cur.search" placeholder="Cari negara atau kode..." autocomplete="off">
+        </div>
+        <div class="cur-board" id="curBoard"></div>
+        <p class="cur-empty" id="curBoardEmpty" hidden data-i18n="cur.noResult">Tidak ada mata uang yang cocok.</p>
+      </div>
     </section>
 
     <!-- ---------- JURNAL ---------- -->
@@ -365,7 +412,6 @@
 
       <div class="segmented" id="journalTabs">
         <button class="is-active" data-jtab="anda" data-i18n="jurnal.you">Untuk Anda</button>
-        <button data-jtab="ikuti" data-i18n="jurnal.follow">Mengikuti</button>
         <button data-jtab="baru" data-i18n="jurnal.new">Terbaru</button>
       </div>
 
@@ -442,7 +488,6 @@
         <button class="setting" data-soon-key="set.account"><svg class="setting__ic setting__ic--teal"><use href="#ic-lock"/></svg><span data-i18n="set.account">Akun &amp; Keamanan</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" id="langBtn"><svg class="setting__ic setting__ic--teal"><use href="#ic-lang"/></svg><span data-i18n="set.lang">Bahasa</span><em class="setting__value"><span class="flag-sm" id="langFlag">🇮🇩</span> <span id="langValue">Indonesia</span></em><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" id="darkRow"><svg class="setting__ic setting__ic--teal"><use href="#ic-moon"/></svg><span data-i18n="set.appearance">Tampilan</span><em class="setting__value" data-i18n="set.dark">Mode Gelap</em><span class="switch" id="darkSwitch" role="switch" aria-checked="false"><i></i></span></button>
-        <button class="setting" data-soon-key="set.notif"><svg class="setting__ic setting__ic--teal"><use href="#ic-bell"/></svg><span data-i18n="set.notif">Notifikasi</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.data"><svg class="setting__ic setting__ic--teal"><use href="#ic-download"/></svg><span data-i18n="set.data">Data &amp; Penyimpanan</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.help"><svg class="setting__ic setting__ic--teal"><use href="#ic-help"/></svg><span data-i18n="set.help">Bantuan &amp; Dukungan</span><svg class="chev"><use href="#ic-right"/></svg></button>
         <button class="setting" data-soon-key="set.about"><svg class="setting__ic setting__ic--teal"><use href="#ic-info"/></svg><span data-i18n="set.about">Tentang NAVORA</span><svg class="chev"><use href="#ic-right"/></svg></button>
@@ -496,6 +541,7 @@
           <button data-dtab="culture" data-i18n="detail.culture">Budaya &amp; Kuliner</button>
           <button data-dtab="regions" data-i18n="detail.regions">Jurnal &amp; Budaya</button>
           <button data-dtab="wisata" data-i18n="wz.tab">Tempat Wisata</button>
+          <button data-dtab="trip" data-i18n="detail.tripTab">Rencana Saya</button>
         </div>
 
         <div class="stats" id="detailStats">
@@ -536,26 +582,29 @@
           <img id="detailWeatherImg" src="img/watarun.jpg" alt="">
         </button>
 
-        <div class="detail-actions">
-          <button class="btn btn--soft2" id="detailSaveBtn"><svg><use href="#ic-bookmark"/></svg><span id="detailSaveLabel">Simpan destinasi</span></button>
-          <button class="btn btn--soft2" id="detailNoteBtn"><svg><use href="#ic-pencil"/></svg><span data-i18n="note.open">Catatan destinasi</span></button>
-        </div>
+        <section class="detail-trip" id="detailTrip">
+          <h3 class="detail-h detail-h--sec" data-i18n="detail.tripTab">Rencana Saya</h3>
+          <p class="detail-p detail-p--muted" data-i18n="detail.tripSub">Simpan destinasi, tulis catatan, lalu lanjutkan ke Checkpoint dalam satu tempat.</p>
 
-        <section class="dest-note" id="destNoteBox" hidden>
-          <h3 id="destNoteTitle">Catatan destinasi</h3>
-          <p class="dest-note__sub" data-i18n="note.sub">Tips kunjungan, jam buka, budget, atau catatan pribadi.</p>
-          <div class="dest-note__list" id="destNoteList"></div>
-          <label class="field">
-            <small data-i18n="note.label">Tulis catatan</small>
-            <textarea id="destNoteInput" rows="3" maxlength="600" placeholder="Contoh: datang pagi sebelum ramai, budget makan ±Rp150rb"></textarea>
-          </label>
-          <div class="dest-note__actions">
-            <button class="btn btn--teal dest-note__save" id="destNoteSave"><span data-i18n="note.save">Tambah catatan</span></button>
-            <button class="btn btn--soft2 dest-note__cancel" id="destNoteCancel" hidden><span data-i18n="common.cancel">Batal</span></button>
+          <div class="detail-actions">
+            <button class="btn btn--soft2" id="detailSaveBtn"><svg><use href="#ic-bookmark"/></svg><span id="detailSaveLabel">Simpan destinasi</span></button>
+            <button class="btn btn--teal" id="planTrip" data-i18n="detail.plan">Rencanakan Perjalanan</button>
+          </div>
+
+          <div class="dest-note" id="destNoteBox">
+            <h3 id="destNoteTitle">Catatan destinasi</h3>
+            <p class="dest-note__sub" data-i18n="note.sub">Tips kunjungan, jam buka, budget, atau catatan pribadi.</p>
+            <div class="dest-note__list" id="destNoteList"></div>
+            <label class="field">
+              <small data-i18n="note.label">Tulis catatan</small>
+              <textarea id="destNoteInput" rows="3" maxlength="600" placeholder="Contoh: datang pagi sebelum ramai, budget makan ±Rp150rb"></textarea>
+            </label>
+            <div class="dest-note__actions">
+              <button class="btn btn--teal dest-note__save" id="destNoteSave"><span data-i18n="note.save">Tambah catatan</span></button>
+              <button class="btn btn--soft2 dest-note__cancel" id="destNoteCancel" hidden><span data-i18n="common.cancel">Batal</span></button>
+            </div>
           </div>
         </section>
-
-        <button class="btn btn--teal" id="planTrip" data-i18n="detail.plan">Rencanakan Perjalanan</button>
       </div>
     </section>
 
@@ -936,6 +985,6 @@
 <script src="data.js?v=filipina3-vietnam1"></script>
 <script src="wisata-data.js?v=asean1-vietnam1"></script><script src="asean-data.js?v=asean3"></script>
 <script src="sync-data.js?v=sync3"></script>
-<script src="culture-photos.js?v=budaya1"></script><script src="app.js?v=global2"></script>
+<script src="culture-photos.js?v=budaya2"></script><script src="app.js?v=fitur3"></script>
 </body>
 </html>

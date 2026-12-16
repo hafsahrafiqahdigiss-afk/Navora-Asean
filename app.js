@@ -36,7 +36,18 @@ const I18N = {
     'exs.chipFakta': 'Fakta menarik', 'exs.chipCur': 'Mata uang',
     'chip.all': 'Semua', 'chip.country': 'Negara', 'chip.city': 'Kota', 'chip.dest': 'Destinasi',
     'exp.eyebrow': 'Eksplorasi', 'exp.title': 'Jelajahi ASEAN',
-    'exp.tabCulture': 'Budaya', 'exp.tabFlights': 'Pesawat', 'exp.tabHotels': 'Hotel', 'exp.tabWeather': 'Cuaca',
+    'exp.tabCulture': 'Budaya', 'exp.tabFlights': 'Pesawat', 'exp.tabHotels': 'Hotel', 'exp.tabWeather': 'Cuaca', 'exp.tabCurrency': 'Kurs',
+    'cur.hint': 'Konversi mata uang ASEAN dengan kurs terbaru. Data disimpan sementara 30 menit agar hemat kuota.',
+    'cur.title': 'Konversi Mata Uang', 'cur.amount': 'Nominal', 'cur.from': 'Dari', 'cur.to': 'Ke',
+    'cur.refresh': 'Refresh Kurs', 'cur.updated': 'Diperbarui {t}',
+    'cur.rate': '1 {a} = {b} {c}', 'cur.reverseRate': '1 {a} = {b} {c}',
+    'cur.loading': 'Memuat kurs terbaru…', 'cur.error': 'Kurs gagal dimuat. Periksa koneksi, lalu ketuk Refresh Kurs.',
+    'cur.stale': 'Koneksi bermasalah. Memakai kurs tersimpan terakhir.',
+    'cur.board': 'Pantauan Mata Uang ASEAN',
+    'cur.boardSub': 'Kurs semua mata uang ASEAN terhadap satu mata uang acuan. Ketuk salah satu untuk langsung memakainya di kalkulator.',
+    'cur.search': 'Cari negara atau kode...', 'cur.noResult': 'Tidak ada mata uang yang cocok.',
+    'cur.attr': 'Rates By Exchange Rate API', 'cur.emptyInput': 'Masukkan nominal dulu.',
+    'cur.one': '1 {a} = {b} {c}', 'cur.inverse': '1 {c} = {b} {a}', 'cur.baseNote': 'Mata uang acuan',
     'flights.panelHint': 'Pilih bandara ASEAN untuk melihat info keberangkatan hari ini di dalam NAVORA. Tidak ada tautan ke situs luar. Data nyata diambil dari API yang sudah ada (AeroDataBox bila kuncinya aktif, atau planedata.io); bandara yang belum terpantau memakai jadwal perkiraan berlabel jelas. Diperbarui tiap 60 detik.',
     'hotels.panelHint': 'Cari hotel di semua negara dan kota ASEAN, lalu tekan Chat Hotel untuk chat langsung dengan admin hotel di dalam NAVORA. Tidak perlu membuka Traveloka atau situs pesan luar lain.',
     'wx.aseanTitle': 'Cuaca ASEAN Hari Ini', 'wx.aseanSub': 'Data nyata', 'wx.aseanHint': 'Suhu, peluang hujan, dan waktu lokal tiap negara diambil langsung dari layanan cuaca Open-Meteo. Ketuk negara untuk melihat ramalan per jam dan 7 hari.',
@@ -66,7 +77,7 @@ const I18N = {
     'exp.dest': 'Destinasi Pilihan', 'exp.cities': 'Kota Populer',
     'exp.clear': 'Cuaca cerah', 'exp.countries': 'negara',
     'jurnal.sub': 'Real Stories, Real Destinations.',
-    'jurnal.you': 'Untuk Anda', 'jurnal.follow': 'Mengikuti', 'jurnal.new': 'Terbaru',
+    'jurnal.you': 'Untuk Anda', 'jurnal.new': 'Terbaru',
     'jr.new': 'Unggah', 'jr.title': 'Unggah foto / video', 'jr.file': 'Foto atau video',
     'jr.caption': 'Deskripsi', 'jr.upload': 'Unggah',
     'jr.uploading': 'Mengunggah...', 'jr.posted': 'Postingan diunggah',
@@ -105,7 +116,7 @@ const I18N = {
     'cp.note2tag': 'Pengingat', 'cp.note2title': 'Check-in 2 jam sebelum',
     'cp.note2text': 'Penerbangan CGK → BKK, 12 Mei pukul 08.20.',
     'profil.title': 'Pengaturan', 'set.account': 'Akun & Keamanan', 'set.lang': 'Bahasa',
-    'set.appearance': 'Tampilan', 'set.dark': 'Mode Gelap', 'set.notif': 'Notifikasi',
+    'set.appearance': 'Tampilan', 'set.dark': 'Mode Gelap',
     'set.data': 'Data & Penyimpanan', 'set.help': 'Bantuan & Dukungan', 'set.about': 'Tentang NAVORA',
     'profil.logout': 'Keluar dari Akun', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Pilih bahasa tampilan aplikasi.', 'lang.current': 'Indonesia', 'common.close': 'Tutup',
@@ -114,7 +125,8 @@ const I18N = {
     'stat.capital': 'Ibu Kota', 'stat.pop': 'Populasi', 'stat.area': 'Luas Wilayah',
     'detail.about': 'Tentang', 'detail.more': 'Selengkapnya <span>→</span>',
     'detail.weatherNow': 'Cuaca Saat Ini', 'w.humidity': 'Kelembapan', 'w.localtime': 'Waktu lokal',
-    'detail.plan': 'Rencanakan Perjalanan',
+    'detail.plan': 'Rencanakan Perjalanan', 'detail.tripTab': 'Rencana Saya',
+    'detail.tripSub': 'Simpan destinasi, tulis catatan, lalu lanjutkan ke Checkpoint dalam satu tempat.',
     'wz.tab': 'Tempat Wisata', 'wz.title': 'Tempat Wisata', 'wz.fact': 'Fakta Wisata',
     'wz.save': 'Simpan tempat', 'wz.unsave': 'Hapus simpanan', 'wz.savedToast': 'Tempat disimpan', 'wz.unsavedToast': 'Tempat dihapus dari simpanan',
     'wz.locBtn': 'Lihat lokasi', 'wz.locTitle': 'Lokasi Rinci', 'wz.locCountry': 'Negara', 'wz.locArea': 'Kota / Wilayah', 'wz.locDesc': 'Keterangan lokasi',
@@ -207,7 +219,6 @@ const I18N = {
     'tr.voiceMissing': 'Suara bahasa ini belum ada di perangkat. Coba buka dengan Chrome atau Edge.',
     'tr.offline': 'Jalan tanpa internet.',
     'clock.local': 'Lokal', 'clock.now': 'Kini',
-    'toast.noNotif': 'Tidak ada notifikasi baru',
     'toast.locate': 'Peta diarahkan ke {x}',
     'toast.allDest': 'Semua destinasi ASEAN',
     'toast.showing': 'Menampilkan {x}',
@@ -271,7 +282,18 @@ const I18N = {
     'exs.chipFakta': 'Fun facts', 'exs.chipCur': 'Currency',
     'chip.all': 'All', 'chip.country': 'Countries', 'chip.city': 'Cities', 'chip.dest': 'Places',
     'exp.eyebrow': 'Explore', 'exp.title': 'Explore ASEAN',
-    'exp.tabCulture': 'Culture', 'exp.tabFlights': 'Flights', 'exp.tabHotels': 'Hotels', 'exp.tabWeather': 'Weather',
+    'exp.tabCulture': 'Culture', 'exp.tabFlights': 'Flights', 'exp.tabHotels': 'Hotels', 'exp.tabWeather': 'Weather', 'exp.tabCurrency': 'Rates',
+    'cur.hint': 'Convert ASEAN currencies with the latest rates. Data is cached for 30 minutes to save requests.',
+    'cur.title': 'Currency Converter', 'cur.amount': 'Amount', 'cur.from': 'From', 'cur.to': 'To',
+    'cur.refresh': 'Refresh Rates', 'cur.updated': 'Updated {t}',
+    'cur.rate': '1 {a} = {b} {c}', 'cur.reverseRate': '1 {a} = {b} {c}',
+    'cur.loading': 'Loading the latest rates…', 'cur.error': 'Rates failed to load. Check your connection, then tap Refresh Rates.',
+    'cur.stale': 'Connection problem. Using the last saved rates.',
+    'cur.board': 'ASEAN Exchange Board',
+    'cur.boardSub': 'All ASEAN currencies against one reference currency. Tap one to use it in the converter.',
+    'cur.search': 'Search country or code...', 'cur.noResult': 'No matching currency.',
+    'cur.attr': 'Rates By Exchange Rate API', 'cur.emptyInput': 'Enter an amount first.',
+    'cur.one': '1 {a} = {b} {c}', 'cur.inverse': '1 {c} = {b} {a}', 'cur.baseNote': 'Reference currency',
     'flights.panelHint': "Pick an ASEAN airport to see today's departures. Real data updates by itself every day and every 60 seconds; airports not yet tracked use a clearly labelled estimated schedule.",
     'hotels.panelHint': 'Find hotels across every ASEAN country and city, then tap Book Hotel. Hotel info and booking link are managed by the admin.',
     'wx.aseanTitle': 'ASEAN Weather Today', 'wx.aseanSub': 'Live data', 'wx.aseanHint': 'Temperature, rain chance and local time for each country come straight from Open-Meteo. Tap a country to see the hourly and 7-day forecast.',
@@ -301,7 +323,7 @@ const I18N = {
     'exp.dest': 'Featured Places', 'exp.cities': 'Popular Cities',
     'exp.clear': 'Clear weather', 'exp.countries': 'countries',
     'jurnal.sub': 'Real Stories, Real Destinations.',
-    'jurnal.you': 'For You', 'jurnal.follow': 'Following', 'jurnal.new': 'Latest',
+    'jurnal.you': 'For You', 'jurnal.new': 'Latest',
     'jr.new': 'Upload', 'jr.title': 'Upload photo / video', 'jr.file': 'Photo or video',
     'jr.caption': 'Description', 'jr.upload': 'Upload',
     'jr.uploading': 'Uploading...', 'jr.posted': 'Post uploaded',
@@ -340,7 +362,7 @@ const I18N = {
     'cp.note2tag': 'Reminder', 'cp.note2title': 'Check in 2 hours early',
     'cp.note2text': 'Flight CGK → BKK, 12 May at 08.20.',
     'profil.title': 'Settings', 'set.account': 'Account & Security', 'set.lang': 'Language',
-    'set.appearance': 'Appearance', 'set.dark': 'Dark mode', 'set.notif': 'Notifications',
+    'set.appearance': 'Appearance', 'set.dark': 'Dark mode',
     'set.data': 'Data & Storage', 'set.help': 'Help & Support', 'set.about': 'About NAVORA',
     'profil.logout': 'Sign out', 'profil.version': 'NAVORA v1.0 — Travel with Confidence',
     'lang.desc': 'Choose the app display language.', 'lang.current': 'English', 'common.close': 'Close',
@@ -349,7 +371,8 @@ const I18N = {
     'stat.capital': 'Capital', 'stat.pop': 'Population', 'stat.area': 'Area',
     'detail.about': 'About', 'detail.more': 'Read more <span>→</span>',
     'detail.weatherNow': 'Current Weather', 'w.humidity': 'Humidity', 'w.localtime': 'Local time',
-    'detail.plan': 'Plan a Trip',
+    'detail.plan': 'Plan a Trip', 'detail.tripTab': 'My Plan',
+    'detail.tripSub': 'Save the destination, write notes, and continue to Checkpoint in one place.',
     'wz.tab': 'Tourist Attractions', 'wz.title': 'Tourist Attractions', 'wz.fact': 'Attraction Fact',
     'wz.save': 'Save place', 'wz.unsave': 'Remove save', 'wz.savedToast': 'Place saved', 'wz.unsavedToast': 'Place removed from saved',
     'wz.locBtn': 'View location', 'wz.locTitle': 'Detailed Location', 'wz.locCountry': 'Country', 'wz.locArea': 'City / Area', 'wz.locDesc': 'Location details',
@@ -442,7 +465,6 @@ const I18N = {
     'tr.voiceMissing': 'This language voice is not on this device yet. Try Chrome or Edge.',
     'tr.offline': 'Works without internet.',
     'clock.local': 'Local', 'clock.now': 'Now',
-    'toast.noNotif': 'No new notifications',
     'toast.locate': 'Map moved to {x}',
     'toast.allDest': 'All ASEAN destinations',
     'toast.showing': 'Showing {x}',
@@ -1134,6 +1156,7 @@ function applyLang(lang, save = true) {
   $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
   $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  if (curState.ready) { buildCurSelects(); renderCurrencyValues(); renderCurBoard(); }
 
   $('#langValue').textContent = t('lang.current');
   $('#langFlag').textContent = lang === 'id' ? '🇮🇩' : '🇬🇧';
@@ -1325,7 +1348,6 @@ if (toTopBtn) toTopBtn.addEventListener('click', () => {
   const v = activeTabView();
   if (v) v.scrollTo({ top: 0, behavior: 'smooth' });
 });
-$('#bellBtn').addEventListener('click', () => toast(t('toast.noNotif')));
 $('#themeBtn').addEventListener('click', () => {
   const on = !state.dark;
   applyDark(on);
@@ -2473,7 +2495,6 @@ function openDetail(key) {
   state.detail = key;
   editingNoteId = null;
   const dnInput = $('#destNoteInput'); if (dnInput) dnInput.value = '';
-  const dnBox = $('#destNoteBox'); if (dnBox) dnBox.hidden = true;
   fillDetail(key);
   syncSaveButtons();
   $$('#detailTabs button').forEach((b, i) => b.classList.toggle('is-active', i === 0));
@@ -2499,7 +2520,8 @@ $$('#detailTabs button').forEach(b => b.addEventListener('click', () => {
   const df = $('#detailFacts');
   const dr = $('#detailRegions');
   const dwa = $('#detailWisata');
-  const target = b.dataset.dtab === 'wisata' ? (dwa && dwa.innerHTML ? dwa : $('#aboutText'))
+  const target = b.dataset.dtab === 'trip' ? $('#detailTrip')
+    : b.dataset.dtab === 'wisata' ? (dwa && dwa.innerHTML ? dwa : $('#aboutText'))
     : b.dataset.dtab === 'facts' ? (df && !df.hidden ? df : $('#detailStats'))
     : b.dataset.dtab === 'culture' ? (dc && !dc.hidden ? dc : (dr && dr.innerHTML ? dr : $('#aboutText')))
     : b.dataset.dtab === 'regions' ? (dr && dr.innerHTML ? dr : $('#aboutText')) : null;
@@ -3116,7 +3138,6 @@ async function openComments(id) {
 /* ---------- jurnal contoh (sebelum penyimpanan online tersambung) ---------- */
 function renderDemoJournal() {
   let list = POSTS.map((p, i) => ({ p, i }));
-  if (state.journalTab === 'ikuti') list = list.filter(x => x.p.follows);
   if (state.journalTab === 'baru') list.sort((a, b) => a.p.order - b.p.order);
 
   $('#journalFeed').innerHTML = list.length ? list.map(({ p, i }) => `
@@ -5367,6 +5388,22 @@ function syncExtrasHtml(key) {
   return html ? '<div class="sc-extras">' + html + '</div>' : '';
 }
 let syncCultureKey = '';
+/* Ambil versi thumbnail Wikimedia agar gambar budaya tidak berat/ngelag.
+   Sejak 2026 thumbnail dilayani dari thumb.wikimedia.org dengan ukuran baku. */
+const WIKI_BUCKETS = [40, 60, 120, 250, 330, 500, 960, 1280, 1920, 2560];
+function wikiThumb(url, width) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (url.indexOf('/wikipedia/commons/thumb/') !== -1) return url;
+  const m = url.match(/^(https?:\/\/upload\.wikimedia\.org\/wikipedia\/commons\/)([0-9a-f])\/([0-9a-f]{2})\/([^?#]+)$/i);
+  if (!m) return url;
+  if (/\.svg$/i.test(m[4])) return url;
+  const want = width || 640;
+  let pick = WIKI_BUCKETS[WIKI_BUCKETS.length - 1];
+  for (let i = 0; i < WIKI_BUCKETS.length; i++) {
+    if (WIKI_BUCKETS[i] >= want) { pick = WIKI_BUCKETS[i]; break; }
+  }
+  return 'https://thumb.wikimedia.org/wikipedia/commons/thumb/' + m[2] + '/' + m[3] + '/' + m[4] + '/' + pick + 'px-' + m[4];
+}
 function renderSyncCulture() {
   const box = $('#cultureSync');
   if (!box) return;
@@ -5388,13 +5425,13 @@ function renderSyncCulture() {
   const curated = (window.NAVORA_CULTURE_PHOTOS && window.NAVORA_CULTURE_PHOTOS[syncCultureKey]) || null;
   const img = (curated && curated.hero) || c.image || ((c.gallery || [])[0] || {}).url || co.img;
   const gallerySrc = (curated && curated.gallery && curated.gallery.length) ? curated.gallery : (c.gallery || []);
-  const gallery = gallerySrc.filter(g => g.url && g.url !== img).slice(0, 8).map(g =>
-    '<a class="sc-shot" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="' + esc(g.url) + '" alt="' + esc(g.title || cname(co)) + '"></a>').join('');
+  const gallery = gallerySrc.filter(g => g.url && g.url !== img).slice(0, 6).map(g =>
+    '<a class="sc-shot" href="' + esc(g.url) + '" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" width="220" height="220" data-fallback="' + esc(g.url) + '" onerror="this.onerror=null;this.src=this.dataset.fallback" src="' + esc(wikiThumb(g.url, 330)) + '" alt="' + esc(g.title || cname(co)) + '"></a>').join('');
   const langs = (c.langs || []).map(x => '<span class="sc-tag">' + esc(x) + '</span>').join('');
   const currencies = (c.currencies || []).map(x => '<span class="sc-tag sc-tag--soft">' + esc(x) + '</span>').join('');
   box.innerHTML = '<div class="sc-chips">' + chips + '</div>' +
     '<article class="sc-card">' +
-    '<div class="sc-card__img"><img loading="lazy" src="' + esc(img) + '" alt="' + esc(c.title || cname(co)) + '"></div>' +
+    '<div class="sc-card__img"><img loading="lazy" decoding="async" width="640" height="360" data-fallback="' + esc(img) + '" onerror="this.onerror=null;this.src=this.dataset.fallback" src="' + esc(wikiThumb(img, 960)) + '" alt="' + esc(c.title || cname(co)) + '"></div>' +
     '<div class="sc-card__body">' +
     '<p class="sc-kicker">' + co.flag + ' ' + esc(cname(co)) + '</p>' +
     '<h4>' + esc(c.title || cname(co)) + '</h4>' +
@@ -5415,6 +5452,284 @@ if (_cultureSync) _cultureSync.addEventListener('click', e => {
   renderSyncCulture();
 });
 
+/* ============================================================
+   KURS / KONVERSI MATA UANG ASEAN
+   ============================================================ */
+const ASEAN_CURRENCIES = [
+  { code: 'IDR', id: 'Rupiah Indonesia', en: 'Indonesian Rupiah', country: 'Indonesia', countryEn: 'Indonesia', flag: '🇮🇩', symbol: 'Rp' },
+  { code: 'MYR', id: 'Ringgit Malaysia', en: 'Malaysian Ringgit', country: 'Malaysia', countryEn: 'Malaysia', flag: '🇲🇾', symbol: 'RM' },
+  { code: 'SGD', id: 'Dolar Singapura', en: 'Singapore Dollar', country: 'Singapura', countryEn: 'Singapore', flag: '🇸🇬', symbol: 'S$' },
+  { code: 'THB', id: 'Baht Thailand', en: 'Thai Baht', country: 'Thailand', countryEn: 'Thailand', flag: '🇹🇭', symbol: '฿' },
+  { code: 'PHP', id: 'Peso Filipina', en: 'Philippine Peso', country: 'Filipina', countryEn: 'Philippines', flag: '🇵🇭', symbol: '₱' },
+  { code: 'VND', id: 'Dong Vietnam', en: 'Vietnamese Dong', country: 'Vietnam', countryEn: 'Vietnam', flag: '🇻🇳', symbol: '₫' },
+  { code: 'BND', id: 'Dolar Brunei', en: 'Brunei Dollar', country: 'Brunei', countryEn: 'Brunei', flag: '🇧🇳', symbol: 'B$' },
+  { code: 'KHR', id: 'Riel Kamboja', en: 'Cambodian Riel', country: 'Kamboja', countryEn: 'Cambodia', flag: '🇰🇭', symbol: '៛' },
+  { code: 'LAK', id: 'Kip Laos', en: 'Lao Kip', country: 'Laos', countryEn: 'Laos', flag: '🇱🇦', symbol: '₭' },
+  { code: 'MMK', id: 'Kyat Myanmar', en: 'Myanmar Kyat', country: 'Myanmar', countryEn: 'Myanmar', flag: '🇲🇲', symbol: 'K' },
+];
+const EXTRA_CURRENCIES = [
+  { code: 'USD', id: 'Dolar Amerika', en: 'US Dollar', country: 'Amerika Serikat', countryEn: 'United States', flag: '🇺🇸', symbol: '$' },
+  { code: 'EUR', id: 'Euro', en: 'Euro', country: 'Uni Eropa', countryEn: 'European Union', flag: '🇪🇺', symbol: '€' },
+  { code: 'CNY', id: 'Yuan Tiongkok', en: 'Chinese Yuan', country: 'Tiongkok', countryEn: 'China', flag: '🇨🇳', symbol: '¥' },
+  { code: 'JPY', id: 'Yen Jepang', en: 'Japanese Yen', country: 'Jepang', countryEn: 'Japan', flag: '🇯🇵', symbol: '¥' },
+  { code: 'GBP', id: 'Pound Inggris', en: 'British Pound', country: 'Inggris', countryEn: 'United Kingdom', flag: '🇬🇧', symbol: '£' },
+  { code: 'AUD', id: 'Dolar Australia', en: 'Australian Dollar', country: 'Australia', countryEn: 'Australia', flag: '🇦🇺', symbol: 'A$' },
+  { code: 'KRW', id: 'Won Korea', en: 'South Korean Won', country: 'Korea Selatan', countryEn: 'South Korea', flag: '🇰🇷', symbol: '₩' },
+  { code: 'INR', id: 'Rupee India', en: 'Indian Rupee', country: 'India', countryEn: 'India', flag: '🇮🇳', symbol: '₹' },
+];
+const CUR_TTL = 30 * 60 * 1000;
+const CUR_KEY = 'navora:rates:';
+const curState = { from: 'IDR', to: 'USD', amount: 100000, base: 'IDR', q: '', loading: false, error: '', ready: false, rates: {} };
+const curPending = {};
+let curBound = false;
+
+const allCurrencies = () => ASEAN_CURRENCIES.concat(EXTRA_CURRENCIES);
+const curByCode = code => allCurrencies().find(c => c.code === code) || null;
+const curName = c => state.lang === 'en' ? c.en : c.id;
+const curCountry = c => state.lang === 'en' ? c.countryEn : c.country;
+function curLoc() { return state.lang === 'en' ? 'en-US' : 'id-ID'; }
+
+function fmtCur(n) {
+  if (!Number.isFinite(n)) return '—';
+  const abs = Math.abs(n);
+  if (abs > 0 && abs < 0.001) return new Intl.NumberFormat(curLoc(), { maximumSignificantDigits: 3 }).format(n);
+  if (abs < 1) return new Intl.NumberFormat(curLoc(), { maximumFractionDigits: 6 }).format(n);
+  if (abs >= 1000000) return new Intl.NumberFormat(curLoc(), { maximumFractionDigits: 0 }).format(n);
+  return new Intl.NumberFormat(curLoc(), { maximumFractionDigits: 2 }).format(n);
+}
+
+function parseCurAmount(v) {
+  let s = String(v == null ? '' : v).replace(/[^\d.,-]/g, '');
+  if (!s) return 0;
+  if (s.indexOf(',') > -1) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, '');
+  else if (/^\d+\.\d{3}$/.test(s)) s = s.replace('.', '');
+  const n = parseFloat(s);
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+function normRates(obj, base) {
+  const out = {};
+  if (!obj || typeof obj !== 'object') return out;
+  Object.keys(obj).forEach(k => {
+    const v = obj[k];
+    if (typeof v === 'number' && Number.isFinite(v) && v > 0) out[String(k).toUpperCase()] = v;
+  });
+  out[base] = 1;
+  return out;
+}
+
+function curFetch(url, ms) {
+  return new Promise((resolve, reject) => {
+    const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = setTimeout(() => { if (ctrl) ctrl.abort(); reject(new Error('timeout')); }, ms || 9000);
+    const opts = { cache: 'no-store' };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(url, opts).then(r => {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(j => { clearTimeout(timer); resolve(j); }).catch(e => { clearTimeout(timer); reject(e); });
+  });
+}
+
+function loadRates(base, force) {
+  const now = Date.now();
+  const mem = curState.rates[base];
+  if (!force && mem && now - mem.ts < CUR_TTL) {
+    if (curState.ready) { renderCurrencyValues(); renderCurBoard(); }
+    return Promise.resolve(mem);
+  }
+  let disk = null;
+  try {
+    const raw = localStorage.getItem(CUR_KEY + base);
+    if (raw) { const p = JSON.parse(raw); if (p && p.rates) disk = p; }
+  } catch (e) {}
+  if (!force && disk && now - disk.ts < CUR_TTL) {
+    curState.rates[base] = disk;
+    if (curState.ready) { renderCurrencyValues(); renderCurBoard(); }
+    return Promise.resolve(disk);
+  }
+  if (curPending[base]) return curPending[base];
+
+  curState.loading = true;
+  curState.error = '';
+  if (curState.ready) { renderCurrencyValues(); renderCurBoard(); }
+
+  const job = (async () => {
+    let out = null;
+    try {
+      const j = await curFetch('https://open.er-api.com/v6/latest/' + base);
+      if (j && j.result === 'success' && j.rates) out = { rates: normRates(j.rates, base), ts: Date.now(), source: 'Exchange Rate API' };
+    } catch (e) {}
+    if (!out) {
+      try {
+        const j2 = await curFetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/' + base.toLowerCase() + '.json');
+        const m = j2 && j2[base.toLowerCase()];
+        if (m && typeof m === 'object') out = { rates: normRates(m, base), ts: Date.now(), source: 'Currency API' };
+      } catch (e) {}
+    }
+    if (out) {
+      curState.rates[base] = out;
+      try { localStorage.setItem(CUR_KEY + base, JSON.stringify(out)); } catch (e) {}
+    } else {
+      const fallback = disk || mem;
+      if (fallback) { curState.rates[base] = fallback; curState.error = t('cur.stale'); }
+      else curState.error = t('cur.error');
+    }
+    delete curPending[base];
+    curState.loading = false;
+    if (curState.ready) { renderCurrencyValues(); renderCurBoard(); }
+    return curState.rates[base] || null;
+  })();
+  curPending[base] = job;
+  return job;
+}
+
+function curRateTo(from, to) {
+  if (from === to) return 1;
+  const pack = curState.rates[from];
+  const r = pack && pack.rates ? pack.rates[to] : 0;
+  return Number.isFinite(r) && r > 0 ? r : 0;
+}
+
+function buildCurSelects() {
+  const opts = allCurrencies().map(c => `<option value="${c.code}">${c.flag} ${c.code} — ${esc(curName(c))}</option>`).join('');
+  const boardOpts = ASEAN_CURRENCIES.map(c => `<option value="${c.code}">${c.flag} ${c.code} — ${esc(curName(c))}</option>`).join('');
+  const from = $('#curFrom'), to = $('#curTo'), bb = $('#curBoardBase');
+  if (from) { from.innerHTML = opts; from.value = curState.from; }
+  if (to) { to.innerHTML = opts; to.value = curState.to; }
+  if (bb) { bb.innerHTML = boardOpts; bb.value = curState.base; }
+}
+
+function curUpdatedText() {
+  const pack = curState.rates[curState.from];
+  if (!pack || !pack.ts) return '';
+  const d = new Date(pack.ts);
+  return fill(t('cur.updated'), { t: d.toLocaleTimeString(state.lang === 'en' ? 'en-GB' : 'id-ID', { hour: '2-digit', minute: '2-digit' }) });
+}
+
+function renderCurrencyValues() {
+  const result = $('#curResult'), rateEl = $('#curRate'), revEl = $('#curReverse'), st = $('#curStatus'), up = $('#curUpdated');
+  if (!result) return;
+  const input = $('#curAmount');
+  const amount = parseCurAmount(input ? input.value : curState.amount);
+  curState.amount = amount;
+  const rate = curRateTo(curState.from, curState.to);
+  const toC = curByCode(curState.to);
+  result.textContent = (rate > 0 && amount > 0) ? fmtCur(amount * rate) + ' ' + (toC ? toC.code : '') : '—';
+  if (rateEl) rateEl.textContent = rate > 0 ? fill(t('cur.rate'), { a: curState.from, b: fmtCur(rate), c: curState.to }) : '';
+  if (revEl) revEl.textContent = rate > 0 ? fill(t('cur.reverseRate'), { a: curState.to, b: fmtCur(1 / rate), c: curState.from }) : '';
+  if (up) up.textContent = curUpdatedText();
+  if (st) {
+    st.classList.remove('is-loading', 'is-error');
+    if (curState.loading) { st.classList.add('is-loading'); st.textContent = t('cur.loading'); }
+    else if (curState.error) { st.classList.add('is-error'); st.textContent = curState.error; }
+    else st.textContent = '';
+  }
+}
+
+function renderCurBoard() {
+  const box = $('#curBoard');
+  if (!box) return;
+  const pack = curState.rates[curState.base];
+  const q = curState.q.trim().toLowerCase();
+  const list = ASEAN_CURRENCIES.filter(c => {
+    if (!q) return true;
+    return c.code.toLowerCase().indexOf(q) > -1 || curCountry(c).toLowerCase().indexOf(q) > -1 ||
+      c.id.toLowerCase().indexOf(q) > -1 || c.en.toLowerCase().indexOf(q) > -1;
+  });
+  const empty = $('#curBoardEmpty');
+  if (empty) empty.hidden = list.length > 0;
+  box.classList.toggle('is-loading', !pack);
+  box.innerHTML = list.map(c => {
+    const r = pack && pack.rates ? pack.rates[c.code] : 0;
+    const sub = c.code === curState.base ? t('cur.baseNote') : (r > 0 ? fill(t('cur.inverse'), { a: curState.base, b: fmtCur(1 / r), c: c.code }) : '');
+    return '<button type="button" class="cur-cell" data-cur-pick="' + c.code + '">' +
+      '<span class="cur-cell__flag">' + c.flag + '</span>' +
+      '<span class="cur-cell__main"><b>' + c.code + '</b><small>' + esc(curCountry(c)) + ' · ' + esc(curName(c)) + '</small></span>' +
+      '<span class="cur-cell__val">' + (r > 0 ? fmtCur(r) : '—') + '</span>' +
+      '<span class="cur-cell__sub">' + esc(sub) + '</span></button>';
+  }).join('');
+}
+
+function setCurSelects() {
+  const from = $('#curFrom'), to = $('#curTo'), bb = $('#curBoardBase');
+  if (from) from.value = curState.from;
+  if (to) to.value = curState.to;
+  if (bb) bb.value = curState.base;
+}
+
+function bindCurrency() {
+  if (curBound) return;
+  curBound = true;
+  const amount = $('#curAmount');
+  if (amount) amount.addEventListener('input', () => renderCurrencyValues());
+  const presets = $('#curPresets');
+  if (presets) presets.addEventListener('click', e => {
+    const b = e.target.closest('[data-cur-amount]');
+    if (!b) return;
+    curState.amount = Number(b.dataset.curAmount) || 0;
+    if (amount) amount.value = new Intl.NumberFormat('id-ID').format(curState.amount);
+    renderCurrencyValues();
+  });
+  const from = $('#curFrom');
+  if (from) from.addEventListener('change', () => {
+    curState.from = from.value;
+    renderCurrencyValues();
+    loadRates(curState.from);
+  });
+  const to = $('#curTo');
+  if (to) to.addEventListener('change', () => { curState.to = to.value; renderCurrencyValues(); });
+  const swap = $('#curSwap');
+  if (swap) swap.addEventListener('click', () => {
+    const a = curState.from;
+    curState.from = curState.to;
+    curState.to = a;
+    setCurSelects();
+    renderCurrencyValues();
+    loadRates(curState.from);
+  });
+  const refresh = $('#curRefresh');
+  if (refresh) refresh.addEventListener('click', () => {
+    loadRates(curState.from, true);
+    loadRates(curState.base, true);
+  });
+  const bb = $('#curBoardBase');
+  if (bb) bb.addEventListener('change', () => {
+    curState.base = bb.value;
+    renderCurBoard();
+    loadRates(curState.base);
+  });
+  const search = $('#curBoardSearch');
+  if (search) search.addEventListener('input', () => { curState.q = search.value; renderCurBoard(); });
+  const board = $('#curBoard');
+  if (board) board.addEventListener('click', e => {
+    const b = e.target.closest('[data-cur-pick]');
+    if (!b) return;
+    curState.from = curState.base;
+    curState.to = b.dataset.curPick;
+    setCurSelects();
+    renderCurrencyValues();
+    loadRates(curState.from);
+    const card = document.querySelector('[data-epanel="kurs"] .cur-card');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+function initCurrency() {
+  const panel = document.querySelector('[data-epanel="kurs"]');
+  if (!panel) return;
+  if (curState.ready) { renderCurrencyValues(); renderCurBoard(); return; }
+  curState.ready = true;
+  buildCurSelects();
+  bindCurrency();
+  const amount = $('#curAmount');
+  if (amount) amount.value = new Intl.NumberFormat('id-ID').format(curState.amount);
+  renderCurrencyValues();
+  renderCurBoard();
+  loadRates('IDR');
+}
+
 function setExpTab(tab) {
   state.expTab = tab || 'budaya';
   $$('#expTabs button').forEach(b => b.classList.toggle('is-active', b.dataset.etab === state.expTab));
@@ -5424,6 +5739,7 @@ function setExpTab(tab) {
   if (state.expTab === 'cuaca') renderASEANWeather();
   if (state.expTab === 'pesawat') renderDepartures();
   if (state.expTab === 'hotel') renderHotels();
+  if (state.expTab === 'kurs') initCurrency();
 }
 const _expTabs = $('#expTabs');
 if (_expTabs) _expTabs.addEventListener('click', e => {
