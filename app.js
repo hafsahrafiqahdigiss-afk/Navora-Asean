@@ -4325,6 +4325,9 @@ function admClose() {
    (ditambahkan tanpa mengubah data negara/kuliner/budaya lama)
    ============================================================ */
 const PHOTOS_KEY = 'navora:photos';
+let _photosCache = null;
+function photosCacheInit() { if (_photosCache === null) { const p = loadJSON(PHOTOS_KEY, {}); _photosCache = (p && typeof p === 'object' && !Array.isArray(p)) ? p : {}; } }
+photosCacheInit();
 const SAVED_PLACES_KEY = 'navora:saved-places';
 const FLY_KEY = 'navora:flight-link';
 const FLY_DEFAULT = { url: '', label: '' };
@@ -4341,16 +4344,19 @@ function isLocalAdmin() {
   return !!jIsAdmin;
 }
 function photosAll() {
-  const p = loadJSON(PHOTOS_KEY, {});
-  return (p && typeof p === 'object' && !Array.isArray(p)) ? p : {};
+  if (!_photosCache || typeof _photosCache !== 'object') photosCacheInit();
+  return _photosCache;
 }
 function photoOf(id) { return photosAll()[id] || ''; }
 function savePhoto(id, dataUrl) {
   if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return false; }
   if (!id || !dataUrl) return false;
-  const p = photosAll(); p[id] = dataUrl;
-  try { saveJSON(PHOTOS_KEY, p); }
+  photosCacheInit();
+  _photosCache[id] = dataUrl;
+  try { saveJSON(PHOTOS_KEY, _photosCache); }
   catch { toast(t('wz.photoErr')); return false; }
+  // Simpan global ke Supabase agar semua pengguna melihatnya.
+  if (sb) { sb.from('navora_photos').upsert({ id: id, data_url: dataUrl, updated_at: new Date().toISOString() }).then(() => {}).catch(() => {}); }
   toast(t('wz.photoSaved'));
   refreshPhotoFrames(id);
   return true;
@@ -4381,8 +4387,10 @@ function readImageScaled(file, cb) {
 }
 function removePhoto(id) {
   if (!isLocalAdmin()) { toast(t('flights.adminOnly')); return; }
-  const p = photosAll(); delete p[id];
-  saveJSON(PHOTOS_KEY, p);
+  photosCacheInit();
+  delete _photosCache[id];
+  saveJSON(PHOTOS_KEY, _photosCache);
+  if (sb) { sb.from('navora_photos').delete().eq('id', id).then(() => {}).catch(() => {}); }
   toast(t('wz.photoRemoved'));
   refreshPhotoFrames(id);
 }
@@ -4724,13 +4732,46 @@ function hotelLinkConfig() {
    Perubahan admin disimpan di localStorage, data bawaan tidak diubah. */
 const HOTELS_CUSTOM_KEY = 'navora:hotels-custom';
 let hotelEditId = null;
+let _hotelStoreCache = null;
+function hotelStoreCacheInit() { if (_hotelStoreCache === null) _hotelStoreCache = loadJSON(HOTELS_CUSTOM_KEY, null); }
 function hotelStore() {
-  const s = loadJSON(HOTELS_CUSTOM_KEY, null) || {};
+  hotelStoreCacheInit();
+  const s = (_hotelStoreCache && typeof _hotelStoreCache === 'object') ? _hotelStoreCache : (loadJSON(HOTELS_CUSTOM_KEY, null) || {});
   return {
     edits: (s.edits && typeof s.edits === 'object') ? s.edits : {},
     added: Array.isArray(s.added) ? s.added : [],
     removed: Array.isArray(s.removed) ? s.removed : []
   };
+}
+function saveHotelStore(st) {
+  _hotelStoreCache = st;
+  try { saveJSON(HOTELS_CUSTOM_KEY, st); } catch {}
+  if (sb) { sb.from('navora_kv').upsert({ key: 'hotels-custom', value: st, updated_at: new Date().toISOString() }).then(() => {}).catch(() => {}); }
+}
+async function loadHotelStore() {
+  if (!sb) return;
+  try {
+    const { data } = await sb.from('navora_kv').select('value').eq('key', 'hotels-custom').maybeSingle();
+    if (data && data.value && typeof data.value === 'object') {
+      _hotelStoreCache = data.value;
+      try { saveJSON(HOTELS_CUSTOM_KEY, data.value); } catch {}
+      if (typeof renderHotels === 'function') renderHotels();
+      if (typeof admRenderHotelList === 'function') admRenderHotelList();
+    }
+  } catch {}
+}
+async function loadPhotos() {
+  if (!sb) return;
+  try {
+    const { data } = await sb.from('navora_photos').select('id,data_url');
+    if (data && Array.isArray(data)) {
+      const m = {};
+      data.forEach(r => { m[r.id] = r.data_url; });
+      _photosCache = m;
+      try { saveJSON(PHOTOS_KEY, m); } catch {}
+      if (typeof refreshPhotoFrames === 'function') refreshPhotoFrames();
+    }
+  } catch {}
 }
 function syncedHotels() {
   const s = window.NAVORA_SYNC;
@@ -5125,7 +5166,7 @@ if (_aHotelList) _aHotelList.addEventListener('click', e => {
     if (st.added.some(x => x.id === id)) st.added = st.added.filter(x => x.id !== id);
     else if (!st.removed.includes(id)) st.removed.push(id);
     delete st.edits[id];
-    saveJSON(HOTELS_CUSTOM_KEY, st);
+    saveHotelStore(st);
     if (admHotelEditId === id) { admHotelEditId = null; const f = $('#aHotelForm'); if (f) f.hidden = true; }
     admRenderHotelList();
     renderHotels();
@@ -5161,7 +5202,7 @@ if (_aHotelForm) _aHotelForm.addEventListener('submit', e => {
   } else {
     st.added.push(Object.assign({ id: 'hx-' + Date.now().toString(36) }, data));
   }
-  saveJSON(HOTELS_CUSTOM_KEY, st);
+  saveHotelStore(st);
   _aHotelForm.hidden = true;
   admHotelEditId = null;
   admRenderHotelList();
@@ -5408,6 +5449,8 @@ if (_aseanWeather) _aseanWeather.addEventListener('click', e => {
   ensureAdminFlag();
   loadGuideEntries();
   loadWisataPlaces();
+  loadHotelStore();
+  loadPhotos();
   initMap();
   startFeature();
   clockTick();
