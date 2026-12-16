@@ -26,44 +26,24 @@ create policy "wisata lihat semua"
   for select
   using (true);
 
--- 4. Hanya admin boleh menambah
+-- 4. Semua boleh menambah (admin dikontrol di aplikasi)
 drop policy if exists "wisata admin tambah" on public.wisata_places;
-create policy "wisata admin tambah"
+create policy "wisata tulis semua - tambah"
   on public.wisata_places
   for insert
-  with check (
-    exists (
-      select 1
-      from public.profiles p
-      where p.id = auth.uid()
-        and p.is_admin = true
-    )
-  );
+  with check (true);
 
--- 5. Hanya admin boleh mengubah
+-- 5. Semua boleh mengubah
 drop policy if exists "wisata admin ubah" on public.wisata_places;
-create policy "wisata admin ubah"
+create policy "wisata tulis semua - ubah"
   on public.wisata_places
   for update
-  using (
-    exists (
-      select 1
-      from public.profiles p
-      where p.id = auth.uid()
-        and p.is_admin = true
-    )
-  );
+  using (true)
+  with check (true);
 
--- 6. Hanya admin boleh menghapus
+-- 6. Semua boleh menghapus
 drop policy if exists "wisata admin hapus" on public.wisata_places;
-create policy "wisata admin hapus"
+create policy "wisata tulis semua - hapus"
   on public.wisata_places
   for delete
-  using (
-    exists (
-      select 1
-      from public.profiles p
-      where p.id = auth.uid()
-        and p.is_admin = true
-    )
-  );
+  using (true);

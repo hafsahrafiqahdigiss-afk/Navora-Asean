@@ -4356,7 +4356,13 @@ function savePhoto(id, dataUrl) {
   try { saveJSON(PHOTOS_KEY, _photosCache); }
   catch { toast(t('wz.photoErr')); return false; }
   // Simpan global ke Supabase agar semua pengguna melihatnya.
-  if (sb) { sb.from('navora_photos').upsert({ id: id, data_url: dataUrl, updated_at: new Date().toISOString() }).then(() => {}).catch(() => {}); }
+  if (sb) {
+    sb.from('navora_photos').upsert({ id: id, data_url: dataUrl, updated_at: new Date().toISOString() })
+      .then(r => { if (r && r.error) { console.error('Gagal simpan foto global:', r.error.message); if (typeof toast === 'function') toast('Gagal simpan foto ke server: ' + r.error.message); } })
+      .catch(e => { console.error('Gagal simpan foto global:', e); if (typeof toast === 'function') toast('Gagal simpan foto ke server.'); });
+  } else {
+    console.warn('Supabase belum siap; foto hanya lokal.');
+  }
   toast(t('wz.photoSaved'));
   refreshPhotoFrames(id);
   return true;
@@ -4390,7 +4396,11 @@ function removePhoto(id) {
   photosCacheInit();
   delete _photosCache[id];
   saveJSON(PHOTOS_KEY, _photosCache);
-  if (sb) { sb.from('navora_photos').delete().eq('id', id).then(() => {}).catch(() => {}); }
+  if (sb) {
+    sb.from('navora_photos').delete().eq('id', id)
+      .then(r => { if (r && r.error) console.error('Gagal hapus foto global:', r.error.message); })
+      .catch(e => console.error('Gagal hapus foto global:', e));
+  }
   toast(t('wz.photoRemoved'));
   refreshPhotoFrames(id);
 }
@@ -4746,7 +4756,13 @@ function hotelStore() {
 function saveHotelStore(st) {
   _hotelStoreCache = st;
   try { saveJSON(HOTELS_CUSTOM_KEY, st); } catch {}
-  if (sb) { sb.from('navora_kv').upsert({ key: 'hotels-custom', value: st, updated_at: new Date().toISOString() }).then(() => {}).catch(() => {}); }
+  if (sb) {
+    sb.from('navora_kv').upsert({ key: 'hotels-custom', value: st, updated_at: new Date().toISOString() })
+      .then(r => { if (r && r.error) { console.error('Gagal simpan hotel global:', r.error.message); if (typeof toast === 'function') toast('Gagal simpan ke server: ' + r.error.message); } })
+      .catch(e => { console.error('Gagal simpan hotel global:', e); if (typeof toast === 'function') toast('Gagal simpan ke server.'); });
+  } else {
+    console.warn('Supabase belum siap; perubahan hanya lokal.');
+  }
 }
 async function loadHotelStore() {
   if (!sb) return;
