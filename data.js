@@ -482,7 +482,7 @@ const CURRENCY_FACTS = [
 ];
 
 /* ============================================================
-   PENERJEMAH OFFLINE — Indonesia, Inggris, dan bahasa ASEAN
+   PENERJEMAH — Indonesia, Inggris, dan bahasa ASEAN
    Kamus frasa & kata untuk perjalanan. Jalan tanpa internet.
    ============================================================ */
 const TR_LANGS = {
