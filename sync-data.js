@@ -1,11 +1,11 @@
 /* NAVORA — data sinkronisasi API.
- * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-26T08:39:32Z.
+ * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-27T08:49:51Z.
  * Sumber: World Bank (CC BY 4.0), UNESCO World Heritage Centre, OpenStreetMap (ODbL),
  * AeroDataBox (RapidAPI), Azure AI Translator F0, MyMemory, Open-Meteo, Sunrise-Sunset.org,
  * IANA tzdata, Intl.DateTimeFormat, Nager.Date, Wikipedia (CC BY-SA), Wikimedia Commons, Wikidata (CC0).
  */
 window.NAVORA_SYNC = {
- "generatedAt": "2026-12-26T08:39:32Z",
+ "generatedAt": "2026-12-27T08:49:51Z",
  "sources": [
   "World Bank API",
   "UNESCO World Heritage Centre",
@@ -8771,195 +8771,195 @@ window.NAVORA_SYNC = {
    "pt"
   ],
   "azureActive": false,
-  "updatedAt": "2026-12-26T08:56:59Z"
+  "updatedAt": "2026-12-27T09:07:30Z"
  },
  "flights": {},
  "weather": {
   "thailand": {
-   "temp": 32.0,
-   "feels": 33.4,
-   "hum": 43,
-   "wind": 10.5,
-   "code": 1,
-   "rain": 2,
-   "rainToday": 2,
-   "tmax": 32.4,
-   "tmin": 25.3,
-   "sunrise": "2026-12-25T23:38:49+00:00",
-   "sunset": "2026-12-26T10:57:59+00:00",
+   "temp": 28.9,
+   "feels": 29.8,
+   "hum": 42,
+   "wind": 4.4,
+   "code": 0,
+   "rain": 0,
+   "rainToday": 0,
+   "tmax": 29.2,
+   "tmin": 22.0,
+   "sunrise": "2026-12-26T23:39:16+00:00",
+   "sunset": "2026-12-27T10:58:31+00:00",
    "offset": 7.0,
    "timezone": "Asia/Bangkok",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "indonesia": {
-   "temp": 28.2,
-   "feels": 34.4,
-   "hum": 84,
-   "wind": 4.9,
-   "code": 53,
-   "rain": 99,
-   "rainToday": 100,
-   "tmax": 30.8,
-   "tmin": 25.1,
-   "sunrise": "2026-12-25T22:00:39+00:00",
-   "sunset": "2026-12-26T10:38:21+00:00",
+   "temp": 26.6,
+   "feels": 30.8,
+   "hum": 86,
+   "wind": 14.0,
+   "code": 81,
+   "rain": 98,
+   "rainToday": 98,
+   "tmax": 31.0,
+   "tmin": 24.9,
+   "sunrise": "2026-12-26T22:01:11+00:00",
+   "sunset": "2026-12-27T10:38:49+00:00",
    "offset": 8.0,
    "timezone": "Asia/Makassar",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "malaysia": {
-   "temp": 27.7,
-   "feels": 33.4,
-   "hum": 83,
-   "wind": 4.5,
-   "code": 51,
-   "rain": 98,
+   "temp": 26.4,
+   "feels": 32.1,
+   "hum": 90,
+   "wind": 5.1,
+   "code": 53,
+   "rain": 94,
    "rainToday": 100,
-   "tmax": 30.4,
-   "tmin": 24.0,
-   "sunrise": "2026-12-25T23:15:21+00:00",
-   "sunset": "2026-12-26T11:11:56+00:00",
+   "tmax": 26.7,
+   "tmin": 23.8,
+   "sunrise": "2026-12-26T23:15:50+00:00",
+   "sunset": "2026-12-27T11:12:26+00:00",
    "offset": 8.0,
    "timezone": "Asia/Kuala_Lumpur",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "singapura": {
-   "temp": 26.0,
-   "feels": 30.7,
-   "hum": 90,
-   "wind": 11.3,
+   "temp": 25.5,
+   "feels": 30.1,
+   "hum": 94,
+   "wind": 11.7,
    "code": 53,
-   "rain": 100,
-   "rainToday": 100,
-   "tmax": 28.6,
+   "rain": 96,
+   "rainToday": 96,
+   "tmax": 25.8,
    "tmin": 24.2,
-   "sunrise": "2026-12-25T23:03:30+00:00",
-   "sunset": "2026-12-26T11:06:29+00:00",
+   "sunrise": "2026-12-26T23:04:00+00:00",
+   "sunset": "2026-12-27T11:06:59+00:00",
    "offset": 8.0,
    "timezone": "Asia/Singapore",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "filipina": {
-   "temp": 31.0,
-   "feels": 34.3,
-   "hum": 53,
-   "wind": 4.3,
-   "code": 51,
-   "rain": 39,
-   "rainToday": 88,
-   "tmax": 31.7,
-   "tmin": 25.5,
-   "sunrise": "2026-12-25T22:18:26+00:00",
-   "sunset": "2026-12-26T09:34:29+00:00",
+   "temp": 27.6,
+   "feels": 30.5,
+   "hum": 68,
+   "wind": 11.1,
+   "code": 2,
+   "rain": 33,
+   "rainToday": 69,
+   "tmax": 29.1,
+   "tmin": 25.4,
+   "sunrise": "2026-12-26T22:18:53+00:00",
+   "sunset": "2026-12-27T09:35:01+00:00",
    "offset": 8.0,
    "timezone": "Asia/Manila",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "vietnam": {
-   "temp": 33.1,
-   "feels": 35.5,
-   "hum": 47,
-   "wind": 10.2,
-   "code": 53,
-   "rain": 25,
-   "rainToday": 57,
-   "tmax": 33.8,
-   "tmin": 24.9,
-   "sunrise": "2026-12-25T23:08:40+00:00",
-   "sunset": "2026-12-26T10:38:31+00:00",
+   "temp": 31.1,
+   "feels": 32.3,
+   "hum": 46,
+   "wind": 12.2,
+   "code": 3,
+   "rain": 0,
+   "rainToday": 47,
+   "tmax": 31.8,
+   "tmin": 23.3,
+   "sunrise": "2026-12-26T23:09:07+00:00",
+   "sunset": "2026-12-27T10:39:03+00:00",
    "offset": 7.0,
    "timezone": "Asia/Ho_Chi_Minh",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "kamboja": {
-   "temp": 29.1,
-   "feels": 29.4,
-   "hum": 51,
-   "wind": 17.6,
-   "code": 1,
+   "temp": 26.1,
+   "feels": 26.1,
+   "hum": 54,
+   "wind": 14.3,
+   "code": 0,
    "rain": 0,
-   "rainToday": 4,
-   "tmax": 29.7,
-   "tmin": 21.0,
-   "sunrise": "2026-12-25T23:24:40+00:00",
-   "sunset": "2026-12-26T10:45:15+00:00",
+   "rainToday": 0,
+   "tmax": 26.3,
+   "tmin": 18.6,
+   "sunrise": "2026-12-26T23:25:07+00:00",
+   "sunset": "2026-12-27T10:45:47+00:00",
    "offset": 7.0,
    "timezone": "Asia/Phnom_Penh",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "laos": {
-   "temp": 22.1,
-   "feels": 20.8,
+   "temp": 20.4,
+   "feels": 19.3,
    "hum": 57,
-   "wind": 15.6,
+   "wind": 10.3,
    "code": 1,
    "rain": 0,
    "rainToday": 0,
-   "tmax": 22.7,
-   "tmin": 15.7,
-   "sunrise": "2026-12-25T23:43:48+00:00",
-   "sunset": "2026-12-26T10:39:53+00:00",
+   "tmax": 21.1,
+   "tmin": 13.1,
+   "sunrise": "2026-12-26T23:44:14+00:00",
+   "sunset": "2026-12-27T10:40:26+00:00",
    "offset": 7.0,
    "timezone": "Asia/Vientiane",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "myanmar": {
-   "temp": 30.9,
-   "feels": 33.3,
-   "hum": 49,
-   "wind": 6.5,
-   "code": 1,
+   "temp": 30.1,
+   "feels": 32.4,
+   "hum": 51,
+   "wind": 6.7,
+   "code": 0,
    "rain": 0,
    "rainToday": 0,
-   "tmax": 30.9,
-   "tmin": 21.0,
-   "sunrise": "2026-12-26T00:01:52+00:00",
-   "sunset": "2026-12-26T11:09:45+00:00",
+   "tmax": 30.4,
+   "tmin": 21.6,
+   "sunrise": "2026-12-27T00:02:18+00:00",
+   "sunset": "2026-12-27T11:10:18+00:00",
    "offset": 6.5,
    "timezone": "Asia/Yangon",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "brunei": {
-   "temp": 29.4,
-   "feels": 33.0,
-   "hum": 77,
-   "wind": 21.4,
-   "code": 1,
-   "rain": 0,
-   "rainToday": 93,
-   "tmax": 31.4,
-   "tmin": 24.6,
-   "sunrise": "2026-12-25T22:25:21+00:00",
-   "sunset": "2026-12-26T10:15:53+00:00",
+   "temp": 29.0,
+   "feels": 32.6,
+   "hum": 72,
+   "wind": 14.5,
+   "code": 3,
+   "rain": 2,
+   "rainToday": 79,
+   "tmax": 31.3,
+   "tmin": 25.0,
+   "sunrise": "2026-12-26T22:25:50+00:00",
+   "sunset": "2026-12-27T10:16:24+00:00",
    "offset": 8.0,
    "timezone": "Asia/Brunei",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "timorleste": {
-   "temp": 29.2,
-   "feels": 37.2,
-   "hum": 92,
-   "wind": 5.0,
-   "code": 3,
-   "rain": 25,
-   "rainToday": 33,
-   "tmax": 30.8,
-   "tmin": 26.9,
-   "sunrise": "2026-12-25T21:19:26+00:00",
-   "sunset": "2026-12-26T09:56:49+00:00",
+   "temp": 28.6,
+   "feels": 36.6,
+   "hum": 91,
+   "wind": 1.1,
+   "code": 53,
+   "rain": 69,
+   "rainToday": 72,
+   "tmax": 31.0,
+   "tmin": 26.8,
+   "sunrise": "2026-12-26T21:19:58+00:00",
+   "sunset": "2026-12-27T09:57:17+00:00",
    "offset": 9.0,
    "timezone": "Asia/Dili",
-   "at": "2026-12-26T08:56:59Z",
+   "at": "2026-12-27T09:07:30Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   }
  },
@@ -8970,7 +8970,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "indonesia": {
    "iana": "Asia/Makassar",
@@ -8978,7 +8978,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "WITA",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "vietnam": {
    "iana": "Asia/Ho_Chi_Minh",
@@ -8986,7 +8986,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "malaysia": {
    "iana": "Asia/Kuala_Lumpur",
@@ -8994,7 +8994,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "singapura": {
    "iana": "Asia/Singapore",
@@ -9002,7 +9002,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "filipina": {
    "iana": "Asia/Manila",
@@ -9010,7 +9010,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "PST",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "kamboja": {
    "iana": "Asia/Phnom_Penh",
@@ -9018,7 +9018,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "laos": {
    "iana": "Asia/Vientiane",
@@ -9026,7 +9026,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "myanmar": {
    "iana": "Asia/Yangon",
@@ -9034,7 +9034,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 6.5,
    "abbr": "+0630",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "brunei": {
    "iana": "Asia/Brunei",
@@ -9042,7 +9042,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   },
   "timorleste": {
    "iana": "Asia/Dili",
@@ -9050,7 +9050,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 9.0,
    "abbr": "+09",
    "dst": false,
-   "at": "2026-12-26T08:57:02Z"
+   "at": "2026-12-27T09:07:32Z"
   }
  },
  "holidays": {
@@ -9062,6 +9062,51 @@ window.NAVORA_SYNC = {
      "date": "2027-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-01-05",
+     "name": "Isra and Mi'raj",
+     "localName": "Isra and Mi'raj",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-02-06",
+     "name": "Chinese New Year",
+     "localName": "Chinese New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-08",
+     "name": "Day of Silence",
+     "localName": "Day of Silence",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-10",
+     "name": "Eid al-Fitr",
+     "localName": "Eid al-Fitr",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-03-11",
+     "name": "Eid al-Fitr",
+     "localName": "Eid al-Fitr",
      "global": true,
      "types": [
       "Public"
@@ -9104,9 +9149,45 @@ window.NAVORA_SYNC = {
      ]
     },
     {
+     "date": "2027-05-17",
+     "name": "Eid al-Adha",
+     "localName": "Eid al-Adha",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-05-20",
+     "name": "Vesak Day",
+     "localName": "Vesak Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
      "date": "2027-06-01",
      "name": "Pancasila Day",
      "localName": "Pancasila Day",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-06-06",
+     "name": "Islamic New Year",
+     "localName": "Islamic New Year",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2027-08-15",
+     "name": "Prophet Muhammad's Birthday",
+     "localName": "Prophet Muhammad's Birthday",
      "global": true,
      "types": [
       "Public"
@@ -9129,9 +9210,18 @@ window.NAVORA_SYNC = {
      "types": [
       "Public"
      ]
+    },
+    {
+     "date": "2027-12-26",
+     "name": "Isra and Mi'raj",
+     "localName": "Isra and Mi'raj",
+     "global": true,
+     "types": [
+      "Public"
+     ]
     }
    ],
-   "count": 8
+   "count": 18
   },
   "vietnam": {
    "code": "VN",
@@ -9649,16 +9739,16 @@ window.NAVORA_SYNC = {
   }
  },
  "updated": {
-  "hotels": "2026-12-26T08:39:32Z",
-  "culture": "2026-12-26T08:39:32Z",
-  "unesco": "2026-12-26T08:39:32Z",
-  "translate": "2026-12-26T08:39:32Z",
-  "weather": "2026-12-26T08:39:32Z",
-  "timezones": "2026-12-26T08:39:32Z",
-  "holidays": "2026-12-26T08:39:32Z",
-  "worldbank": "2026-12-26T08:39:32Z"
+  "hotels": "2026-12-27T08:49:51Z",
+  "culture": "2026-12-27T08:49:51Z",
+  "unesco": "2026-12-27T08:49:51Z",
+  "translate": "2026-12-27T08:49:51Z",
+  "weather": "2026-12-27T08:49:51Z",
+  "timezones": "2026-12-27T08:49:51Z",
+  "holidays": "2026-12-27T08:49:51Z",
+  "worldbank": "2026-12-27T08:49:51Z"
  },
  "tzdataVersion": "2026f",
- "hotelsUpdated": "2026-12-26T08:39:32Z",
- "cultureUpdated": "2026-12-26T08:39:32Z"
+ "hotelsUpdated": "2026-12-27T08:49:51Z",
+ "cultureUpdated": "2026-12-27T08:49:51Z"
 };
