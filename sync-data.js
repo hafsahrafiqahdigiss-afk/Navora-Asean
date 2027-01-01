@@ -1,11 +1,11 @@
 /* NAVORA — data sinkronisasi API.
- * Dibuat otomatis oleh tools/sync_navora.py pada 2026-12-31T09:26:42Z.
+ * Dibuat otomatis oleh tools/sync_navora.py pada 2027-01-01T09:47:21Z.
  * Sumber: World Bank (CC BY 4.0), UNESCO World Heritage Centre, OpenStreetMap (ODbL),
  * AeroDataBox (RapidAPI), Azure AI Translator F0, MyMemory, Open-Meteo, Sunrise-Sunset.org,
  * IANA tzdata, Intl.DateTimeFormat, Nager.Date, Wikipedia (CC BY-SA), Wikimedia Commons, Wikidata (CC0).
  */
 window.NAVORA_SYNC = {
- "generatedAt": "2026-12-31T09:26:42Z",
+ "generatedAt": "2027-01-01T09:47:21Z",
  "sources": [
   "World Bank API",
   "UNESCO World Heritage Centre",
@@ -8771,195 +8771,195 @@ window.NAVORA_SYNC = {
    "pt"
   ],
   "azureActive": false,
-  "updatedAt": "2026-12-31T09:31:41Z"
+  "updatedAt": "2027-01-01T09:52:29Z"
  },
  "flights": {},
  "weather": {
   "thailand": {
-   "temp": 32.7,
-   "feels": 34.2,
-   "hum": 39,
-   "wind": 7.1,
-   "code": 2,
+   "temp": 34.1,
+   "feels": 35.4,
+   "hum": 32,
+   "wind": 3.5,
+   "code": 0,
    "rain": 0,
    "rainToday": 0,
-   "tmax": 33.7,
-   "tmin": 23.1,
-   "sunrise": "2026-12-30T23:40:57+00:00",
-   "sunset": "2026-12-31T11:00:43+00:00",
+   "tmax": 36.4,
+   "tmin": 24.9,
+   "sunrise": "2026-12-31T23:41:20+00:00",
+   "sunset": "2027-01-01T11:01:17+00:00",
    "offset": 7.0,
    "timezone": "Asia/Bangkok",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "indonesia": {
-   "temp": 26.7,
-   "feels": 32.5,
-   "hum": 88,
-   "wind": 4.4,
-   "code": 81,
-   "rain": 100,
+   "temp": 26.9,
+   "feels": 31.9,
+   "hum": 86,
+   "wind": 9.9,
+   "code": 51,
+   "rain": 98,
    "rainToday": 100,
-   "tmax": 30.9,
-   "tmin": 25.3,
-   "sunrise": "2026-12-30T22:03:17+00:00",
-   "sunset": "2026-12-31T10:40:35+00:00",
+   "tmax": 29.0,
+   "tmin": 23.9,
+   "sunrise": "2026-12-31T22:03:49+00:00",
+   "sunset": "2027-01-01T10:41:00+00:00",
    "offset": 8.0,
    "timezone": "Asia/Makassar",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "malaysia": {
-   "temp": 27.3,
-   "feels": 33.5,
-   "hum": 87,
-   "wind": 2.7,
-   "code": 53,
-   "rain": 100,
-   "rainToday": 100,
-   "tmax": 29.9,
+   "temp": 26.8,
+   "feels": 33.0,
+   "hum": 86,
+   "wind": 1.0,
+   "code": 81,
+   "rain": 74,
+   "rainToday": 84,
+   "tmax": 31.5,
    "tmin": 24.5,
-   "sunrise": "2026-12-30T23:17:43+00:00",
-   "sunset": "2026-12-31T11:14:26+00:00",
+   "sunrise": "2026-12-31T23:18:10+00:00",
+   "sunset": "2027-01-01T11:14:56+00:00",
    "offset": 8.0,
    "timezone": "Asia/Kuala_Lumpur",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "singapura": {
-   "temp": 27.4,
+   "temp": 27.0,
    "feels": 31.4,
-   "hum": 83,
-   "wind": 15.8,
+   "hum": 85,
+   "wind": 12.9,
    "code": 51,
-   "rain": 99,
+   "rain": 93,
    "rainToday": 100,
-   "tmax": 29.0,
-   "tmin": 24.5,
-   "sunrise": "2026-12-30T23:05:55+00:00",
-   "sunset": "2026-12-31T11:08:57+00:00",
+   "tmax": 29.7,
+   "tmin": 25.0,
+   "sunrise": "2026-12-31T23:06:23+00:00",
+   "sunset": "2027-01-01T11:09:26+00:00",
    "offset": 8.0,
    "timezone": "Asia/Singapore",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "filipina": {
-   "temp": 30.1,
-   "feels": 33.5,
+   "temp": 29.2,
+   "feels": 31.3,
    "hum": 62,
-   "wind": 10.5,
-   "code": 0,
-   "rain": 6,
-   "rainToday": 57,
-   "tmax": 31.8,
-   "tmin": 25.3,
-   "sunrise": "2026-12-30T22:20:33+00:00",
-   "sunset": "2026-12-31T09:37:14+00:00",
+   "wind": 15.5,
+   "code": 3,
+   "rain": 7,
+   "rainToday": 51,
+   "tmax": 33.0,
+   "tmin": 24.4,
+   "sunrise": "2026-12-31T22:20:56+00:00",
+   "sunset": "2027-01-01T09:37:48+00:00",
    "offset": 8.0,
    "timezone": "Asia/Manila",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "vietnam": {
-   "temp": 32.4,
-   "feels": 35.8,
-   "hum": 51,
-   "wind": 6.3,
-   "code": 3,
-   "rain": 0,
-   "rainToday": 0,
-   "tmax": 33.3,
-   "tmin": 25.3,
-   "sunrise": "2026-12-30T23:10:52+00:00",
-   "sunset": "2026-12-31T10:41:12+00:00",
+   "temp": 32.0,
+   "feels": 34.3,
+   "hum": 49,
+   "wind": 11.2,
+   "code": 1,
+   "rain": 10,
+   "rainToday": 37,
+   "tmax": 33.6,
+   "tmin": 25.9,
+   "sunrise": "2026-12-31T23:11:16+00:00",
+   "sunset": "2027-01-01T10:41:44+00:00",
    "offset": 7.0,
    "timezone": "Asia/Ho_Chi_Minh",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "kamboja": {
-   "temp": 29.8,
-   "feels": 33.3,
-   "hum": 58,
-   "wind": 4.6,
-   "code": 3,
-   "rain": 0,
-   "rainToday": 0,
-   "tmax": 30.9,
-   "tmin": 20.3,
-   "sunrise": "2026-12-30T23:26:48+00:00",
-   "sunset": "2026-12-31T10:47:59+00:00",
-   "offset": 7.0,
-   "timezone": "Asia/Phnom_Penh",
-   "at": "2026-12-31T09:31:41Z",
-   "source": "Open-Meteo + Sunrise-Sunset.org"
-  },
-  "laos": {
-   "temp": 26.9,
-   "feels": 30.4,
-   "hum": 66,
-   "wind": 2.3,
+   "temp": 29.3,
+   "feels": 32.1,
+   "hum": 62,
+   "wind": 10.6,
    "code": 1,
    "rain": 0,
    "rainToday": 0,
-   "tmax": 28.1,
-   "tmin": 15.1,
-   "sunrise": "2026-12-30T23:45:47+00:00",
-   "sunset": "2026-12-31T10:42:46+00:00",
+   "tmax": 31.8,
+   "tmin": 21.0,
+   "sunrise": "2026-12-31T23:27:12+00:00",
+   "sunset": "2027-01-01T10:48:32+00:00",
+   "offset": 7.0,
+   "timezone": "Asia/Phnom_Penh",
+   "at": "2027-01-01T09:52:29Z",
+   "source": "Open-Meteo + Sunrise-Sunset.org"
+  },
+  "laos": {
+   "temp": 26.0,
+   "feels": 29.4,
+   "hum": 69,
+   "wind": 2.6,
+   "code": 1,
+   "rain": 1,
+   "rainToday": 37,
+   "tmax": 27.3,
+   "tmin": 16.3,
+   "sunrise": "2026-12-31T23:46:08+00:00",
+   "sunset": "2027-01-01T10:43:23+00:00",
    "offset": 7.0,
    "timezone": "Asia/Vientiane",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "myanmar": {
-   "temp": 28.7,
-   "feels": 31.3,
-   "hum": 56,
-   "wind": 5.4,
-   "code": 2,
+   "temp": 28.8,
+   "feels": 31.2,
+   "hum": 54,
+   "wind": 4.9,
+   "code": 3,
    "rain": 0,
    "rainToday": 0,
-   "tmax": 29.2,
-   "tmin": 20.1,
-   "sunrise": "2026-12-31T00:03:55+00:00",
-   "sunset": "2026-12-31T11:12:34+00:00",
+   "tmax": 29.5,
+   "tmin": 20.3,
+   "sunrise": "2027-01-01T00:04:17+00:00",
+   "sunset": "2027-01-01T11:13:09+00:00",
    "offset": 6.5,
    "timezone": "Asia/Yangon",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "brunei": {
-   "temp": 27.8,
-   "feels": 34.5,
-   "hum": 90,
-   "wind": 5.2,
-   "code": 53,
-   "rain": 16,
-   "rainToday": 45,
-   "tmax": 31.4,
-   "tmin": 25.3,
-   "sunrise": "2026-12-30T22:27:41+00:00",
-   "sunset": "2026-12-31T10:18:26+00:00",
+   "temp": 28.5,
+   "feels": 33.1,
+   "hum": 76,
+   "wind": 10.5,
+   "code": 2,
+   "rain": 41,
+   "rainToday": 53,
+   "tmax": 31.3,
+   "tmin": 25.2,
+   "sunrise": "2026-12-31T22:28:08+00:00",
+   "sunset": "2027-01-01T10:18:56+00:00",
    "offset": 8.0,
    "timezone": "Asia/Brunei",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   },
   "timorleste": {
-   "temp": 27.6,
-   "feels": 35.6,
+   "temp": 27.5,
+   "feels": 35.3,
    "hum": 98,
-   "wind": 2.3,
-   "code": 51,
-   "rain": 88,
-   "rainToday": 90,
-   "tmax": 31.4,
-   "tmin": 25.7,
-   "sunrise": "2026-12-30T21:22:04+00:00",
-   "sunset": "2026-12-31T09:59:03+00:00",
+   "wind": 3.6,
+   "code": 3,
+   "rain": 92,
+   "rainToday": 98,
+   "tmax": 31.0,
+   "tmin": 25.5,
+   "sunrise": "2026-12-31T21:22:36+00:00",
+   "sunset": "2027-01-01T09:59:28+00:00",
    "offset": 9.0,
    "timezone": "Asia/Dili",
-   "at": "2026-12-31T09:31:41Z",
+   "at": "2027-01-01T09:52:29Z",
    "source": "Open-Meteo + Sunrise-Sunset.org"
   }
  },
@@ -8970,7 +8970,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "indonesia": {
    "iana": "Asia/Makassar",
@@ -8978,7 +8978,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "WITA",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "vietnam": {
    "iana": "Asia/Ho_Chi_Minh",
@@ -8986,7 +8986,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "malaysia": {
    "iana": "Asia/Kuala_Lumpur",
@@ -8994,7 +8994,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "singapura": {
    "iana": "Asia/Singapore",
@@ -9002,7 +9002,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "filipina": {
    "iana": "Asia/Manila",
@@ -9010,7 +9010,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "PST",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "kamboja": {
    "iana": "Asia/Phnom_Penh",
@@ -9018,7 +9018,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "laos": {
    "iana": "Asia/Vientiane",
@@ -9026,7 +9026,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 7.0,
    "abbr": "+07",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "myanmar": {
    "iana": "Asia/Yangon",
@@ -9034,7 +9034,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 6.5,
    "abbr": "+0630",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "brunei": {
    "iana": "Asia/Brunei",
@@ -9042,7 +9042,7 @@ window.NAVORA_SYNC = {
    "offsetHours": 8.0,
    "abbr": "+08",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   },
   "timorleste": {
    "iana": "Asia/Dili",
@@ -9050,16 +9050,16 @@ window.NAVORA_SYNC = {
    "offsetHours": 9.0,
    "abbr": "+09",
    "dst": false,
-   "at": "2026-12-31T09:31:43Z"
+   "at": "2027-01-01T09:52:32Z"
   }
  },
  "holidays": {
   "indonesia": {
    "code": "ID",
-   "year": 2027,
+   "year": 2028,
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2028-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
      "global": true,
@@ -9068,16 +9068,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-01-05",
-     "name": "Isra and Mi'raj",
-     "localName": "Isra and Mi'raj",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-02-06",
+     "date": "2028-01-26",
      "name": "Chinese New Year",
      "localName": "Chinese New Year",
      "global": true,
@@ -9086,34 +9077,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-03-08",
-     "name": "Day of Silence",
-     "localName": "Day of Silence",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-10",
-     "name": "Eid al-Fitr",
-     "localName": "Eid al-Fitr",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-11",
-     "name": "Eid al-Fitr",
-     "localName": "Eid al-Fitr",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-26",
+     "date": "2028-04-14",
      "name": "Good Friday",
      "localName": "Good Friday",
      "global": true,
@@ -9122,7 +9086,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-03-28",
+     "date": "2028-04-16",
      "name": "Easter Sunday",
      "localName": "Easter Sunday",
      "global": true,
@@ -9131,7 +9095,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-01",
+     "date": "2028-05-01",
      "name": "Labour Day",
      "localName": "Labour Day",
      "global": true,
@@ -9140,7 +9104,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-06",
+     "date": "2028-05-25",
      "name": "Ascension Day",
      "localName": "Ascension Day",
      "global": true,
@@ -9149,25 +9113,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-17",
-     "name": "Eid al-Adha",
-     "localName": "Eid al-Adha",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-05-20",
-     "name": "Vesak Day",
-     "localName": "Vesak Day",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-06-01",
+     "date": "2028-06-01",
      "name": "Pancasila Day",
      "localName": "Pancasila Day",
      "global": true,
@@ -9176,25 +9122,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-06-06",
-     "name": "Islamic New Year",
-     "localName": "Islamic New Year",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-08-15",
-     "name": "Prophet Muhammad's Birthday",
-     "localName": "Prophet Muhammad's Birthday",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-08-17",
+     "date": "2028-08-17",
      "name": "Independence Day",
      "localName": "Independence Day",
      "global": true,
@@ -9203,32 +9131,23 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-25",
+     "date": "2028-12-25",
      "name": "Christmas Day",
      "localName": "Christmas Day",
      "global": true,
      "types": [
       "Public"
      ]
-    },
-    {
-     "date": "2027-12-26",
-     "name": "Isra and Mi'raj",
-     "localName": "Isra and Mi'raj",
-     "global": true,
-     "types": [
-      "Public"
-     ]
     }
    ],
-   "count": 18
+   "count": 9
   },
   "vietnam": {
    "code": "VN",
-   "year": 2027,
+   "year": 2028,
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2028-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
      "global": true,
@@ -9237,7 +9156,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-04-30",
+     "date": "2028-04-30",
      "name": "Reunification Day",
      "localName": "Reunification Day",
      "global": true,
@@ -9246,7 +9165,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-01",
+     "date": "2028-05-01",
      "name": "Labour Day",
      "localName": "Labour Day",
      "global": true,
@@ -9255,7 +9174,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-09-02",
+     "date": "2028-09-02",
      "name": "National Day",
      "localName": "National Day",
      "global": true,
@@ -9268,10 +9187,10 @@ window.NAVORA_SYNC = {
   },
   "singapura": {
    "code": "SG",
-   "year": 2027,
+   "year": 2028,
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2028-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
      "global": true,
@@ -9280,7 +9199,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-02-06",
+     "date": "2028-01-26",
      "name": "Chinese New Year",
      "localName": "Chinese New Year",
      "global": true,
@@ -9289,7 +9208,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-02-07",
+     "date": "2028-01-27",
      "name": "Chinese New Year",
      "localName": "Chinese New Year",
      "global": true,
@@ -9298,16 +9217,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-03-10",
-     "name": "Hari Raya Puasa",
-     "localName": "Hari Raya Puasa",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-26",
+     "date": "2028-04-14",
      "name": "Good Friday",
      "localName": "Good Friday",
      "global": true,
@@ -9316,7 +9226,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-01",
+     "date": "2028-05-01",
      "name": "Labour Day",
      "localName": "Labour Day",
      "global": true,
@@ -9325,25 +9235,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-17",
-     "name": "Hari Raya Haji",
-     "localName": "Hari Raya Haji",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-05-20",
-     "name": "Vesak Day",
-     "localName": "Vesak Day",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-08-09",
+     "date": "2028-08-09",
      "name": "National Day",
      "localName": "National Day",
      "global": true,
@@ -9352,16 +9244,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-10-28",
-     "name": "Deepavali",
-     "localName": "Deepavali",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-12-25",
+     "date": "2028-12-25",
      "name": "Christmas Day",
      "localName": "Christmas Day",
      "global": true,
@@ -9370,14 +9253,14 @@ window.NAVORA_SYNC = {
      ]
     }
    ],
-   "count": 11
+   "count": 7
   },
   "filipina": {
    "code": "PH",
-   "year": 2027,
+   "year": 2028,
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2028-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
      "global": true,
@@ -9386,7 +9269,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-02-06",
+     "date": "2028-01-26",
      "name": "Chinese New Year",
      "localName": "Chinese New Year",
      "global": true,
@@ -9395,34 +9278,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-03-25",
-     "name": "Maundy Thursday",
-     "localName": "Maundy Thursday",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-26",
-     "name": "Good Friday",
-     "localName": "Good Friday",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-03-27",
-     "name": "Holy Saturday",
-     "localName": "Holy Saturday",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-04-09",
+     "date": "2028-04-09",
      "name": "Day of Valor",
      "localName": "Day of Valor",
      "global": true,
@@ -9431,7 +9287,34 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-01",
+     "date": "2028-04-13",
+     "name": "Maundy Thursday",
+     "localName": "Maundy Thursday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-04-14",
+     "name": "Good Friday",
+     "localName": "Good Friday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-04-15",
+     "name": "Holy Saturday",
+     "localName": "Holy Saturday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-05-01",
      "name": "Labour Day",
      "localName": "Labour Day",
      "global": true,
@@ -9440,7 +9323,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-06-12",
+     "date": "2028-06-12",
      "name": "Independence Day",
      "localName": "Independence Day",
      "global": true,
@@ -9449,7 +9332,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-08-21",
+     "date": "2028-08-21",
      "name": "Ninoy Aquino Day",
      "localName": "Ninoy Aquino Day",
      "global": true,
@@ -9458,7 +9341,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-08-30",
+     "date": "2028-08-28",
      "name": "National Heroes Day",
      "localName": "National Heroes Day",
      "global": true,
@@ -9467,7 +9350,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-10-31",
+     "date": "2028-10-31",
      "name": "All Saints' Day Eve",
      "localName": "All Saints' Day Eve",
      "global": true,
@@ -9476,7 +9359,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-11-01",
+     "date": "2028-11-01",
      "name": "All Saints' Day",
      "localName": "All Saints' Day",
      "global": true,
@@ -9485,7 +9368,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-11-30",
+     "date": "2028-11-30",
      "name": "Bonifacio Day",
      "localName": "Bonifacio Day",
      "global": true,
@@ -9494,7 +9377,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-08",
+     "date": "2028-12-08",
      "name": "Feast of the Immaculate Conception of Mary",
      "localName": "Feast of the Immaculate Conception of Mary",
      "global": true,
@@ -9503,7 +9386,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-24",
+     "date": "2028-12-24",
      "name": "Christmas Eve",
      "localName": "Christmas Eve",
      "global": true,
@@ -9512,7 +9395,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-25",
+     "date": "2028-12-25",
      "name": "Christmas Day",
      "localName": "Christmas Day",
      "global": true,
@@ -9521,7 +9404,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-30",
+     "date": "2028-12-30",
      "name": "Rizal Day",
      "localName": "Rizal Day",
      "global": true,
@@ -9530,7 +9413,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-12-31",
+     "date": "2028-12-31",
      "name": "Last Day of The Year",
      "localName": "Last Day of The Year",
      "global": true,
@@ -9543,10 +9426,10 @@ window.NAVORA_SYNC = {
   },
   "kamboja": {
    "code": "KH",
-   "year": 2027,
+   "year": 2028,
    "items": [
     {
-     "date": "2027-01-01",
+     "date": "2028-01-01",
      "name": "New Year's Day",
      "localName": "New Year's Day",
      "global": true,
@@ -9555,7 +9438,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-01-07",
+     "date": "2028-01-07",
      "name": "Victory over Genocide Day",
      "localName": "Victory over Genocide Day",
      "global": true,
@@ -9564,7 +9447,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-03-08",
+     "date": "2028-03-08",
      "name": "International Women's Day",
      "localName": "International Women's Day",
      "global": true,
@@ -9573,7 +9456,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-04-14",
+     "date": "2028-04-13",
      "name": "Khmer New Year",
      "localName": "Khmer New Year",
      "global": true,
@@ -9582,7 +9465,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-04-15",
+     "date": "2028-04-14",
      "name": "Khmer New Year",
      "localName": "Khmer New Year",
      "global": true,
@@ -9591,7 +9474,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-04-16",
+     "date": "2028-04-15",
      "name": "Khmer New Year",
      "localName": "Khmer New Year",
      "global": true,
@@ -9600,7 +9483,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-01",
+     "date": "2028-05-01",
      "name": "Labour Day",
      "localName": "Labour Day",
      "global": true,
@@ -9609,16 +9492,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-05-14",
-     "name": "King Sihamoni's Birthday",
-     "localName": "King Sihamoni's Birthday",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-05-24",
+     "date": "2028-05-12",
      "name": "Royal Ploughing Ceremony",
      "localName": "Royal Ploughing Ceremony",
      "global": true,
@@ -9627,7 +9501,16 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-06-18",
+     "date": "2028-05-14",
+     "name": "King Sihamoni's Birthday",
+     "localName": "King Sihamoni's Birthday",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-06-18",
      "name": "Queen Mother's Birthday",
      "localName": "Queen Mother's Birthday",
      "global": true,
@@ -9636,7 +9519,34 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-09-24",
+     "date": "2028-09-17",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-09-18",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-09-19",
+     "name": "Pchum Ben",
+     "localName": "Pchum Ben",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-09-24",
      "name": "Constitution Day",
      "localName": "Constitution Day",
      "global": true,
@@ -9645,34 +9555,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-09-29",
-     "name": "Pchum Ben",
-     "localName": "Pchum Ben",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-09-30",
-     "name": "Pchum Ben",
-     "localName": "Pchum Ben",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-10-01",
-     "name": "Pchum Ben",
-     "localName": "Pchum Ben",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-10-15",
+     "date": "2028-10-15",
      "name": "Commemoration Day of the King's Father",
      "localName": "Commemoration Day of the King's Father",
      "global": true,
@@ -9681,7 +9564,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-10-29",
+     "date": "2028-10-29",
      "name": "Coronation Day of King Sihamoni",
      "localName": "Coronation Day of King Sihamoni",
      "global": true,
@@ -9690,7 +9573,34 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-11-09",
+     "date": "2028-10-31",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-11-01",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-11-02",
+     "name": "Water Festival",
+     "localName": "Water Festival",
+     "global": true,
+     "types": [
+      "Public"
+     ]
+    },
+    {
+     "date": "2028-11-09",
      "name": "National Independence Day",
      "localName": "National Independence Day",
      "global": true,
@@ -9699,34 +9609,7 @@ window.NAVORA_SYNC = {
      ]
     },
     {
-     "date": "2027-11-12",
-     "name": "Water Festival",
-     "localName": "Water Festival",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-11-13",
-     "name": "Water Festival",
-     "localName": "Water Festival",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-11-14",
-     "name": "Water Festival",
-     "localName": "Water Festival",
-     "global": true,
-     "types": [
-      "Public"
-     ]
-    },
-    {
-     "date": "2027-12-29",
+     "date": "2028-12-29",
      "name": "Cambodia Peace Day",
      "localName": "Cambodia Peace Day",
      "global": true,
@@ -9739,16 +9622,16 @@ window.NAVORA_SYNC = {
   }
  },
  "updated": {
-  "hotels": "2026-12-31T09:26:42Z",
-  "culture": "2026-12-31T09:26:42Z",
-  "unesco": "2026-12-31T09:26:42Z",
-  "translate": "2026-12-31T09:26:42Z",
-  "weather": "2026-12-31T09:26:42Z",
-  "timezones": "2026-12-31T09:26:42Z",
-  "holidays": "2026-12-31T09:26:42Z",
-  "worldbank": "2026-12-31T09:26:42Z"
+  "hotels": "2027-01-01T09:47:21Z",
+  "culture": "2027-01-01T09:47:21Z",
+  "unesco": "2027-01-01T09:47:21Z",
+  "translate": "2027-01-01T09:47:21Z",
+  "weather": "2027-01-01T09:47:21Z",
+  "timezones": "2027-01-01T09:47:21Z",
+  "holidays": "2027-01-01T09:47:21Z",
+  "worldbank": "2027-01-01T09:47:21Z"
  },
  "tzdataVersion": "2026f",
- "hotelsUpdated": "2026-12-31T09:26:42Z",
- "cultureUpdated": "2026-12-31T09:26:42Z"
+ "hotelsUpdated": "2027-01-01T09:47:21Z",
+ "cultureUpdated": "2027-01-01T09:47:21Z"
 };
